@@ -1,0 +1,1080 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "69b372f6-bf8d-40fe-82f2-aed9b8d0fb2f",
+  "prevIds": [
+    "0e0ec6f3-f58a-4f14-9911-0906749066a9"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "groups"
+      ],
+      "writes": [
+        "s|tbl|public.groups",
+        "n|tbl|public.groups",
+        "e|tbl|public.groups",
+        "n|rel|public.groups",
+        "n|type|public.groups",
+        "n|rel|public.groups_pkey",
+        "n|rel|public.groups_workspace_id_external_id_unique"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "tenants"
+      ],
+      "writes": [
+        "s|tbl|public.tenants",
+        "n|tbl|public.tenants",
+        "e|tbl|public.tenants",
+        "n|rel|public.tenants",
+        "n|type|public.tenants",
+        "n|rel|public.tenants_pkey",
+        "n|rel|public.tenants_workspace_id_external_id_unique"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "slot_overrides",
+        "id"
+      ],
+      "writes": [
+        "s|col|public.slot_overrides.id",
+        "n|col|public.slot_overrides.id",
+        "e|col|public.slot_overrides.id"
+      ],
+      "reads": [
+        "n|tbl|public.slot_overrides",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "slot_overrides",
+        "group_id"
+      ],
+      "writes": [
+        "s|col|public.slot_overrides.group_id",
+        "n|col|public.slot_overrides.group_id",
+        "e|col|public.slot_overrides.group_id"
+      ],
+      "reads": [
+        "n|tbl|public.slot_overrides",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "slot_overrides",
+        "tenant_id"
+      ],
+      "writes": [
+        "s|col|public.slot_overrides.tenant_id",
+        "n|col|public.slot_overrides.tenant_id",
+        "e|col|public.slot_overrides.tenant_id"
+      ],
+      "reads": [
+        "n|tbl|public.slot_overrides",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "theme_overrides",
+        "id"
+      ],
+      "writes": [
+        "s|col|public.theme_overrides.id",
+        "n|col|public.theme_overrides.id",
+        "e|col|public.theme_overrides.id"
+      ],
+      "reads": [
+        "n|tbl|public.theme_overrides",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "theme_overrides",
+        "group_id"
+      ],
+      "writes": [
+        "s|col|public.theme_overrides.group_id",
+        "n|col|public.theme_overrides.group_id",
+        "e|col|public.theme_overrides.group_id"
+      ],
+      "reads": [
+        "n|tbl|public.theme_overrides",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "theme_overrides",
+        "tenant_id"
+      ],
+      "writes": [
+        "s|col|public.theme_overrides.tenant_id",
+        "n|col|public.theme_overrides.tenant_id",
+        "e|col|public.theme_overrides.tenant_id"
+      ],
+      "reads": [
+        "n|tbl|public.theme_overrides",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_pk",
+      "statementTarget": [
+        "table",
+        "public",
+        "slot_overrides"
+      ],
+      "writes": [
+        "s|pk|public.slot_overrides"
+      ],
+      "reads": [
+        "n|tbl|public.slot_overrides",
+        "n|sch|public",
+        "n|col|public.slot_overrides.id"
+      ],
+      "sharedWrites": [
+        "e|uniqueness|public.slot_overrides.locale.slot.template_key.workspace_id"
+      ],
+      "sqlHash": "79b552a4db8acc25"
+    },
+    {
+      "statementType": "alter_pk",
+      "statementTarget": [
+        "table",
+        "public",
+        "theme_overrides"
+      ],
+      "writes": [
+        "s|pk|public.theme_overrides"
+      ],
+      "reads": [
+        "n|tbl|public.theme_overrides",
+        "n|sch|public",
+        "n|col|public.theme_overrides.id"
+      ],
+      "sharedWrites": [
+        "e|uniqueness|public.theme_overrides.field.workspace_id"
+      ],
+      "sqlHash": "47381c8e3bf784d8"
+    },
+    {
+      "statementType": "add_unique",
+      "statementTarget": [
+        "table",
+        "public",
+        "slot_overrides"
+      ],
+      "writes": [
+        "s|uq|public.slot_overrides.slot_overrides_level_slot_locale",
+        "n|uq|public.slot_overrides.slot_overrides_level_slot_locale",
+        "e|uq|public.slot_overrides.slot_overrides_level_slot_locale",
+        "n|con|public.slot_overrides.slot_overrides_level_slot_locale",
+        "n|rel|public.slot_overrides_level_slot_locale"
+      ],
+      "reads": [
+        "n|tbl|public.slot_overrides",
+        "n|sch|public",
+        "n|col|public.slot_overrides.workspace_id",
+        "n|col|public.slot_overrides.group_id",
+        "n|col|public.slot_overrides.tenant_id",
+        "n|col|public.slot_overrides.template_key",
+        "n|col|public.slot_overrides.slot",
+        "n|col|public.slot_overrides.locale"
+      ]
+    },
+    {
+      "statementType": "add_unique",
+      "statementTarget": [
+        "table",
+        "public",
+        "theme_overrides"
+      ],
+      "writes": [
+        "s|uq|public.theme_overrides.theme_overrides_level_field",
+        "n|uq|public.theme_overrides.theme_overrides_level_field",
+        "e|uq|public.theme_overrides.theme_overrides_level_field",
+        "n|con|public.theme_overrides.theme_overrides_level_field",
+        "n|rel|public.theme_overrides_level_field"
+      ],
+      "reads": [
+        "n|tbl|public.theme_overrides",
+        "n|sch|public",
+        "n|col|public.theme_overrides.workspace_id",
+        "n|col|public.theme_overrides.group_id",
+        "n|col|public.theme_overrides.tenant_id",
+        "n|col|public.theme_overrides.field"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "groups"
+      ],
+      "writes": [
+        "s|fk|public.groups.groups_workspace_id_workspaces_id_fkey",
+        "n|fk|public.groups.groups_workspace_id_workspaces_id_fkey",
+        "e|fk|public.groups.groups_workspace_id_workspaces_id_fkey",
+        "n|con|public.groups.groups_workspace_id_workspaces_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.groups",
+        "n|sch|public",
+        "n|tbl|public.workspaces",
+        "n|sch|public",
+        "n|col|public.groups.workspace_id",
+        "n|col|public.workspaces.id",
+        "e|uniqueness|public.workspaces.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "slot_overrides"
+      ],
+      "writes": [
+        "s|fk|public.slot_overrides.slot_overrides_group_id_groups_id_fkey",
+        "n|fk|public.slot_overrides.slot_overrides_group_id_groups_id_fkey",
+        "e|fk|public.slot_overrides.slot_overrides_group_id_groups_id_fkey",
+        "n|con|public.slot_overrides.slot_overrides_group_id_groups_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.slot_overrides",
+        "n|sch|public",
+        "n|tbl|public.groups",
+        "n|sch|public",
+        "n|col|public.slot_overrides.group_id",
+        "n|col|public.groups.id",
+        "e|uniqueness|public.groups.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "slot_overrides"
+      ],
+      "writes": [
+        "s|fk|public.slot_overrides.slot_overrides_tenant_id_tenants_id_fkey",
+        "n|fk|public.slot_overrides.slot_overrides_tenant_id_tenants_id_fkey",
+        "e|fk|public.slot_overrides.slot_overrides_tenant_id_tenants_id_fkey",
+        "n|con|public.slot_overrides.slot_overrides_tenant_id_tenants_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.slot_overrides",
+        "n|sch|public",
+        "n|tbl|public.tenants",
+        "n|sch|public",
+        "n|col|public.slot_overrides.tenant_id",
+        "n|col|public.tenants.id",
+        "e|uniqueness|public.tenants.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tenants"
+      ],
+      "writes": [
+        "s|fk|public.tenants.tenants_workspace_id_workspaces_id_fkey",
+        "n|fk|public.tenants.tenants_workspace_id_workspaces_id_fkey",
+        "e|fk|public.tenants.tenants_workspace_id_workspaces_id_fkey",
+        "n|con|public.tenants.tenants_workspace_id_workspaces_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.tenants",
+        "n|sch|public",
+        "n|tbl|public.workspaces",
+        "n|sch|public",
+        "n|col|public.tenants.workspace_id",
+        "n|col|public.workspaces.id",
+        "e|uniqueness|public.workspaces.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tenants"
+      ],
+      "writes": [
+        "s|fk|public.tenants.tenants_group_id_groups_id_fkey",
+        "n|fk|public.tenants.tenants_group_id_groups_id_fkey",
+        "e|fk|public.tenants.tenants_group_id_groups_id_fkey",
+        "n|con|public.tenants.tenants_group_id_groups_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.tenants",
+        "n|sch|public",
+        "n|tbl|public.groups",
+        "n|sch|public",
+        "n|col|public.tenants.group_id",
+        "n|col|public.groups.id",
+        "e|uniqueness|public.groups.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "theme_overrides"
+      ],
+      "writes": [
+        "s|fk|public.theme_overrides.theme_overrides_group_id_groups_id_fkey",
+        "n|fk|public.theme_overrides.theme_overrides_group_id_groups_id_fkey",
+        "e|fk|public.theme_overrides.theme_overrides_group_id_groups_id_fkey",
+        "n|con|public.theme_overrides.theme_overrides_group_id_groups_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.theme_overrides",
+        "n|sch|public",
+        "n|tbl|public.groups",
+        "n|sch|public",
+        "n|col|public.theme_overrides.group_id",
+        "n|col|public.groups.id",
+        "e|uniqueness|public.groups.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "theme_overrides"
+      ],
+      "writes": [
+        "s|fk|public.theme_overrides.theme_overrides_tenant_id_tenants_id_fkey",
+        "n|fk|public.theme_overrides.theme_overrides_tenant_id_tenants_id_fkey",
+        "e|fk|public.theme_overrides.theme_overrides_tenant_id_tenants_id_fkey",
+        "n|con|public.theme_overrides.theme_overrides_tenant_id_tenants_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.theme_overrides",
+        "n|sch|public",
+        "n|tbl|public.tenants",
+        "n|sch|public",
+        "n|col|public.theme_overrides.tenant_id",
+        "n|col|public.tenants.id",
+        "e|uniqueness|public.tenants.id"
+      ]
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "slot_overrides"
+      ],
+      "writes": [
+        "s|ck|public.slot_overrides.slot_overrides_one_level",
+        "n|ck|public.slot_overrides.slot_overrides_one_level",
+        "e|ck|public.slot_overrides.slot_overrides_one_level",
+        "n|con|public.slot_overrides.slot_overrides_one_level"
+      ],
+      "reads": [
+        "n|tbl|public.slot_overrides",
+        "n|sch|public",
+        "n|col|public.slot_overrides.group_id",
+        "n|col|public.slot_overrides.tenant_id"
+      ]
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "theme_overrides"
+      ],
+      "writes": [
+        "s|ck|public.theme_overrides.theme_overrides_one_level",
+        "n|ck|public.theme_overrides.theme_overrides_one_level",
+        "e|ck|public.theme_overrides.theme_overrides_one_level",
+        "n|con|public.theme_overrides.theme_overrides_one_level"
+      ],
+      "reads": [
+        "n|tbl|public.theme_overrides",
+        "n|sch|public",
+        "n|col|public.theme_overrides.group_id",
+        "n|col|public.theme_overrides.tenant_id"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "groups"
+      ],
+      "writes": [
+        "s|pol|public.groups.workspace_isolation",
+        "n|pol|public.groups.workspace_isolation",
+        "e|pol|public.groups.workspace_isolation"
+      ],
+      "reads": [
+        "n|tbl|public.groups",
+        "n|sch|public",
+        "n|role|livery_app",
+        "e|rls|public.groups"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "tenants"
+      ],
+      "writes": [
+        "s|pol|public.tenants.workspace_isolation",
+        "n|pol|public.tenants.workspace_isolation",
+        "e|pol|public.tenants.workspace_isolation"
+      ],
+      "reads": [
+        "n|tbl|public.tenants",
+        "n|sch|public",
+        "n|role|livery_app",
+        "e|rls|public.tenants"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "groups",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "tenants",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "groups",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "groups",
+        "name": "workspace_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "groups",
+        "name": "external_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "groups",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "groups",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "slot_overrides",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "slot_overrides",
+        "name": "group_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "slot_overrides",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tenants",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tenants",
+        "name": "workspace_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tenants",
+        "name": "external_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tenants",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tenants",
+        "name": "group_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tenants",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "theme_overrides",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "theme_overrides",
+        "name": "group_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "theme_overrides",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "groups",
+        "name": "groups_workspace_id_workspaces_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspace_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "workspaces",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "slot_overrides",
+        "name": "slot_overrides_group_id_groups_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "group_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "groups",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "slot_overrides",
+        "name": "slot_overrides_tenant_id_tenants_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tenant_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "tenants",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tenants",
+        "name": "tenants_workspace_id_workspaces_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspace_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "workspaces",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tenants",
+        "name": "tenants_group_id_groups_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "group_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "groups",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "theme_overrides",
+        "name": "theme_overrides_group_id_groups_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "group_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "groups",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "theme_overrides",
+        "name": "theme_overrides_tenant_id_tenants_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tenant_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "tenants",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "groups",
+        "name": "groups_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tenants",
+        "name": "tenants_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "groups",
+        "name": "groups_workspace_id_external_id_unique",
+        "nameExplicit": false,
+        "columns": [
+          "workspace_id",
+          "external_id"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "slot_overrides",
+        "name": "slot_overrides_level_slot_locale",
+        "nameExplicit": true,
+        "columns": [
+          "workspace_id",
+          "group_id",
+          "tenant_id",
+          "template_key",
+          "slot",
+          "locale"
+        ],
+        "nullsNotDistinct": true,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tenants",
+        "name": "tenants_workspace_id_external_id_unique",
+        "nameExplicit": false,
+        "columns": [
+          "workspace_id",
+          "external_id"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "theme_overrides",
+        "name": "theme_overrides_level_field",
+        "nameExplicit": true,
+        "columns": [
+          "workspace_id",
+          "group_id",
+          "tenant_id",
+          "field"
+        ],
+        "nullsNotDistinct": true,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "slot_overrides",
+        "name": "slot_overrides_one_level",
+        "value": "\"group_id\" is null or \"tenant_id\" is null",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "theme_overrides",
+        "name": "theme_overrides_one_level",
+        "value": "\"group_id\" is null or \"tenant_id\" is null",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "groups",
+        "name": "workspace_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "livery_app"
+        ],
+        "using": "\"groups\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "withCheck": "\"groups\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tenants",
+        "name": "workspace_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "livery_app"
+        ],
+        "using": "\"tenants\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "withCheck": "\"tenants\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "pks\u0000[\"public\",\"slot_overrides\",\"slot_overrides_pkey\"]",
+      "set": {
+        "columns": [
+          "id"
+        ]
+      }
+    },
+    {
+      "op": "alter",
+      "key": "pks\u0000[\"public\",\"theme_overrides\",\"theme_overrides_pkey\"]",
+      "set": {
+        "columns": [
+          "id"
+        ]
+      }
+    }
+  ]
+}

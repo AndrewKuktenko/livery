@@ -1,0 +1,13 @@
+{
+  "name": "@livery/site",
+  "private": true,
+  "description": "liverymail.com: the public site, built to static files (pages, their Markdown twins, llms.txt, sitemap).",
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.ts",
+    "dev": "node --watch-path=src --watch-path=public src/build.ts --serve"
+  },
+  "dependencies": {
+    "marked": "catalog:"
+  }
+}

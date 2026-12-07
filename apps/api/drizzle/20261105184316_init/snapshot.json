@@ -1,0 +1,1287 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "20e2d313-e1b9-4403-9a21-07c34369decf",
+  "prevIds": [
+    "6201254e-2ddd-44d6-af50-9d3ba793d458"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "api_keys"
+      ],
+      "writes": [
+        "s|tbl|public.api_keys",
+        "n|tbl|public.api_keys",
+        "e|tbl|public.api_keys",
+        "n|rel|public.api_keys",
+        "n|type|public.api_keys",
+        "n|rel|public.api_keys_pkey",
+        "n|rel|public.api_keys_key_hash_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "layouts"
+      ],
+      "writes": [
+        "s|tbl|public.layouts",
+        "n|tbl|public.layouts",
+        "e|tbl|public.layouts",
+        "n|rel|public.layouts",
+        "n|type|public.layouts",
+        "n|rel|public.layouts_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "slot_overrides"
+      ],
+      "writes": [
+        "s|tbl|public.slot_overrides",
+        "n|tbl|public.slot_overrides",
+        "e|tbl|public.slot_overrides",
+        "n|rel|public.slot_overrides",
+        "n|type|public.slot_overrides",
+        "n|rel|public.slot_overrides_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "templates"
+      ],
+      "writes": [
+        "s|tbl|public.templates",
+        "n|tbl|public.templates",
+        "e|tbl|public.templates",
+        "n|rel|public.templates",
+        "n|type|public.templates",
+        "n|rel|public.templates_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "theme_overrides"
+      ],
+      "writes": [
+        "s|tbl|public.theme_overrides",
+        "n|tbl|public.theme_overrides",
+        "e|tbl|public.theme_overrides",
+        "n|rel|public.theme_overrides",
+        "n|type|public.theme_overrides",
+        "n|rel|public.theme_overrides_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "versions"
+      ],
+      "writes": [
+        "s|tbl|public.versions",
+        "n|tbl|public.versions",
+        "e|tbl|public.versions",
+        "n|rel|public.versions",
+        "n|type|public.versions",
+        "n|rel|public.versions_pkey",
+        "n|rel|public.versions_workspace_id_number_unique"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "workspaces"
+      ],
+      "writes": [
+        "s|tbl|public.workspaces",
+        "n|tbl|public.workspaces",
+        "e|tbl|public.workspaces",
+        "n|rel|public.workspaces",
+        "n|type|public.workspaces",
+        "n|rel|public.workspaces_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "api_keys"
+      ],
+      "writes": [
+        "s|fk|public.api_keys.api_keys_workspace_id_workspaces_id_fkey",
+        "n|fk|public.api_keys.api_keys_workspace_id_workspaces_id_fkey",
+        "e|fk|public.api_keys.api_keys_workspace_id_workspaces_id_fkey",
+        "n|con|public.api_keys.api_keys_workspace_id_workspaces_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.api_keys",
+        "n|sch|public",
+        "n|tbl|public.workspaces",
+        "n|sch|public",
+        "n|col|public.api_keys.workspace_id",
+        "n|col|public.workspaces.id",
+        "e|uniqueness|public.workspaces.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "layouts"
+      ],
+      "writes": [
+        "s|fk|public.layouts.layouts_workspace_id_workspaces_id_fkey",
+        "n|fk|public.layouts.layouts_workspace_id_workspaces_id_fkey",
+        "e|fk|public.layouts.layouts_workspace_id_workspaces_id_fkey",
+        "n|con|public.layouts.layouts_workspace_id_workspaces_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.layouts",
+        "n|sch|public",
+        "n|tbl|public.workspaces",
+        "n|sch|public",
+        "n|col|public.layouts.workspace_id",
+        "n|col|public.workspaces.id",
+        "e|uniqueness|public.workspaces.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "slot_overrides"
+      ],
+      "writes": [
+        "s|fk|public.slot_overrides.slot_overrides_workspace_id_workspaces_id_fkey",
+        "n|fk|public.slot_overrides.slot_overrides_workspace_id_workspaces_id_fkey",
+        "e|fk|public.slot_overrides.slot_overrides_workspace_id_workspaces_id_fkey",
+        "n|con|public.slot_overrides.slot_overrides_workspace_id_workspaces_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.slot_overrides",
+        "n|sch|public",
+        "n|tbl|public.workspaces",
+        "n|sch|public",
+        "n|col|public.slot_overrides.workspace_id",
+        "n|col|public.workspaces.id",
+        "e|uniqueness|public.workspaces.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "templates"
+      ],
+      "writes": [
+        "s|fk|public.templates.templates_workspace_id_workspaces_id_fkey",
+        "n|fk|public.templates.templates_workspace_id_workspaces_id_fkey",
+        "e|fk|public.templates.templates_workspace_id_workspaces_id_fkey",
+        "n|con|public.templates.templates_workspace_id_workspaces_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.templates",
+        "n|sch|public",
+        "n|tbl|public.workspaces",
+        "n|sch|public",
+        "n|col|public.templates.workspace_id",
+        "n|col|public.workspaces.id",
+        "e|uniqueness|public.workspaces.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "theme_overrides"
+      ],
+      "writes": [
+        "s|fk|public.theme_overrides.theme_overrides_workspace_id_workspaces_id_fkey",
+        "n|fk|public.theme_overrides.theme_overrides_workspace_id_workspaces_id_fkey",
+        "e|fk|public.theme_overrides.theme_overrides_workspace_id_workspaces_id_fkey",
+        "n|con|public.theme_overrides.theme_overrides_workspace_id_workspaces_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.theme_overrides",
+        "n|sch|public",
+        "n|tbl|public.workspaces",
+        "n|sch|public",
+        "n|col|public.theme_overrides.workspace_id",
+        "n|col|public.workspaces.id",
+        "e|uniqueness|public.workspaces.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "versions"
+      ],
+      "writes": [
+        "s|fk|public.versions.versions_workspace_id_workspaces_id_fkey",
+        "n|fk|public.versions.versions_workspace_id_workspaces_id_fkey",
+        "e|fk|public.versions.versions_workspace_id_workspaces_id_fkey",
+        "n|con|public.versions.versions_workspace_id_workspaces_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.versions",
+        "n|sch|public",
+        "n|tbl|public.workspaces",
+        "n|sch|public",
+        "n|col|public.versions.workspace_id",
+        "n|col|public.workspaces.id",
+        "e|uniqueness|public.workspaces.id"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "api_keys"
+      ],
+      "writes": [
+        "s|pol|public.api_keys.workspace_isolation",
+        "n|pol|public.api_keys.workspace_isolation",
+        "e|pol|public.api_keys.workspace_isolation"
+      ],
+      "reads": [
+        "n|tbl|public.api_keys",
+        "n|sch|public",
+        "n|role|livery_app",
+        "e|rls|public.api_keys"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "layouts"
+      ],
+      "writes": [
+        "s|pol|public.layouts.workspace_isolation",
+        "n|pol|public.layouts.workspace_isolation",
+        "e|pol|public.layouts.workspace_isolation"
+      ],
+      "reads": [
+        "n|tbl|public.layouts",
+        "n|sch|public",
+        "n|role|livery_app",
+        "e|rls|public.layouts"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "slot_overrides"
+      ],
+      "writes": [
+        "s|pol|public.slot_overrides.workspace_isolation",
+        "n|pol|public.slot_overrides.workspace_isolation",
+        "e|pol|public.slot_overrides.workspace_isolation"
+      ],
+      "reads": [
+        "n|tbl|public.slot_overrides",
+        "n|sch|public",
+        "n|role|livery_app",
+        "e|rls|public.slot_overrides"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "templates"
+      ],
+      "writes": [
+        "s|pol|public.templates.workspace_isolation",
+        "n|pol|public.templates.workspace_isolation",
+        "e|pol|public.templates.workspace_isolation"
+      ],
+      "reads": [
+        "n|tbl|public.templates",
+        "n|sch|public",
+        "n|role|livery_app",
+        "e|rls|public.templates"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "theme_overrides"
+      ],
+      "writes": [
+        "s|pol|public.theme_overrides.workspace_isolation",
+        "n|pol|public.theme_overrides.workspace_isolation",
+        "e|pol|public.theme_overrides.workspace_isolation"
+      ],
+      "reads": [
+        "n|tbl|public.theme_overrides",
+        "n|sch|public",
+        "n|role|livery_app",
+        "e|rls|public.theme_overrides"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "versions"
+      ],
+      "writes": [
+        "s|pol|public.versions.workspace_isolation",
+        "n|pol|public.versions.workspace_isolation",
+        "e|pol|public.versions.workspace_isolation"
+      ],
+      "reads": [
+        "n|tbl|public.versions",
+        "n|sch|public",
+        "n|role|livery_app",
+        "e|rls|public.versions"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "workspaces"
+      ],
+      "writes": [
+        "s|pol|public.workspaces.workspace_isolation",
+        "n|pol|public.workspaces.workspace_isolation",
+        "e|pol|public.workspaces.workspace_isolation"
+      ],
+      "reads": [
+        "n|tbl|public.workspaces",
+        "n|sch|public",
+        "n|role|livery_app",
+        "e|rls|public.workspaces"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "api_keys",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "layouts",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "slot_overrides",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "templates",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "theme_overrides",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "versions",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "workspaces",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "api_keys",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "api_keys",
+        "name": "workspace_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "api_keys",
+        "name": "key_hash",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "api_keys",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "layouts",
+        "name": "workspace_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "layouts",
+        "name": "mjml",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "slot_overrides",
+        "name": "workspace_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "slot_overrides",
+        "name": "template_key",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "slot_overrides",
+        "name": "slot",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "slot_overrides",
+        "name": "locale",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "slot_overrides",
+        "name": "value",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "templates",
+        "name": "workspace_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "templates",
+        "name": "key",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "templates",
+        "name": "schema",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "templates",
+        "name": "sample",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "templates",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "templates",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "theme_overrides",
+        "name": "workspace_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "theme_overrides",
+        "name": "field",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "theme_overrides",
+        "name": "value",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "versions",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "versions",
+        "name": "workspace_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "versions",
+        "name": "number",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "versions",
+        "name": "bundle_sha256",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "versions",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "workspaces",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "workspaces",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "workspaces",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "api_keys",
+        "name": "api_keys_workspace_id_workspaces_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspace_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "workspaces",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "layouts",
+        "name": "layouts_workspace_id_workspaces_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspace_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "workspaces",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "slot_overrides",
+        "name": "slot_overrides_workspace_id_workspaces_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspace_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "workspaces",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "templates",
+        "name": "templates_workspace_id_workspaces_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspace_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "workspaces",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "theme_overrides",
+        "name": "theme_overrides_workspace_id_workspaces_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspace_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "workspaces",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "versions",
+        "name": "versions_workspace_id_workspaces_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspace_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "workspaces",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "slot_overrides",
+        "name": "slot_overrides_pkey",
+        "columns": [
+          "workspace_id",
+          "template_key",
+          "slot",
+          "locale"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "templates",
+        "name": "templates_pkey",
+        "columns": [
+          "workspace_id",
+          "key"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "theme_overrides",
+        "name": "theme_overrides_pkey",
+        "columns": [
+          "workspace_id",
+          "field"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "api_keys",
+        "name": "api_keys_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "layouts",
+        "name": "layouts_pkey",
+        "columns": [
+          "workspace_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "versions",
+        "name": "versions_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "workspaces",
+        "name": "workspaces_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "versions",
+        "name": "versions_workspace_id_number_unique",
+        "nameExplicit": false,
+        "columns": [
+          "workspace_id",
+          "number"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "api_keys",
+        "name": "api_keys_key_hash_key",
+        "nameExplicit": false,
+        "columns": [
+          "key_hash"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "api_keys",
+        "name": "workspace_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "livery_app"
+        ],
+        "using": "\"api_keys\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "withCheck": "\"api_keys\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "layouts",
+        "name": "workspace_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "livery_app"
+        ],
+        "using": "\"layouts\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "withCheck": "\"layouts\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "slot_overrides",
+        "name": "workspace_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "livery_app"
+        ],
+        "using": "\"slot_overrides\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "withCheck": "\"slot_overrides\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "templates",
+        "name": "workspace_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "livery_app"
+        ],
+        "using": "\"templates\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "withCheck": "\"templates\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "theme_overrides",
+        "name": "workspace_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "livery_app"
+        ],
+        "using": "\"theme_overrides\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "withCheck": "\"theme_overrides\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "versions",
+        "name": "workspace_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "livery_app"
+        ],
+        "using": "\"versions\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "withCheck": "\"versions\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "workspaces",
+        "name": "workspace_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "livery_app"
+        ],
+        "using": "\"workspaces\".\"id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "withCheck": "\"workspaces\".\"id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "entityType": "policies"
+      }
+    }
+  ]
+}

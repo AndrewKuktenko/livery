@@ -1,0 +1,115 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "a036320e-ec7e-4edc-a4e4-12cffb3c6727",
+  "prevIds": [
+    "cc195a8a-7cc2-4a0b-9497-bb0a2a265afd"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "audit_events",
+        "level"
+      ],
+      "writes": [
+        "s|col|public.audit_events.level",
+        "n|col|public.audit_events.level",
+        "e|col|public.audit_events.level"
+      ],
+      "reads": [
+        "n|tbl|public.audit_events",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "audit_events",
+        "body"
+      ],
+      "writes": [
+        "s|col|public.audit_events.body",
+        "n|col|public.audit_events.body",
+        "e|col|public.audit_events.body"
+      ],
+      "reads": [
+        "n|tbl|public.audit_events",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "audit_events",
+        "change"
+      ],
+      "writes": [
+        "s|col|public.audit_events.change",
+        "n|col|public.audit_events.change",
+        "e|col|public.audit_events.change"
+      ],
+      "reads": [
+        "n|tbl|public.audit_events",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "audit_events",
+        "name": "level",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "audit_events",
+        "name": "body",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "audit_events",
+        "name": "change",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

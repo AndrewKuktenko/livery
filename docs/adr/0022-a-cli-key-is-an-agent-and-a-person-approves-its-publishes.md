@@ -1,0 +1,24 @@
+# A CLI key is an agent, and a person approves its publishes
+
+The API can't tell the MCP server from a script or a coding agent with a shell: they all hold a CLI key. So every publish or rollback made with a CLI key is an agent's, and a person publishes signed in (`apps/api/src/agent-publishing.ts`). The pipeline enforces it (`publishInTransaction`, `rollbackWorkspace`), so no route can forget:
+
+- **Off by default.** Unless the Workspace setting `agentsMayPublish` is on, a CLI key's `POST /v1/publish` or rollback is 403 `agent_publish_off`. The agent asks instead: `POST /v1/publish-requests` checks the drafts (422 if they fail), snapshots them, and waits for an Admin or Owner.
+- **Critical Templates never.** Even with the setting on, a CLI key's publish is 403 `critical_template` if any critical Template would send something different. "Different" is decided on the compiled bundles, not on the draft paths: for each critical Template, the resolved Theme, its compiled emails and the set of Groups and Tenants, at every level, must equal the published bundle's. A Theme, Layout or new-Tenant change reaches every Template, so it counts. A critical Template's first publish counts too.
+- **People decide, signed in.** Approving or rejecting a request, changing `agentsMayPublish` and flagging a Template critical need a signed-in Admin or Owner (`requireSignedIn` plus `publish` or the new `manageSettings` permission). An agent holding its Admin's key can't approve its own request or widen its own rights, as with key management in ADR 0011.
+- **Approval publishes what was reviewed.** Approving compares the drafts with the request's snapshot and refuses with 409 `drafts_changed` if they moved, then publishes in the approver's name (key null). With the setting on, a request that changes no critical Template publishes at once (`published`).
+- `livery push` never changes `critical`: the developer's Template definition can't unflag what an operator flagged.
+- Drafts are shared, so a request's diff can hold other people's drafts, and approving publishes all of them (publishing only the agent's changes is issue #30). A request records which of its paths the asker saved last (`fromRequester`, from the audit log), so the reviewer sees which changes are the agent's. While pending it also lists the paths edited since (`editedSince`), which is why approving would be refused.
+- Rejecting can discard the request's changes (`discardChanges`): each of its paths still holding the requested value goes back to the published value; a path edited since stays, since that is someone's newer work. Only Theme fields, Slots, the Layout and Locks are reset (`apps/api/src/draft-reset.ts`).
+
+## Considered options
+
+- **Mark MCP traffic** (a header from `livery mcp`) and gate only that: keeps CLI keys publishing for scripts, but the header is the agent's own to omit, and a coding agent with a shell can call the API directly with the same key. The rule has to hang on something the agent can't choose.
+- **Critical by draft path** (refuse diffs that touch `templates/{critical}/...`): simple, but misses Theme and Layout changes that alter a password-reset email's footer or sender, which is exactly the phishing an injected agent would try.
+- **A separate agent key type**: cleaner attribution, but people would use their CLI key for the agent anyway, and the rule would then depend on choosing the right key.
+
+## Consequences
+
+- Publishing with a CLI key no longer works by default; scripts and the reference app publish signed in. Tests publish with `workspace.owner.post("/v1/publish")`. New tests that publish with `workspace.post` get 403.
+- Comparing bundles costs a read of the published bundle on every agent publish and request. Fine at v1 sizes.
+- The audit log already records every write with its key (ADR 0011): requests, approvals (with the person, no key), settings changes and agent publishes. Refused agent publishes (403) aren't recorded, like other refusals.
+- Preview screenshots: `POST /v1/preview` takes `screenshot: "desktop" | "mobile"` and returns a base64 PNG beside the HTML (the MCP `preview` tool turns it into an image block). The renderer is `AppDeps.screenshots`, optional: Seam 1 injects a fake, `apps/editor/e2e/screenshot.spec.ts` checks the real Chromium one, and an API without a browser answers `screenshot_unavailable` instead of failing the preview. Production needs Chromium in the image (`SCREENSHOTS=1`, docs/runbook.md step 11). The browser loads only https images, fonts and stylesheets, with JavaScript off and no navigation (an iframe or meta refresh is refused). Node fetches each allowed resource itself, with a DNS lookup that refuses non-public addresses at connect time (so rebinding and trailing-dot names don't get through), at most 5 MB each; the screenshot is cut to the viewport width and 10,000 px high, and at most 20 wait for a turn.

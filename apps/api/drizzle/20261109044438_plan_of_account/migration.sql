@@ -1,0 +1,1 @@
+ALTER TABLE "accounts" ADD CONSTRAINT "accounts_plan_plans_name_fkey" FOREIGN KEY ("plan") REFERENCES "plans"("name");

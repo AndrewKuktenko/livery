@@ -1,0 +1,238 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "67588d4e-bf4b-43b3-89aa-ef8d522b61a1",
+  "prevIds": [
+    "35518e77-5ccc-41a0-8659-8393215f2dcc"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "plans"
+      ],
+      "writes": [
+        "s|tbl|public.plans",
+        "n|tbl|public.plans",
+        "e|tbl|public.plans",
+        "n|rel|public.plans",
+        "n|type|public.plans",
+        "n|rel|public.plans_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "accounts",
+        "allowance_notice_at"
+      ],
+      "writes": [
+        "s|col|public.accounts.allowance_notice_at",
+        "n|col|public.accounts.allowance_notice_at",
+        "e|col|public.accounts.allowance_notice_at"
+      ],
+      "reads": [
+        "n|tbl|public.accounts",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "plans"
+      ],
+      "writes": [
+        "s|pol|public.plans.plans_readable",
+        "n|pol|public.plans.plans_readable",
+        "e|pol|public.plans.plans_readable"
+      ],
+      "reads": [
+        "n|tbl|public.plans",
+        "n|sch|public",
+        "n|role|livery_app",
+        "e|rls|public.plans"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "plans"
+      ],
+      "writes": [
+        "s|pol|public.plans.plans_operator",
+        "n|pol|public.plans.plans_operator",
+        "e|pol|public.plans.plans_operator"
+      ],
+      "reads": [
+        "n|tbl|public.plans",
+        "n|sch|public",
+        "n|role|livery_app",
+        "e|rls|public.plans"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "plans",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "accounts",
+        "name": "allowance_notice_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "plans",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "plans",
+        "name": "monthly_allowance",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "plans",
+        "name": "daily_cap",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "plans",
+        "name": "workspaces",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "plans",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "plans",
+        "name": "plans_pkey",
+        "columns": [
+          "name"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "plans",
+        "name": "plans_readable",
+        "as": "PERMISSIVE",
+        "for": "SELECT",
+        "roles": [
+          "livery_app"
+        ],
+        "using": "true",
+        "withCheck": null,
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "plans",
+        "name": "plans_operator",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "livery_app"
+        ],
+        "using": "current_setting('app.operator_scope', true) = 'on'",
+        "withCheck": "current_setting('app.operator_scope', true) = 'on'",
+        "entityType": "policies"
+      }
+    }
+  ]
+}

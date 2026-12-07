@@ -1,0 +1,1 @@
+ALTER TABLE "workspace_settings" ADD COLUMN "level_nouns" jsonb DEFAULT '{"group":null,"tenant":null}' NOT NULL;

@@ -1,0 +1,1 @@
+ALTER TABLE "body_designs" ADD COLUMN "set_aside" boolean DEFAULT false NOT NULL;

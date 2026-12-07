@@ -1,0 +1,83 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import", "vitest"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error"
+  },
+  "options": {
+    "typeAware": true,
+    "denyWarnings": true,
+    "reportUnusedDisableDirectives": "error"
+  },
+  "ignorePatterns": [
+    ".claude/**",
+    ".emit/**",
+    ".release/**",
+    "**/node_modules/**",
+    "**/dist/**",
+    "apps/api/drizzle/**"
+  ],
+  "rules": {
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/await-thenable": "error",
+    "typescript/consistent-type-imports": "error",
+    // Asserting parsed JSON to contract types is deliberate. Bundles are trusted because
+    // they are signed (#3), not because of a runtime schema check.
+    "typescript/no-unsafe-type-assertion": "off",
+    "import/no-cycle": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "pg",
+            "message": "Query through withWorkspace() from apps/api/src/db/client.ts; the raw client lives only there."
+          },
+          {
+            "name": "@electric-sql/pglite",
+            "message": "Query through withWorkspace() from apps/api/src/db/client.ts; the raw client lives only there."
+          },
+          {
+            "name": "drizzle-orm/pglite",
+            "message": "Query through withWorkspace() from apps/api/src/db/client.ts; the raw client lives only there."
+          },
+          {
+            "name": "drizzle-orm/pglite/migrator",
+            "message": "Migrations run from apps/api/src/db/client.ts only."
+          },
+          {
+            "name": "drizzle-orm/node-postgres",
+            "message": "Query through withWorkspace() from apps/api/src/db/client.ts; the raw client lives only there."
+          },
+          {
+            "name": "drizzle-orm/node-postgres/migrator",
+            "message": "Migrations run from apps/api/src/db/client.ts only."
+          }
+        ]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["apps/api/src/db/client.ts"],
+      "rules": { "no-restricted-imports": "off" }
+    },
+    {
+      "files": [
+        "apps/api/test/postgres-lane.ts",
+        "apps/api/test/jobs.test.ts",
+        // pg-boss's own queue database, beside a Seam 1 API (docs/adr/0113).
+        "apps/api/test/inline-worker.test.ts",
+        "apps/api/test/managed-postgres.test.ts"
+      ],
+      "rules": { "no-restricted-imports": "off" }
+    },
+    {
+      // Vite bundles the editor's stylesheet from a bare import.
+      "files": ["apps/editor/src/main.tsx"],
+      "rules": { "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }] }
+    }
+  ]
+}

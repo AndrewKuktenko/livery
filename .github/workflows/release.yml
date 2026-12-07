@@ -1,0 +1,136 @@
+# Publishes liverymail, @liverymail/cli, @liverymail/send-smtp, @liverymail/send-mailgun, @liverymail/send-ses,
+# @liverymail/send-resend and @liverymail/send-sendgrid to npm when a version tag is pushed, then the Render server's Docker image to
+# ghcr.io/andrewkuktenko/livery-render-server with the same version (docs/runbook.md).
+#
+# npm trusted publishing (OIDC): no npm token is stored anywhere. Each package needs a trusted
+# publisher on npmjs.com naming this repo, this file (release.yml) and the `npm` environment.
+# Provenance is attached automatically for a public repo.
+#
+# The release gate (scripts/release/gate.ts) refuses to publish unless the tag matches every
+# package's version and liverymail has the production bundle signing key in LIVERY_PUBLIC_KEYS.
+
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  # The image alone, for a version npm already has (0.1.0 was published by hand, before this
+  # workflow ever ran): Actions → Release → Run workflow, from main.
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The published SDK version to push the Render server image for, e.g. 0.1.0
+        required: true
+        type: string
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Check, pack and publish to npm
+    # Only a tag publishes to npm; run by hand, the workflow pushes the image alone.
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+
+      # Emit, assemble dist/, pnpm pack into .release/, publint --strict, attw, smoke test,
+      # then the release gate for this tag.
+      - name: Build and check the packages
+        env:
+          TAG: ${{ github.ref_name }}
+        run: pnpm release:check --tag "$TAG"
+
+      # Trusted publishing needs npm 11.5.1 or later.
+      - run: npm install --global npm@^11.5.1
+
+      # liverymail first: the CLI depends on the exact version just published, and the adapters
+      # name it as a peer.
+      # pnpm packs @liverymail/cli as liverymail-cli-X.Y.Z.tgz, so liverymail's own tarball is the
+      # one whose name has a digit straight after `liverymail-`.
+      - run: npm publish .release/liverymail-[0-9]*.tgz --access public
+      - run: npm publish .release/liverymail-cli-*.tgz --access public
+      - run: npm publish .release/liverymail-send-smtp-*.tgz --access public
+      - run: npm publish .release/liverymail-send-mailgun-*.tgz --access public
+      - run: npm publish .release/liverymail-send-ses-*.tgz --access public
+      - run: npm publish .release/liverymail-send-resend-*.tgz --access public
+      - run: npm publish .release/liverymail-send-sendgrid-*.tgz --access public
+
+  image:
+    name: Build, test and push the Render server image to ghcr.io
+    # After the npm publish: the release gate has checked the tag against every package's version.
+    # Run by hand, there is no publish, and the version is checked against the SDK's below.
+    needs: publish
+    if: ${{ !cancelled() && (needs.publish.result == 'success' || github.event_name == 'workflow_dispatch') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write # push to ghcr.io with this job's GITHUB_TOKEN; nothing stored
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      # The image, run as docs/render-api.md says, with every example there run against it.
+      - run: pnpm test:render-image
+
+      # The SDK's version (the tag without its v), and `latest` unless it's a prerelease.
+      - name: Image tags
+        id: tags
+        env:
+          TAG: ${{ github.event_name == 'workflow_dispatch' && format('v{0}', inputs.version) || github.ref_name }}
+        run: |
+          image=ghcr.io/andrewkuktenko/livery-render-server
+          version="${TAG#v}"
+          # The image carries the SDK in this checkout: refuse a version that isn't its own.
+          sdk="$(node -p "require('./packages/sdk/package.json').version")"
+          if [[ "$version" != "$sdk" ]]; then
+            echo "::error::The image would be tagged $version, but liverymail here is $sdk"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          {
+            echo "tags<<TAGS"
+            echo "$image:$version"
+            if [[ "$version" != *-* ]]; then echo "$image:latest"; fi
+            echo "TAGS"
+          } >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/render-server/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          build-args: VERSION=${{ steps.tags.outputs.version }}
+          tags: ${{ steps.tags.outputs.tags }}
+          push: true

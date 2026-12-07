@@ -1,0 +1,3 @@
+# Scratch projects the tests make and remove (cli.test.ts, commonjs.test.ts).
+.cjs-*/
+commonjs/.tsc-*/

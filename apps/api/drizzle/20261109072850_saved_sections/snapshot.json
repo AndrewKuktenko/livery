@@ -1,0 +1,272 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "1ea0f4a8-fcff-40db-a3ca-ee573463d3a7",
+  "prevIds": [
+    "959a2706-34a6-4326-a7be-b5c4b20e4acf"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "saved_sections"
+      ],
+      "writes": [
+        "s|tbl|public.saved_sections",
+        "n|tbl|public.saved_sections",
+        "e|tbl|public.saved_sections",
+        "n|rel|public.saved_sections",
+        "n|type|public.saved_sections",
+        "n|rel|public.saved_sections_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "saved_sections",
+        "saved_sections_workspace"
+      ],
+      "writes": [
+        "s|idx|public.saved_sections_workspace",
+        "n|idx|public.saved_sections_workspace",
+        "e|idx|public.saved_sections_workspace",
+        "n|rel|public.saved_sections_workspace"
+      ],
+      "reads": [
+        "n|tbl|public.saved_sections",
+        "n|sch|public",
+        "n|col|public.saved_sections.workspace_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "saved_sections"
+      ],
+      "writes": [
+        "s|fk|public.saved_sections.saved_sections_workspace_id_workspaces_id_fkey",
+        "n|fk|public.saved_sections.saved_sections_workspace_id_workspaces_id_fkey",
+        "e|fk|public.saved_sections.saved_sections_workspace_id_workspaces_id_fkey",
+        "n|con|public.saved_sections.saved_sections_workspace_id_workspaces_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.saved_sections",
+        "n|sch|public",
+        "n|tbl|public.workspaces",
+        "n|sch|public",
+        "n|col|public.saved_sections.workspace_id",
+        "n|col|public.workspaces.id",
+        "e|uniqueness|public.workspaces.id"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "saved_sections"
+      ],
+      "writes": [
+        "s|pol|public.saved_sections.workspace_isolation",
+        "n|pol|public.saved_sections.workspace_isolation",
+        "e|pol|public.saved_sections.workspace_isolation"
+      ],
+      "reads": [
+        "n|tbl|public.saved_sections",
+        "n|sch|public",
+        "n|role|livery_app",
+        "e|rls|public.saved_sections"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "saved_sections",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "saved_sections",
+        "name": "id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "saved_sections",
+        "name": "workspace_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "saved_sections",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "saved_sections",
+        "name": "content",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "saved_sections",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "saved_sections",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "saved_sections",
+        "name": "saved_sections_workspace",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspace_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "saved_sections",
+        "name": "saved_sections_workspace_id_workspaces_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspace_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "workspaces",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "saved_sections",
+        "name": "saved_sections_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "saved_sections",
+        "name": "workspace_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "livery_app"
+        ],
+        "using": "\"saved_sections\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "withCheck": "\"saved_sections\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "entityType": "policies"
+      }
+    }
+  ]
+}

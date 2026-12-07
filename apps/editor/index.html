@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Livery</title>
+    <!-- The mark (src/components/livery-mark.tsx): three bands on a dark tile. -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='5' fill='%231c2330'/%3E%3Cpath d='M3 15 L9 5 h3 L6 15 Z' fill='%235b7fe8'/%3E%3Cpath d='M8 15 L14 5 h2 L10 15 Z' fill='%232bb3c4'/%3E%3Cpath d='M12 15 L17 6.7 V10 L15 15 Z' fill='%23c176d6'/%3E%3C/svg%3E"
+    />
+    <!-- The browser's own colours before the styles arrive. Light, as the editor is unless dark
+      mode was switched on; once loaded, index.css decides. -->
+    <meta name="color-scheme" content="light" />
+    <!-- Dark, if dark mode was switched on in this browser (src/colour-mode.ts): before the page
+      paints, so it never shows light first. -->
+    <script>
+      try {
+        if (localStorage.getItem("livery.darkMode") === "on") {
+          delete document.documentElement.dataset.mode;
+          document.querySelector('meta[name="color-scheme"]').content = "dark";
+        }
+      } catch {}
+    </script>
+    <!--
+      The session is read while the editor's code downloads, not after it has run: the editor's
+      own read (src/session.ts) then takes this answer. `crossorigin` makes the request the same
+      as that read's (same origin, with the cookie), or the browser would ask twice. Only for
+      the pages whose route reads the session before it opens (src/router.tsx): on any other
+      (sign-in, sign-up, an invitation), the answer would wait unused and be given to the read
+      made after signing in or joining, which must see the new session.
+    -->
+    <script>
+      if (/^\/($|[aw]\/|notifications(\/|$)|oauth\/consent(\/|$))/.test(location.pathname)) {
+        const link = document.createElement("link");
+        link.rel = "preload";
+        link.as = "fetch";
+        link.href = "/v1/auth/get-session";
+        link.crossOrigin = "anonymous";
+        document.head.append(link);
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,3 @@
+See {{ reference }} [https://stayline.example/b/{{ reference }}?a=1&b=2]
+
+Cancel [help@stayline.example]

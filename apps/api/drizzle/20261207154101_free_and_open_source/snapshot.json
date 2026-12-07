@@ -1,0 +1,104 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "0eb38e55-1ab2-4912-8478-8ad941585f00",
+  "prevIds": [
+    "43a3f541-d65f-4c13-ad80-ba5d2f5b3db5"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "account_billing"
+      ],
+      "writes": [
+        "s|pol|public.account_billing.account_isolation",
+        "n|pol|public.account_billing.account_isolation",
+        "e|pol|public.account_billing.account_isolation"
+      ],
+      "reads": [
+        "n|tbl|public.account_billing",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "account_billing"
+      ],
+      "writes": [
+        "s|tbl|public.account_billing",
+        "n|tbl|public.account_billing",
+        "e|tbl|public.account_billing",
+        "n|rel|public.account_billing",
+        "n|type|public.account_billing"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"account_billing\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"account_billing\",\"account_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"account_billing\",\"stripe_customer_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"account_billing\",\"stripe_subscription_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"account_billing\",\"plan\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"account_billing\",\"interval\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"account_billing\",\"past_due\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"account_billing\",\"renews_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"account_billing\",\"ends_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"account_billing\",\"created_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"account_billing\",\"updated_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"account_billing\",\"account_billing_account_id_accounts_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"account_billing\",\"account_billing_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "policies\u0000[\"public\",\"account_billing\",\"account_isolation\"]"
+    }
+  ]
+}

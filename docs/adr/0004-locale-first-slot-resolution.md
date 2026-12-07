@@ -1,0 +1,12 @@
+# Slots resolve locale first, then level, and compile to one email per locale
+
+A Slot has a value per level (Workspace, Group, Tenant) and per locale, so a recipient's value can come from two directions. We resolve **locale first**: walk the recipient's locale chain (`fr-CA` → `fr` → `en-US`, built by `localeChain` in `packages/render/src/locale.ts`) and, for each locale, take the nearest level that has a value in it (`resolveSlots` in `packages/compile/src/locales.ts`). So for a `fr-CA` recipient a Tenant's `fr` beats the Workspace's `fr`, and the Workspace's `fr` beats the Tenant's `en-US`; for a `de` recipient the Tenant's `en-US` wins, because `fr` is not in `de`'s chain. A recipient gets their language whenever any level has it, at the cost of a Tenant's English customisation not reaching its French recipients until someone writes the Tenant's `fr`. Each Slot falls back on its own, so a French subject can sit over an English body. A Slot Lock (#6, ADR 0013) drops the levels below the Locking level for that Slot in every locale; locale-first resolution then runs over the rest.
+
+Every Slot must have an en-US value, since every chain ends there; publish fails with `missing_default_locale` otherwise. That guarantee means every locale resolves the same set of Slot names, so compile renders the Layout and runs MJML once per Template and splices each locale's Slot sources into the same HTML. The bundle holds `templates[key].locales[locale]` for en-US plus every locale any level has a value in, each already resolved along its own chain. The SDK picks the first locale in the recipient's chain that the bundle has; that gives the same result as resolving per Slot at send time, because a locale with no values anywhere has no entry and its chain moves on to the next one. `render()` reports the locale it used.
+
+(Superseded in part by ADR 0069: there are no levels any more, so a Slot takes the Workspace's value in the first locale of the chain that has one. Locale first still holds.)
+
+## Considered options
+
+- Level first (a Tenant's `en-US` beats the Workspace's `fr`): keeps Tenant customisations, but French recipients of a Tenant that customised only English get English, which is the blank-email problem in another form.
+- Ship the HTML once plus each locale's Slot sources, and splice in the SDK: smaller bundles, but the splice and its token check move into the SDK and the bundle changes more than this needs. Worth revisiting if Tenants × locales make bundles too large.

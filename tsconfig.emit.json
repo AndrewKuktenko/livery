@@ -1,0 +1,41 @@
+{
+  // Emits JS and declarations for the published packages (liverymail, @liverymail/cli and the
+  // send adapters) into .emit/, mirroring the repo layout. scripts/release/build-packages.ts
+  // then copies what each package reaches into its dist/. Inside the repo nothing uses this
+  // output (docs/adr/0001).
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "rootDir": ".",
+    "outDir": ".emit"
+  },
+  "include": [
+    // Every module of the vendored packages is a root file, so TS 7 never takes one for an
+    // external library (reached through node_modules/@livery/*, or node_modules/liverymail from
+    // the CLI) and skips emitting it.
+    "packages/sdk/src/**/*.ts",
+    "packages/render/src/**/*.ts",
+    "packages/contract/src/**/*.ts",
+    "packages/mcp/src/**/*.ts"
+  ],
+  "files": [
+    "packages/sdk/src/index.ts",
+    "packages/cli/src/index.ts",
+    "packages/cli/src/bin.ts",
+    "packages/send-smtp/src/index.ts",
+    "packages/send-mailgun/src/index.ts",
+    "packages/send-ses/src/index.ts",
+    "packages/send-resend/src/index.ts",
+    "packages/send-sendgrid/src/index.ts",
+    // Vendored into liverymail and the CLI (they are private workspace packages).
+    "packages/render/src/index.ts",
+    "packages/contract/src/index.ts",
+    "packages/mcp/src/index.ts",
+    "packages/contract/src/signing.ts",
+    "packages/contract/src/bundle-types.ts",
+    "packages/contract/src/api-key.ts",
+    "packages/contract/src/alert-types.ts",
+    "packages/contract/src/locale.ts"
+  ]
+}

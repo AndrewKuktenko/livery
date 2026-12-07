@@ -1,0 +1,5 @@
+The Harbour & Co. Building
+
+Front desk: 9 to 5, {{ date }}
+
+See you soon, {{ firstName }}

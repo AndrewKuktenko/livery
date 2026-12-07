@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.base.json",
+  "include": ["apps/*/src", "apps/*/test", "packages/*/src", "packages/*/test", "scripts", "*.ts"],
+  // The editor runs in a browser (DOM, JSX, bundler resolution): apps/editor/tsconfig.json.
+  "exclude": ["apps/editor"]
+}

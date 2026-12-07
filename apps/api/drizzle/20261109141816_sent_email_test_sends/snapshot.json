@@ -1,0 +1,47 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "33930a30-2c73-4b15-bedd-59281ce6d610",
+  "prevIds": [
+    "b7fa3c8b-81cc-484e-95f5-d8db3aa9aee0"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "sent_emails",
+        "test_send"
+      ],
+      "writes": [
+        "s|col|public.sent_emails.test_send",
+        "n|col|public.sent_emails.test_send",
+        "e|col|public.sent_emails.test_send"
+      ],
+      "reads": [
+        "n|tbl|public.sent_emails",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "sent_emails",
+        "name": "test_send",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "2ab3e349-1796-434e-b061-9b1c6456bf7e",
+  "prevIds": [
+    "75f79060-8e83-40f5-89d3-4daf949ca93e"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "getting_started_dismissals"
+      ],
+      "writes": [
+        "s|tbl|public.getting_started_dismissals",
+        "n|tbl|public.getting_started_dismissals",
+        "e|tbl|public.getting_started_dismissals",
+        "n|rel|public.getting_started_dismissals",
+        "n|type|public.getting_started_dismissals",
+        "n|rel|public.getting_started_dismissals_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "getting_started_dismissals"
+      ],
+      "writes": [
+        "s|fk|public.getting_started_dismissals.getting_started_dismissals_workspace_id_workspaces_id_fkey",
+        "n|fk|public.getting_started_dismissals.getting_started_dismissals_workspace_id_workspaces_id_fkey",
+        "e|fk|public.getting_started_dismissals.getting_started_dismissals_workspace_id_workspaces_id_fkey",
+        "n|con|public.getting_started_dismissals.getting_started_dismissals_workspace_id_workspaces_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.getting_started_dismissals",
+        "n|sch|public",
+        "n|tbl|public.workspaces",
+        "n|sch|public",
+        "n|col|public.getting_started_dismissals.workspace_id",
+        "n|col|public.workspaces.id",
+        "e|uniqueness|public.workspaces.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "getting_started_dismissals"
+      ],
+      "writes": [
+        "s|fk|public.getting_started_dismissals.getting_started_dismissals_user_id_users_id_fkey",
+        "n|fk|public.getting_started_dismissals.getting_started_dismissals_user_id_users_id_fkey",
+        "e|fk|public.getting_started_dismissals.getting_started_dismissals_user_id_users_id_fkey",
+        "n|con|public.getting_started_dismissals.getting_started_dismissals_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.getting_started_dismissals",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.getting_started_dismissals.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "getting_started_dismissals"
+      ],
+      "writes": [
+        "s|pol|public.getting_started_dismissals.workspace_isolation",
+        "n|pol|public.getting_started_dismissals.workspace_isolation",
+        "e|pol|public.getting_started_dismissals.workspace_isolation"
+      ],
+      "reads": [
+        "n|tbl|public.getting_started_dismissals",
+        "n|sch|public",
+        "n|role|livery_app",
+        "e|rls|public.getting_started_dismissals"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "getting_started_dismissals",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "getting_started_dismissals",
+        "name": "workspace_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "getting_started_dismissals",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "getting_started_dismissals",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "getting_started_dismissals",
+        "name": "getting_started_dismissals_workspace_id_workspaces_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspace_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "workspaces",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "getting_started_dismissals",
+        "name": "getting_started_dismissals_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "getting_started_dismissals",
+        "name": "getting_started_dismissals_pkey",
+        "columns": [
+          "workspace_id",
+          "user_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "getting_started_dismissals",
+        "name": "workspace_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "livery_app"
+        ],
+        "using": "\"getting_started_dismissals\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "withCheck": "\"getting_started_dismissals\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "entityType": "policies"
+      }
+    }
+  ]
+}

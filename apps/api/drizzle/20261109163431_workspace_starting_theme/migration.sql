@@ -1,0 +1,1 @@
+ALTER TABLE "workspaces" ADD COLUMN "starting_theme" jsonb DEFAULT '{}' NOT NULL;

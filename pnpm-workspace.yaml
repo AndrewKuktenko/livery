@@ -1,0 +1,87 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Supply-chain defaults (pnpm 11): keep the 1-day minimum release age and strict dependency builds.
+minimumReleaseAge: 1440
+strictDepBuilds: true
+
+# One version of each shared dependency across the workspace.
+# Fast-moving dependencies are pinned exactly (see research/STACK.md section 4).
+catalog:
+  "@arethetypeswrong/cli": 0.18.5
+  # The dashboard's faces (apps/editor).
+  "@fontsource-variable/hanken-grotesk": 5.3.0
+  "@fontsource/commit-mono": 5.3.0
+  "@better-auth/api-key": 1.7.18
+  "@better-auth/mcp": 1.7.18
+  "@better-auth/oauth-provider": 1.7.18
+  "@dnd-kit/core": 6.3.1
+  "@dnd-kit/sortable": 10.0.0
+  "@electric-sql/pglite": 0.5.15
+  "@hono/node-server": 2.1.6
+  "@hono/zod-openapi": 1.6.3
+  "@modelcontextprotocol/client": 2.4.0
+  "@modelcontextprotocol/server": 2.4.0
+  "@playwright/test": 1.64.1
+  "@seriousme/openapi-schema-validator": 2.11.0
+  # The editor's own Sentry project (docs/adr/0112): the same version as @sentry/node.
+  "@sentry/browser": 11.10.0
+  "@sentry/node": 11.10.0
+  "@tailwindcss/vite": 4.3.4
+  "@tanstack/react-query": 5.105.3
+  "@tanstack/react-router": 1.170.46
+  # The designer's rich-text editor (ADR 0043): one version for every @tiptap package.
+  "@tiptap/core": 3.32.1
+  "@tiptap/extension-text-align": 3.32.1
+  "@tiptap/extension-text-style": 3.32.1
+  "@tiptap/extensions": 3.32.1
+  "@tiptap/pm": 3.32.1
+  "@tiptap/react": 3.32.1
+  "@tiptap/starter-kit": 3.32.1
+  "@testcontainers/postgresql": 12.2.1
+  "@types/mjml": 5.4.2
+  "@types/node": ^24.10.0
+  "@types/pg": 8.23.1
+  "@types/react": 19.3.0
+  "@types/react-dom": 19.3.0
+  "@vitejs/plugin-react": 6.2.1
+  aws4fetch: 1.0.20
+  better-auth: 1.7.18
+  class-variance-authority: 0.7.1
+  clsx: 2.1.1
+  drizzle-kit: 1.0.0-rc.5
+  drizzle-orm: 1.0.0-rc.5
+  hono: 4.13.16
+  liquidjs: ^10.30.1
+  mailparser: 3.14.1
+  # Turns the READMEs into the site's documentation pages (apps/site).
+  marked: 18.2.0
+  mjml: 5.4.1
+  nodemailer: 10.3.1
+  oxlint: 1.91.0
+  oxlint-tsgolint: 7.0.2005
+  pg: 8.23.1
+  pg-boss: 12.38.0
+  # Same version as @playwright/test, so both use the Chromium that `playwright install` fetched.
+  playwright-core: 1.64.1
+  posthog-js: 1.448.0
+  prettier: 3.9.10
+  publint: 0.3.25
+  react: 19.3.1
+  react-dom: 19.3.1
+  smtp-server: 3.21.3
+  tailwind-merge: 3.7.0
+  tailwindcss: 4.3.4
+  typescript: 7.0.2
+  vite: 8.3.5
+  vitest: 5.1.0
+  zod: 4.6.7
+
+# Build scripts pulled in by Testcontainers and posthog-js. None are needed: ssh2 and
+# cpu-features fall back to pure JS, and protobufjs and core-js only print a notice.
+allowBuilds:
+  core-js: false
+  cpu-features: false
+  protobufjs: false
+  ssh2: false

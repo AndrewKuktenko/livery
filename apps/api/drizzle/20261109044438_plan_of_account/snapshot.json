@@ -1,0 +1,56 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "0cf3ef10-5ee7-4224-98cb-df080f6952c7",
+  "prevIds": [
+    "3635c2ff-5196-49bd-966a-f3b346c288cd"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "accounts"
+      ],
+      "writes": [
+        "s|fk|public.accounts.accounts_plan_plans_name_fkey",
+        "n|fk|public.accounts.accounts_plan_plans_name_fkey",
+        "e|fk|public.accounts.accounts_plan_plans_name_fkey",
+        "n|con|public.accounts.accounts_plan_plans_name_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.accounts",
+        "n|sch|public",
+        "n|tbl|public.plans",
+        "n|sch|public",
+        "n|col|public.accounts.plan",
+        "n|col|public.plans.name",
+        "e|uniqueness|public.plans.name"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "accounts",
+        "name": "accounts_plan_plans_name_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "plan"
+        ],
+        "schemaTo": "public",
+        "tableTo": "plans",
+        "columnsTo": [
+          "name"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    }
+  ]
+}

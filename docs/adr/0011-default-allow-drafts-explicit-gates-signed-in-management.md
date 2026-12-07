@@ -1,0 +1,17 @@
+# Authorization: a default policy per caller, explicit gates, and people-only key management
+
+Every `/v1` request resolves to one principal in the `authenticate` middleware (`apps/api/src/auth/middleware.ts`): a member (signed in with the `livery-workspace` header naming the Workspace, or through their CLI key), an SDK key, or a signed-in person with no Workspace. A default policy then applies: SDK keys reach only the bundle and alert routes; a person without a Workspace can only create one or accept an invitation; any member may read, and any member, Editors included, may write drafts. Routes that need more say so with `requirePermission(...)` in `app.ts` or their `register*Routes` (publish, members, keys, the audit log); roles map to permissions in `auth/roles.ts`. We chose default-allow-for-drafts over a per-route permission table because routes are being added by parallel tickets, and a new draft route should work for Editors without anyone remembering to list it, while anything stronger than a draft has to opt in explicitly.
+
+A CLI key is checked against its member's current role on every request, so promoting, demoting or removing a member changes what their keys can do immediately. Creating or rotating keys, inviting, changing roles and removing members need a signed-in person: no API key can do them, not even an Owner's. That is stricter than "an agent can do what its human can", on purpose: a leaked CLI key can't mint more keys or let someone in.
+
+The `recordWrites` middleware writes one audit row per successful non-GET request that has a Workspace, with the member and/or key. It runs after the route, in its own transaction, so it covers every route, including ones added later, without each route remembering to log.
+
+## Consequences
+
+- New routes that need Admin rights must add `requirePermission(...)` (publish and rollback already do; Locks, #6, needs `"manageLocks"`). Forgetting means Editors can call them.
+- Creating, renaming, moving and deleting Groups and Tenants takes `"manageLevels"` (Admins and Owners), though they were first left under the draft default. A level change is a Lock change in disguise: deleting a Group or Tenant deletes its overrides with their Locks, and moving a Tenant to another Group (or out of one) takes it out from under its Group's Locks, so an Editor could undo a Lock without `"manageLocks"`. Editors still read Groups and Tenants and draft overrides at any level.
+- A Version's author is the member who published or rolled back, plus the CLI key they used (`keyId`, null when signed in), so agent publishes are attributed to their human. Since ADR 0022 a CLI key publishes or rolls back only when the Workspace allows agents to, and never a change to a critical Template.
+- New SDK-key routes must be added to `SDK_ROUTES` in the middleware. New person-level routes (no Workspace) go in `PERSON_ROUTES`.
+- If the audit insert fails, the write has already happened and the request returns 500. Moving the audit row into the route's transaction would close that gap at the cost of every route opting in.
+- Signed-in requests need a custom header (`livery-workspace`) or a JSON body, so browsers can't send them cross-site without a CORS preflight.
+- Embed keys follow the same rule: only a signed-in Admin or Owner creates or revokes them, or changes the allowed embed origins, and `livery embed-key create` is refused (ADR 0032).

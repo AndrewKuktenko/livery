@@ -1,0 +1,7 @@
+#!/bin/sh
+# Runs `pnpm check` before every push: the guard that holds when CI doesn't run (it stopped
+# over GitHub billing for every merge from 2026-11-13). Set up by `pnpm install` (the root
+# `prepare` script points core.hooksPath here). Skip once with `git push --no-verify`.
+# The editor's e2e tests aren't in it: run `pnpm test:e2e` for a change to the editor.
+echo "pre-push: pnpm check (skip with git push --no-verify)" >&2
+exec pnpm check

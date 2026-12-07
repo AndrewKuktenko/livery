@@ -1,0 +1,370 @@
+@import "tailwindcss";
+@import "./designer/email-html.css";
+@import "./designer/designer.css";
+
+/*
+ * Type, shared with the site (apps/site, .claude/design-sync.md "Morning light"): Source Serif 4
+ * for page titles, Hanken Grotesk for text and controls, Commit Mono for code. All served from
+ * here, nothing from elsewhere. The serif is the site's display cut (src/fonts/README.md).
+ */
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./fonts/source-serif-4-display.woff2") format("woff2");
+  unicode-range:
+    U+0020-007E, U+00A0-00FF, U+2010-2027, U+2030-203A, U+20AC, U+2190-2193, U+2212, U+2713;
+}
+/*
+ * Stand-ins while a face loads, sized to its widths and line metrics (measured for the site,
+ * apps/site/src/styles.css), so text doesn't shift when the real face arrives.
+ */
+@font-face {
+  font-family: "Serif Fallback";
+  font-weight: 100 900;
+  src:
+    local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif"), local("Tinos");
+  size-adjust: 100.1%;
+  ascent-override: 103.5%;
+  descent-override: 33.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Sans Fallback";
+  font-weight: 100 549;
+  src: local("Arial"), local("ArialMT"), local("Helvetica");
+  size-adjust: 100.8%;
+  ascent-override: 99.2%;
+  descent-override: 30.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Sans Fallback";
+  font-weight: 550 900;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold");
+  size-adjust: 93.8%;
+  ascent-override: 106.6%;
+  descent-override: 32.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2")
+    format("woff2-variations");
+}
+@font-face {
+  font-family: "Commit Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("@fontsource/commit-mono/files/commit-mono-latin-400-normal.woff2") format("woff2");
+}
+
+/*
+ * Tokens. Components read them as bg-primary, text-muted-foreground, and so on. The look is the
+ * site's "Morning light" (.claude/design-sync.md): sea-ink on warm paper, one sea-green accent,
+ * structure drawn with hairlines, a shadow only on what floats over the page.
+ *
+ * Light, the default (index.html sets `data-mode="light"`), is the second block below. Dark
+ * (dark mode switched on in the You menu, src/colour-mode.ts) is the same palette at night: deep
+ * sea for the page, a step lighter for surfaces, pale ink.
+ */
+:root {
+  color-scheme: dark;
+  --canvas: #10181b;
+  --background: #172226;
+  --foreground: #eef2ee;
+  --muted: #1f2c30;
+  --muted-foreground: #a3b2b1;
+  /*
+   * Two roles that used to share one colour. --ink fills the main action (a button reads as ink
+   * on paper); --primary is the one accent: links, what's chosen, switches that are on, focus.
+   */
+  --ink: #eef2ee;
+  --ink-foreground: #10181b;
+  --primary: #7cc7cf;
+  --primary-foreground: #10181b;
+  --destructive: #f0897d;
+  --warning: #e6b05a;
+  --success: #7fcf9f;
+  --border: rgb(255 255 255 / 0.12);
+  /* A field's edge: 3:1 on every surface, where cards and dividers (--border) stay hairlines. */
+  --field: #687b7b;
+  --ring: #7cc7cf;
+  /*
+   * What the designer draws over the email (usually white): the selection outline, the block's
+   * name chip, the drop line, focus on canvas blocks. The light accent, since the pale one is too
+   * faint on white.
+   */
+  --select: #1f6f78;
+  --select-foreground: #ffffff;
+
+  /*
+   * Depth. Cards and fields are drawn by their hairline alone (xs: none). The chosen segment of a
+   * switch is outlined (sm). What floats over the page (md to xl: toolbars, menus, tips, dialogs)
+   * gets one soft fall with a hairline round it.
+   */
+  --depth-xs: 0 0 #0000;
+  --depth-sm: 0 0 0 1px rgb(255 255 255 / 0.12);
+  --depth-md: 0 0 0 1px rgb(255 255 255 / 0.12), 0 10px 24px -12px rgb(0 0 0 / 0.6);
+  --depth-lg: 0 0 0 1px rgb(255 255 255 / 0.12), 0 20px 44px -22px rgb(0 0 0 / 0.7);
+  --depth-xl: 0 0 0 1px rgb(255 255 255 / 0.12), 0 34px 70px -30px rgb(0 0 0 / 0.7);
+  /* A filled button is flat: its fill is enough. */
+  --depth-button: 0 0 #0000;
+  /* What dims the page under a dialog or the phone menu. */
+  --scrim: rgb(5 10 12 / 0.6);
+
+  /* Motion: one curve that starts fast and settles, so nothing snaps and nothing drags. */
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root[data-mode="light"] {
+  color-scheme: light;
+  --canvas: #fbf9f4;
+  --background: #ffffff;
+  --foreground: #1c2a2e;
+  --muted: #f2efe7;
+  --muted-foreground: #51605f;
+  --ink: #1c2a2e;
+  --ink-foreground: #fbf9f4;
+  --primary: #1f6f78;
+  --primary-foreground: #ffffff;
+  /* Each passes 4.5:1 as text on the page, on white, on --muted and on its own 10% tint. */
+  --destructive: #b42f2a;
+  --warning: #8a5300;
+  --success: #2a6b45;
+  --border: rgb(28 42 46 / 0.13);
+  --field: #7d8a89;
+  --ring: #1f6f78;
+  --select: #1f6f78;
+  --select-foreground: #ffffff;
+
+  --depth-xs: 0 0 #0000;
+  --depth-sm: 0 0 0 1px rgb(28 42 46 / 0.13);
+  --depth-md: 0 0 0 1px rgb(28 42 46 / 0.13), 0 10px 24px -12px rgb(12 30 36 / 0.28);
+  --depth-lg: 0 0 0 1px rgb(28 42 46 / 0.13), 0 20px 44px -22px rgb(12 30 36 / 0.4);
+  --depth-xl: 0 0 0 1px rgb(28 42 46 / 0.13), 0 34px 70px -30px rgb(12 30 36 / 0.5);
+  --depth-button: 0 0 #0000;
+  --scrim: rgb(28 42 46 / 0.32);
+}
+
+@theme inline {
+  --font-sans: "Hanken Grotesk", "Sans Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Source Serif 4", "Serif Fallback", "Times New Roman", serif;
+  --font-mono: "Commit Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --color-canvas: var(--canvas);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-destructive: var(--destructive);
+  --color-warning: var(--warning);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-field: var(--field);
+  --color-ring: var(--ring);
+  --color-select: var(--select);
+  --color-select-foreground: var(--select-foreground);
+
+  /* Corners by role: chips and inline code 6px, controls 10px, cards, panels and dialogs 12px. */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 0.75rem;
+
+  /* Depth, per mode (the --depth-* values above). */
+  --shadow-xs: var(--depth-xs);
+  --shadow-sm: var(--depth-sm);
+  --shadow-md: var(--depth-md);
+  --shadow-lg: var(--depth-lg);
+  --shadow-xl: var(--depth-xl);
+
+  --default-transition-duration: 160ms;
+  --default-transition-timing-function: var(--ease-settle);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    font-feature-settings: "kern", "liga";
+    /* What the keyboard moves to is scrolled clear of the sticky header, not under it. */
+    scroll-padding-top: 4.5rem;
+    scrollbar-color: color-mix(in srgb, var(--foreground) 22%, transparent) transparent;
+  }
+  body {
+    @apply bg-canvas font-sans text-foreground antialiased;
+    caret-color: var(--primary);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  /*
+   * Whatever can be pressed or typed in eases between its colours (hover, focus, pressed, chosen)
+   * instead of snapping. Nothing moves or grows. A component that names its own transition
+   * overrides this.
+   */
+  a,
+  button,
+  summary,
+  input,
+  select,
+  textarea,
+  [role="button"],
+  [role="tab"],
+  [role^="menuitem"],
+  [role="option"] {
+    transition-property: color, background-color, border-color, box-shadow, opacity;
+    transition-duration: 160ms;
+    transition-timing-function: var(--ease-settle);
+  }
+  /*
+   * A link, a disclosure line, a checkbox or a radio that draws no ring of its own gets the same
+   * ring as everything else, not the browser's. One that draws its own says `outline-none`, and
+   * keeps its corners.
+   */
+  a:not(.outline-none):focus-visible,
+  summary:not(.outline-none):focus-visible,
+  input[type="checkbox"]:focus-visible,
+  input[type="radio"]:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--ring) 70%, transparent);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+  /* Native checkboxes, radios and ranges take the accent, not the browser's blue. */
+  :root {
+    accent-color: var(--ring);
+  }
+  code,
+  kbd,
+  pre,
+  samp {
+    @apply font-mono;
+  }
+  /* Inline code in running text: tinted, not boxed, so a sentence stays a sentence. */
+  :not(pre) > code {
+    @apply rounded-sm bg-muted px-1 py-px text-[0.92em] whitespace-nowrap;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--ring) 30%, transparent);
+  }
+}
+
+/*
+ * A page's title is set in the serif at its regular weight, as the site's headings are; card and
+ * panel titles stay in the sans. A layer of its own, declared after Tailwind's, so it outranks
+ * the weight a title's classes name. A title set in code (`font-mono`, a key's name) keeps it, and
+ * an email's own headings on the canvas are the email's.
+ */
+@layer titles {
+  h1:not(.font-mono, .email-html *) {
+    font-family: var(--font-display);
+    font-weight: 400;
+    /*
+     * 22px on 1.25, the size the titles had in the sans, so nothing below a title moves. (At 24px
+     * the designer's text bar, placed on whole pixels, lands a pixel off the block's own tools.)
+     */
+    font-size: 1.375rem;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+}
+
+/*
+ * Things that open over the page fade in, they don't pop or move: a dialog and its backdrop fade
+ * together; menus and tips fade too, since they're placed by measuring and must not move while
+ * they show. Closing is instant: the page is what's wanted then.
+ */
+dialog[open] {
+  transition: opacity 180ms var(--ease-settle);
+  @starting-style {
+    opacity: 0;
+  }
+}
+dialog[open]::backdrop {
+  transition: opacity 180ms ease-out;
+  @starting-style {
+    opacity: 0;
+  }
+}
+[popover]:popover-open {
+  transition: opacity 120ms ease-out;
+  @starting-style {
+    opacity: 0;
+  }
+}
+.toast-in {
+  animation: toast-in 200ms var(--ease-settle);
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/*
+ * Forced colours (Windows' contrast themes) drop backgrounds and shadows, which is how focus and
+ * "chosen" are drawn here: both get an outline instead, in the system's own colours.
+ */
+@media (forced-colors: active) {
+  [aria-pressed="true"],
+  [aria-current="page"],
+  [role="radiogroup"] label:has(:checked) {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+  /* After "chosen", and as specific, so a chosen thing with the focus shows the focus. */
+  :focus-visible,
+  label:has(:focus-visible),
+  [role="radiogroup"] label:has(:focus-visible) {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  /* A backdrop isn't matched by the rule above; dialogs, panels and toasts appear at once. */
+  dialog[open]::backdrop,
+  dialog[open],
+  [popover]:popover-open {
+    transition: none;
+  }
+  .toast-in {
+    animation: none;
+  }
+}
+
+/*
+ * Dropdowns (components/ui/input.tsx): the browser's own arrow sits hard against the edge, so
+ * each draws a chevron instead, as far in from the right as the text is from the left. Its colour
+ * is the mode's secondary text (an image can't read a token, so each mode names it).
+ */
+@layer components {
+  .select-arrow {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23a3b2b1' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 6.25 8 9.75l3.5-3.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem 1rem;
+  }
+  :root[data-mode="light"] .select-arrow {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2351605f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 6.25 8 9.75l3.5-3.5'/%3E%3C/svg%3E");
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@livery/readme-examples",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@livery/api": "workspace:*",
+    "@liverymail/cli": "workspace:*",
+    "@liverymail/send-mailgun": "workspace:*",
+    "@liverymail/send-resend": "workspace:*",
+    "@liverymail/send-sendgrid": "workspace:*",
+    "@liverymail/send-ses": "workspace:*",
+    "@liverymail/send-smtp": "workspace:*",
+    "liverymail": "workspace:*",
+    "mailparser": "catalog:",
+    "nodemailer": "catalog:",
+    "smtp-server": "catalog:",
+    "zod": "catalog:"
+  }
+}

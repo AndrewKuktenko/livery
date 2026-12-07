@@ -1,0 +1,324 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "edda0f3a-f77c-41c3-ab4e-6aca6526fbbb",
+  "prevIds": [
+    "35460f91-923d-416e-a3f4-3dc1dc468ebd"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "starters"
+      ],
+      "writes": [
+        "s|tbl|public.starters",
+        "n|tbl|public.starters",
+        "e|tbl|public.starters",
+        "n|rel|public.starters",
+        "n|type|public.starters",
+        "n|rel|public.starters_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "templates",
+        "name"
+      ],
+      "writes": [
+        "s|col|public.templates.name",
+        "n|col|public.templates.name",
+        "e|col|public.templates.name"
+      ],
+      "reads": [
+        "n|tbl|public.templates",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "templates",
+        "source"
+      ],
+      "writes": [
+        "s|col|public.templates.source",
+        "n|col|public.templates.source",
+        "e|col|public.templates.source"
+      ],
+      "reads": [
+        "n|tbl|public.templates",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "starters",
+        "starters_workspace_id_index"
+      ],
+      "writes": [
+        "s|idx|public.starters_workspace_id_index",
+        "n|idx|public.starters_workspace_id_index",
+        "e|idx|public.starters_workspace_id_index",
+        "n|rel|public.starters_workspace_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.starters",
+        "n|sch|public",
+        "n|col|public.starters.workspace_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "starters"
+      ],
+      "writes": [
+        "s|fk|public.starters.starters_workspace_id_workspaces_id_fkey",
+        "n|fk|public.starters.starters_workspace_id_workspaces_id_fkey",
+        "e|fk|public.starters.starters_workspace_id_workspaces_id_fkey",
+        "n|con|public.starters.starters_workspace_id_workspaces_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.starters",
+        "n|sch|public",
+        "n|tbl|public.workspaces",
+        "n|sch|public",
+        "n|col|public.starters.workspace_id",
+        "n|col|public.workspaces.id",
+        "e|uniqueness|public.workspaces.id"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "starters"
+      ],
+      "writes": [
+        "s|pol|public.starters.workspace_isolation",
+        "n|pol|public.starters.workspace_isolation",
+        "e|pol|public.starters.workspace_isolation"
+      ],
+      "reads": [
+        "n|tbl|public.starters",
+        "n|sch|public",
+        "n|role|livery_app",
+        "e|rls|public.starters"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "starters",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "starters",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "starters",
+        "name": "workspace_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "starters",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "starters",
+        "name": "content",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "starters",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "templates",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "templates",
+        "name": "source",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'code'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "starters",
+        "name": "starters_workspace_id_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "workspace_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "starters",
+        "name": "starters_workspace_id_workspaces_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspace_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "workspaces",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "starters",
+        "name": "starters_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "starters",
+        "name": "workspace_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "livery_app"
+        ],
+        "using": "\"starters\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "withCheck": "\"starters\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "entityType": "policies"
+      }
+    }
+  ]
+}

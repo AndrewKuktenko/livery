@@ -1,0 +1,18 @@
+pnpm-lock.yaml
+node_modules
+dist
+coverage
+# Prose and generated files are not reformatted.
+*.md
+*.pdf
+business/
+research/
+images/
+apps/api/drizzle/
+apps/api/test/golden/
+.claude/
+.emit/
+.release/
+test-results
+playwright-report
+.impeccable/

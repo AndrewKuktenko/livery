@@ -1,0 +1,58 @@
+{
+  "name": "@livery/api",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "dev": "node --watch src/main.ts",
+    "start": "node --import ./src/instrument.ts src/main.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node src/migrate.ts",
+    "signing-key": "node src/generate-signing-key.ts",
+    "worker": "node --import ./src/instrument.ts src/worker.ts",
+    "resign-manifests": "node src/resign-manifests.ts",
+    "reseal-secrets": "node src/reseal-secrets.ts",
+    "resume-sending": "node src/resume-sending.ts",
+    "set-plan": "node src/set-plan.ts"
+  },
+  "dependencies": {
+    "@better-auth/api-key": "catalog:",
+    "@better-auth/mcp": "catalog:",
+    "@better-auth/oauth-provider": "catalog:",
+    "@electric-sql/pglite": "catalog:",
+    "@hono/node-server": "catalog:",
+    "@hono/zod-openapi": "catalog:",
+    "@livery/compile": "workspace:*",
+    "@livery/contract": "workspace:*",
+    "@livery/mcp": "workspace:*",
+    "@livery/render": "workspace:*",
+    "@liverymail/send-mailgun": "workspace:*",
+    "@liverymail/send-resend": "workspace:*",
+    "@liverymail/send-sendgrid": "workspace:*",
+    "@liverymail/send-ses": "workspace:*",
+    "@liverymail/send-smtp": "workspace:*",
+    "@modelcontextprotocol/server": "catalog:",
+    "@sentry/node": "catalog:",
+    "aws4fetch": "catalog:",
+    "better-auth": "catalog:",
+    "drizzle-orm": "catalog:",
+    "hono": "catalog:",
+    "liverymail": "workspace:*",
+    "nodemailer": "catalog:",
+    "pg": "catalog:",
+    "pg-boss": "catalog:",
+    "playwright-core": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@liverymail/cli": "workspace:*",
+    "@modelcontextprotocol/client": "catalog:",
+    "@testcontainers/postgresql": "catalog:",
+    "@types/pg": "catalog:",
+    "drizzle-kit": "catalog:",
+    "mailparser": "catalog:",
+    "smtp-server": "catalog:"
+  }
+}

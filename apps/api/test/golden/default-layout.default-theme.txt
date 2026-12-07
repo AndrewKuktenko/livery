@@ -1,0 +1,3 @@
+Hi {{ firstName | escape }}, see you on {{ date }} & after.
+
+Questions? Just reply to this email.

@@ -1,0 +1,27 @@
+{
+  "name": "@livery/render-server",
+  "private": true,
+  "description": "The Render server: POST /v1/render over the liverymail SDK, hosted or self-hosted.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "start": "node --import ./src/instrument.ts src/main.ts",
+    "dev": "node --watch src/main.ts",
+    "openapi": "node src/write-openapi.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "catalog:",
+    "@hono/zod-openapi": "catalog:",
+    "@livery/contract": "workspace:*",
+    "@sentry/node": "catalog:",
+    "hono": "catalog:",
+    "liquidjs": "catalog:",
+    "liverymail": "workspace:*"
+  },
+  "devDependencies": {
+    "@seriousme/openapi-schema-validator": "catalog:"
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "46af5efd-9568-442a-9025-802383ad3b38",
+  "prevIds": [
+    "c33b66c6-b527-4f77-ae11-0a576e7fb319"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "embed_keys"
+      ],
+      "writes": [
+        "s|pol|public.embed_keys.workspace_isolation",
+        "n|pol|public.embed_keys.workspace_isolation",
+        "e|pol|public.embed_keys.workspace_isolation"
+      ],
+      "reads": [
+        "n|tbl|public.embed_keys",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "embed_settings"
+      ],
+      "writes": [
+        "s|pol|public.embed_settings.workspace_isolation",
+        "n|pol|public.embed_settings.workspace_isolation",
+        "e|pol|public.embed_settings.workspace_isolation"
+      ],
+      "reads": [
+        "n|tbl|public.embed_settings",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "embed_keys"
+      ],
+      "writes": [
+        "s|tbl|public.embed_keys",
+        "n|tbl|public.embed_keys",
+        "e|tbl|public.embed_keys",
+        "n|rel|public.embed_keys",
+        "n|type|public.embed_keys"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "embed_settings"
+      ],
+      "writes": [
+        "s|tbl|public.embed_settings",
+        "n|tbl|public.embed_settings",
+        "e|tbl|public.embed_settings",
+        "n|rel|public.embed_settings",
+        "n|type|public.embed_settings"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"embed_keys\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"embed_settings\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"embed_keys\",\"key_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"embed_keys\",\"workspace_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"embed_keys\",\"name\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"embed_keys\",\"public_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"embed_keys\",\"created_by\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"embed_keys\",\"created_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"embed_keys\",\"revoked_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"embed_settings\",\"workspace_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"embed_settings\",\"allowed_origins\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"embed_settings\",\"updated_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"embed_settings\",\"tenant_publishing\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"embed_keys_workspace_id_created_at_index\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"embed_keys\",\"embed_keys_workspace_id_workspaces_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"embed_settings\",\"embed_settings_workspace_id_workspaces_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"embed_keys\",\"embed_keys_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"embed_settings\",\"embed_settings_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "policies\u0000[\"public\",\"embed_keys\",\"workspace_isolation\"]"
+    },
+    {
+      "op": "drop",
+      "key": "policies\u0000[\"public\",\"embed_settings\",\"workspace_isolation\"]"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "a7c7d17d-21b8-41d9-888a-6870c70b4834",
+  "prevIds": [
+    "e1ac4255-fdad-42af-a49f-db029e01c0b3"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_unique",
+      "statementTarget": [
+        "table",
+        "public",
+        "workspaces"
+      ],
+      "writes": [
+        "s|uq|public.workspaces.workspaces_slug_key",
+        "n|uq|public.workspaces.workspaces_slug_key",
+        "e|uq|public.workspaces.workspaces_slug_key",
+        "n|con|public.workspaces.workspaces_slug_key",
+        "n|rel|public.workspaces_slug_key"
+      ],
+      "reads": [
+        "n|tbl|public.workspaces",
+        "n|sch|public",
+        "e|col|public.workspaces.slug"
+      ],
+      "sharedWrites": [
+        "e|uniqueness|public.workspaces.slug"
+      ]
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "workspaces",
+        "workspaces_account_id_index"
+      ],
+      "writes": [
+        "s|idx|public.workspaces_account_id_index",
+        "n|idx|public.workspaces_account_id_index",
+        "e|idx|public.workspaces_account_id_index",
+        "n|rel|public.workspaces_account_id_index"
+      ],
+      "reads": [
+        "e|tbl|public.workspaces",
+        "n|sch|public",
+        "e|col|public.workspaces.account_id"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "add_unique",
+      "statementTarget": [
+        "table",
+        "public",
+        "workspaces"
+      ],
+      "writes": [
+        "s|uq|public.workspaces.workspaces_account_slug",
+        "n|uq|public.workspaces.workspaces_account_slug",
+        "e|uq|public.workspaces.workspaces_account_slug",
+        "n|con|public.workspaces.workspaces_account_slug",
+        "n|rel|public.workspaces_account_slug"
+      ],
+      "reads": [
+        "n|tbl|public.workspaces",
+        "n|sch|public",
+        "n|col|public.workspaces.account_id",
+        "n|col|public.workspaces.slug"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "workspaces",
+        "name": "workspaces_account_slug",
+        "nameExplicit": true,
+        "columns": [
+          "account_id",
+          "slug"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"workspaces_account_id_index\"]"
+    },
+    {
+      "op": "drop",
+      "key": "uniques\u0000[\"public\",\"workspaces\",\"workspaces_slug_key\"]"
+    }
+  ]
+}

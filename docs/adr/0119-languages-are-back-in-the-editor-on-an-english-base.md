@@ -1,0 +1,24 @@
+# Languages are back in the editor, on an English base
+
+Spec #50 made the editor English only (#53): the API, the Bundle and the SDK kept locales, and a second language could be written only through the API or by an assistant. It removed a translation UI that was on every screen while nobody needed a second language. On 2026-11-17 simulated buyers asked "Can I write the Spanish version in the editor?", and the owner asked for it (2026-11-18), deciding three things: English stays the base, the UI stays out of sight until it's used, and a Workspace's own emails come first.
+
+**An email is written in several languages in the editor, one at a time, and an email with English alone shows no language at all.**
+
+- **English is the base.** The Locale chain is unchanged: it ends at en-US, and publishing still refuses a text another language has and English lacks (`missing_default_locale`). So the editor writes English first where a field can say so: a subject, a preview text or an image's description that English doesn't have can't be started in another language, and the text version is written by hand in English only. Nothing else is held back: a text block or a button whose English is empty can still be written in another language on the canvas, and the publish check catches it, in the editor's words. In another language "Plain text" is read-only and says whose text its readers get: the one made from that language's design, or one written in it through the API (or in the language it falls back to, `fr` for `fr-CA`). The one written in English is for English readers alone: the text version is the one Slot the Locale chain doesn't carry down to en-US, since a reader in French would get English beside their French email. A main language per Workspace is not part of this.
+- **Quiet until used.** "Add a language…" is in an email's ⋯ menu. The switcher (beside Desktop, Mobile and Inbox) shows only once the email has a second language. The language open is in the address (`?language=fr`), absent for English.
+- **Nothing new is stored.** An email's languages are the locales its text exists in, as the API derives them, plus those of the Saved sections it keeps in sync (the published email has those too). A language just added lives in the address until its first text is saved; left without a word, it leaves nothing.
+- **The layout is shared; words differ.** Blocks, their order, style, pictures and links are the same in every language. A block added while another language is open gets its starting text in English.
+- **What isn't written shows the English, marked.** On the canvas a text or a button whose words fall back to English says "In English", and the switcher counts them with the subject and the preview text. Not counted, and never marked: a text that is only fields, numbers or punctuation, image descriptions, HTML blocks, Locked blocks and a synced section's text. A text typed the same as the English counts as written.
+- **Removing a language** takes its text out of that email as drafts, after asking; it's live at the next publish. It is offered only where the email has text of its own in it.
+- **Sending.** Send test uses the language open. Send to recipients asks which language once an email has more than one: `POST /v1/templates/{key}/send` takes an optional `locale`, as Send test does. Recipients get the live email, so a language whose text isn't published yet is listed but can't be chosen ("French (not published yet)"): it would go out in English. The editor reads which languages are live from the drafts and what a publish would change (`liveLanguages`).
+- **By name, never by code.** The editor and the Audit log say "French" and "French (Canada)" (`languageName`, in the contract's locale module); "locale" stays a developer's word.
+
+## Still in English
+
+An Account's Saved sections are written in English only: their page and their placing into a common email have no language, and a synced one reads in English in every language. They are the next piece of work.
+
+Common emails and their Locked blocks were in English only too, until ADR 0122: the Account now writes a common email's other languages, once, and every Workspace's copy gets them, Locked blocks included. A copy still can't add a language of its own ("<Account> writes this email's languages."); one that has another, written through the API, shows it, and going back to the Account's version says that text goes.
+
+Not built, by decision: tracking which translations are out of date after the English changes (the part of the old UI that put notes on every screen), translating for anyone, a different picture or link per language, right-to-left layout (so the list of languages to add offers none written that way), and languages on the list of emails or in an email's History.
+
+`apps/editor/e2e/languages.spec.ts` drives all of it with a real mouse; `apps/api/test/editor-send.test.ts` and `audit-log.test.ts` hold the API's part.

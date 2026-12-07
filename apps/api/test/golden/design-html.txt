@@ -1,0 +1,3 @@
+Ref {{ reference }} & {{ date }}Manage [https://stayline.example/b/{{ reference }}?a=1&b=2]
+
+{% if firstName %}Hi {{ firstName }}{% endif %}

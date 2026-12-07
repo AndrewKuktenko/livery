@@ -1,0 +1,47 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "c2cec306-8b9f-45c6-a22d-7d49aa0e55c5",
+  "prevIds": [
+    "df1f7016-504b-41f9-ba6e-2c98f7e2d604"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "workspace_settings",
+        "level_nouns"
+      ],
+      "writes": [
+        "s|col|public.workspace_settings.level_nouns",
+        "n|col|public.workspace_settings.level_nouns",
+        "e|col|public.workspace_settings.level_nouns"
+      ],
+      "reads": [
+        "n|tbl|public.workspace_settings",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "workspace_settings",
+        "name": "level_nouns",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'{\"group\":null,\"tenant\":null}'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

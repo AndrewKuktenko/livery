@@ -1,0 +1,5 @@
+Tom & Jerry's
+
+Hi {{ firstName | escape }}, see you on {{ date }} & after.
+
+Tom & Jerry's <b>Inn</b> "5 > 3" {{ '{' }}{ firstName }} {{ '{' }}% if true %}x{{ '{' }}% endif %}

@@ -1,0 +1,9 @@
+Your stay
+
+Check-in {{ date }}
+
+Ref {{ reference }}
+
+Manage [https://stayline.example]
+
+See you soon

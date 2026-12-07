@@ -1,0 +1,244 @@
+/*
+ * A text Element's HTML as a mail app shows it, on the designer's canvas and in its rich-text
+ * editor: Tailwind's reset takes the browser's defaults away, and email keeps them.
+ */
+.email-html {
+  overflow-wrap: anywhere;
+}
+.email-html p {
+  margin: 1em 0;
+}
+.email-html h1 {
+  margin: 0.67em 0;
+  font-size: 2em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.email-html h2 {
+  margin: 0.83em 0;
+  font-size: 1.5em;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.email-html h3 {
+  margin: 1em 0;
+  font-size: 1.17em;
+  font-weight: 700;
+}
+.email-html h4,
+.email-html h5,
+.email-html h6 {
+  margin: 1.33em 0;
+  font-weight: 700;
+}
+.email-html ul,
+.email-html ol {
+  margin: 1em 0;
+  padding-left: 40px;
+}
+.email-html ul {
+  list-style: disc;
+}
+.email-html ol {
+  list-style: decimal;
+}
+/*
+ * On the canvas a text block's paragraphs are spaced as the sent email's (docs/adr/0089). As it
+ * comes, the email gives every paragraph 13 px above and below, the first and last included, and
+ * headings and lists the mail app's own. With a paragraph spacing set (the block's
+ * --text-gap, and --text-edge: 0px), each top-level paragraph, heading and list has that much
+ * below it, and there's none above the first or below the last.
+ */
+.canvas-text > p {
+  --own-margin: 13px;
+}
+.canvas-text > h1 {
+  --own-margin: 0.67em;
+}
+.canvas-text > h2 {
+  --own-margin: 0.83em;
+}
+.canvas-text > h3,
+.canvas-text > ul,
+.canvas-text > ol,
+.canvas-text > blockquote {
+  --own-margin: 1em;
+}
+.canvas-text > h4,
+.canvas-text > h5,
+.canvas-text > h6 {
+  --own-margin: 1.33em;
+}
+.canvas-text > :is(p, h1, h2, h3, h4, h5, h6, ul, ol, blockquote) {
+  margin-top: var(--text-edge, var(--own-margin));
+  margin-bottom: var(--text-gap, var(--own-margin));
+}
+.canvas-text > :nth-last-child(1 of p, h1, h2, h3, h4, h5, h6, ul, ol, blockquote) {
+  margin-bottom: var(--text-edge, var(--own-margin));
+}
+/*
+ * A heading on the canvas is as the email has it (packages/compile/src/headings.ts): a multiple
+ * of the text's size, with the text's line height unless the text sets a size or line height of
+ * its own (then --h1-line and the rest, in proportion to the heading's size). Unset, a variable
+ * makes the line height inherited.
+ */
+.canvas-text h1 {
+  line-height: var(--h1-line);
+}
+.canvas-text h2 {
+  line-height: var(--h2-line);
+}
+.canvas-text h3 {
+  font-size: 1.17em;
+  line-height: var(--h3-line);
+}
+/*
+ * On a phone (docs/adr/0104) each heading has the size the phone gives it (--h1-size and the
+ * rest, from designer/phone.ts) and a line height in proportion, as compile writes it.
+ */
+.phone-sizes .canvas-text h1 {
+  font-size: var(--h1-size, 2em);
+  line-height: 1.2;
+}
+.phone-sizes .canvas-text h2 {
+  font-size: var(--h2-size, 1.5em);
+  line-height: 1.2;
+}
+.phone-sizes .canvas-text h3 {
+  font-size: var(--h3-size, 1.17em);
+  line-height: 1.2;
+}
+/* With a paragraph spacing set, each list's items but its last have it below them too. */
+.canvas-text li:not(:last-child) {
+  margin-bottom: var(--text-gap, 0px);
+}
+
+.email-html li > p {
+  margin: 0;
+}
+/* Words with a size of their own: their line grows to hold them, 1.25 times their size, as the
+   email writes it (packages/compile/src/text-sizes.ts, docs/adr/0101). */
+.email-html span[style*="font-size"][style*="px"]:not([style*="line-height"]) {
+  line-height: 1.25;
+}
+.email-html strong,
+.email-html b {
+  font-weight: 700;
+}
+.email-html em,
+.email-html i {
+  font-style: italic;
+}
+.email-html u {
+  text-decoration: underline;
+}
+.email-html s,
+.email-html strike,
+.email-html del {
+  text-decoration: line-through;
+}
+.email-html a,
+.email-html .email-link {
+  color: var(--email-link, #1f2937);
+  text-decoration: var(--email-link-decoration, underline);
+}
+/* A link's words given a colour (a span inside the link): the email gives the link that colour
+   too, so its underline follows (packages/compile/src/links.ts). Here the words draw their own
+   underline, in their colour, over the link's; none where the links have none (docs/adr/0095). */
+.email-html a [style*="color"],
+.email-html .email-link [style*="color"] {
+  text-decoration: var(--email-link-decoration, underline);
+}
+.email-html img {
+  display: inline;
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+.email-html img.broken {
+  min-width: 1.25rem;
+  min-height: 1.25rem;
+  outline: 1px dashed rgb(0 0 0 / 0.25);
+}
+.email-html table {
+  border-collapse: collapse;
+}
+.email-html blockquote {
+  margin: 1em 40px;
+}
+
+/* A variable: a chip, never edited letter by letter. A soft tint in the text's own font, as a
+   highlighted word: the sample the email would read ("Ada"), its words on hover. Its colour is
+   the text's own turned toward blue, and its tint and edge are of that colour: dark text on a
+   light background makes a dark blue chip, light text on a dark one (a photo, a dark card) a light
+   blue one, so a chip reads wherever its text does. Its sample wraps as the email's words do,
+   its tint carried onto each line. */
+.liquid-chip {
+  display: inline;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  margin: 0;
+  padding: 0 0.2em;
+  border: 0;
+  border-radius: 0.375em;
+  color: color-mix(in srgb, currentColor 50%, #2563eb);
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 35%, transparent);
+  font: inherit;
+  font-style: normal;
+  line-height: inherit;
+  text-decoration: none;
+  vertical-align: baseline;
+  cursor: default;
+}
+.ProseMirror-selectednode.liquid-chip,
+.ProseMirror .liquid-chip.ProseMirror-selectednode {
+  outline: 2px solid #1d4ed8;
+}
+/* "Highlight fields" off: each field in the email's own colours, as a recipient reads it; a
+   dotted line under it on hover still says it's a field. */
+[data-fields="plain"] .liquid-chip {
+  padding: 0;
+  color: inherit;
+  background: none;
+  box-shadow: none;
+}
+[data-fields="plain"] .liquid-chip:hover {
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+}
+/* A Liquid tag ({% if %}): a small marker that does nothing on the canvas. */
+.liquid-tag {
+  display: inline-block;
+  margin: 0 1px;
+  padding: 0 0.3em;
+  border-radius: 0.25em;
+  background: rgb(217 119 6 / 0.12);
+  color: #92400e;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.7em;
+  line-height: 1.6;
+  vertical-align: middle;
+}
+.email-image-placeholder {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.25rem;
+  padding: 0 0.4em;
+  border: 1px dashed rgb(0 0 0 / 0.25);
+  border-radius: 0.25em;
+  color: #6b7280;
+  font-size: 0.75em;
+}
+
+/* The rich editor's empty paragraph shows what's inherited. */
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: #9ca3af;
+  pointer-events: none;
+}
+.ProseMirror {
+  white-space: pre-wrap;
+}

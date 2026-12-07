@@ -1,0 +1,439 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "b56e2a2c-feb5-42d5-8b71-04fcc62c0133",
+  "prevIds": [
+    "a5153390-1f42-49f1-a20e-431680738499"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "tenant_editing_off"
+      ],
+      "writes": [
+        "s|tbl|public.tenant_editing_off",
+        "n|tbl|public.tenant_editing_off",
+        "e|tbl|public.tenant_editing_off",
+        "n|rel|public.tenant_editing_off",
+        "n|type|public.tenant_editing_off",
+        "n|rel|public.tenant_editing_off_pkey",
+        "n|rel|public.tenant_editing_off_target"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "audit_events",
+        "actor"
+      ],
+      "writes": [
+        "s|col|public.audit_events.actor",
+        "n|col|public.audit_events.actor",
+        "e|col|public.audit_events.actor"
+      ],
+      "reads": [
+        "n|tbl|public.audit_events",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "test_mail_log",
+        "editor_id"
+      ],
+      "writes": [
+        "s|col|public.test_mail_log.editor_id",
+        "n|col|public.test_mail_log.editor_id",
+        "e|col|public.test_mail_log.editor_id"
+      ],
+      "reads": [
+        "n|tbl|public.test_mail_log",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "test_mail_log",
+        "member_id"
+      ],
+      "writes": [
+        "s|colprop|public.test_mail_log.member_id.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.test_mail_log",
+        "n|sch|public",
+        "n|col|public.test_mail_log.member_id"
+      ],
+      "sqlHash": "3613070ff78c341e"
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tenant_editing_off"
+      ],
+      "writes": [
+        "s|fk|public.tenant_editing_off.tenant_editing_off_workspace_id_workspaces_id_fkey",
+        "n|fk|public.tenant_editing_off.tenant_editing_off_workspace_id_workspaces_id_fkey",
+        "e|fk|public.tenant_editing_off.tenant_editing_off_workspace_id_workspaces_id_fkey",
+        "n|con|public.tenant_editing_off.tenant_editing_off_workspace_id_workspaces_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.tenant_editing_off",
+        "n|sch|public",
+        "n|tbl|public.workspaces",
+        "n|sch|public",
+        "n|col|public.tenant_editing_off.workspace_id",
+        "n|col|public.workspaces.id",
+        "e|uniqueness|public.workspaces.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tenant_editing_off"
+      ],
+      "writes": [
+        "s|fk|public.tenant_editing_off.tenant_editing_off_group_id_groups_id_fkey",
+        "n|fk|public.tenant_editing_off.tenant_editing_off_group_id_groups_id_fkey",
+        "e|fk|public.tenant_editing_off.tenant_editing_off_group_id_groups_id_fkey",
+        "n|con|public.tenant_editing_off.tenant_editing_off_group_id_groups_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.tenant_editing_off",
+        "n|sch|public",
+        "n|tbl|public.groups",
+        "n|sch|public",
+        "n|col|public.tenant_editing_off.group_id",
+        "n|col|public.groups.id",
+        "e|uniqueness|public.groups.id"
+      ]
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "test_mail_log"
+      ],
+      "writes": [
+        "s|ck|public.test_mail_log.test_mail_log_one_sender",
+        "n|ck|public.test_mail_log.test_mail_log_one_sender",
+        "e|ck|public.test_mail_log.test_mail_log_one_sender",
+        "n|con|public.test_mail_log.test_mail_log_one_sender"
+      ],
+      "reads": [
+        "n|tbl|public.test_mail_log",
+        "n|sch|public",
+        "n|col|public.test_mail_log.member_id",
+        "n|col|public.test_mail_log.editor_id"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "tenant_editing_off"
+      ],
+      "writes": [
+        "s|pol|public.tenant_editing_off.workspace_isolation",
+        "n|pol|public.tenant_editing_off.workspace_isolation",
+        "e|pol|public.tenant_editing_off.workspace_isolation"
+      ],
+      "reads": [
+        "n|tbl|public.tenant_editing_off",
+        "n|sch|public",
+        "n|role|livery_app",
+        "e|rls|public.tenant_editing_off"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "tenant_editing_off",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "audit_events",
+        "name": "actor",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tenant_editing_off",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tenant_editing_off",
+        "name": "workspace_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tenant_editing_off",
+        "name": "group_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tenant_editing_off",
+        "name": "theme_field",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tenant_editing_off",
+        "name": "template_key",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tenant_editing_off",
+        "name": "slot",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tenant_editing_off",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "test_mail_log",
+        "name": "editor_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tenant_editing_off",
+        "name": "tenant_editing_off_workspace_id_workspaces_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspace_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "workspaces",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tenant_editing_off",
+        "name": "tenant_editing_off_group_id_groups_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "group_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "groups",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tenant_editing_off",
+        "name": "tenant_editing_off_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tenant_editing_off",
+        "name": "tenant_editing_off_target",
+        "nameExplicit": true,
+        "columns": [
+          "workspace_id",
+          "group_id",
+          "theme_field",
+          "template_key",
+          "slot"
+        ],
+        "nullsNotDistinct": true,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tenant_editing_off",
+        "name": "tenant_editing_off_one_target",
+        "value": "(\"theme_field\" is not null and \"template_key\" is null and \"slot\" is null) or (\"theme_field\" is null and \"template_key\" is not null and \"slot\" is not null)",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "test_mail_log",
+        "name": "test_mail_log_one_sender",
+        "value": "(\"member_id\" is null) <> (\"editor_id\" is null)",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tenant_editing_off",
+        "name": "workspace_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "livery_app"
+        ],
+        "using": "\"tenant_editing_off\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "withCheck": "\"tenant_editing_off\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"test_mail_log\",\"member_id\"]",
+      "set": {
+        "notNull": false
+      }
+    }
+  ]
+}

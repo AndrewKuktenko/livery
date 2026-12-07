@@ -1,0 +1,117 @@
+# Livery's API, pg-boss worker and hosted Render server on Fly.io: one app, one region, three
+# process groups, one image.
+# For the first pilot production is ONE machine (docs/adr/0113): the `app` group, 512 MB, always
+# on, running the API and the pg-boss worker in one process (LIVERY_WORKER=inline below), so Fly's
+# bill stays under its $5 waiver. The `worker` and `render` groups stay defined but are scaled to
+# 0 (`fly scale count app=1 worker=0 render=0`). Deploy with `--process-groups app` (runbook,
+# Deploy): a plain `fly deploy` creates a machine for every group that has none.
+# The API also serves the built editor on its own origin (docs/adr/0029).
+# Deploy, roll back and rotate keys with docs/runbook.md. Secrets (never in this file) are
+# listed there too.
+
+app = "livery-api"            # the human picks the real name at `fly apps create` (runbook)
+primary_region = "iad"        # everything, Postgres included, stays in this one region
+kill_signal = "SIGINT"        # main.ts and worker.ts drain on SIGINT/SIGTERM
+kill_timeout = "30s"
+
+[build]
+  dockerfile = "apps/api/Dockerfile"   # build context stays the repo root
+
+[deploy]
+  # Runs once per deploy in a temporary machine with the new image and the app's secrets,
+  # before any machine is updated. A non-zero exit stops the deploy. Uses DATABASE_OWNER_URL
+  # (the owner role on the direct, unpooled host): SQL migrations, then pg-boss's schema.
+  release_command = "node src/migrate.ts"
+  release_command_timeout = "5m"
+  strategy = "rolling"
+
+[env]
+  NODE_ENV = "production"
+  PORT = "8080"
+  SENTRY_ENVIRONMENT = "production"
+  # The app machine runs the worker's jobs too (main.ts, docs/adr/0113), with pg-boss on the
+  # DATABASE_DIRECT_URL secret; it refuses to start without it. Remove this line when the
+  # `worker` group is scaled up, or both will run the jobs (harmless, but pointless).
+  LIVERY_WORKER = "inline"
+  # Read only by the render process group (apps/render-server/src/config.ts). It polls the API at
+  # the LIVERY_API_URL secret, and trusts the keys built into the SDK.
+  LIVERY_RENDER_MODE = "hosted"
+
+[processes]
+  app = "node --import ./src/instrument.ts src/main.ts"
+  # Scaled to 0 for now: the app runs these jobs inline (LIVERY_WORKER above). The step up is
+  # `fly scale count worker=1` with LIVERY_WORKER removed (docs/adr/0113).
+  worker = "node --import ./src/instrument.ts src/worker.ts"
+  # Scaled to 0 for now (docs/adr/0113); `fly scale count render=1` brings it back.
+  # The hosted Render server (docs/render-api.md, docs/adr/0041), from the same image: the image's
+  # working directory is apps/api, so its paths are absolute.
+  # It shares the app's secrets, so render-env.sh starts it with only the variables it reads:
+  # the process rendering untrusted Liquid never holds the database URLs, signing key or cloud
+  # credentials. A separate Fly app would isolate it further (runbook, "Render server").
+  render = "sh /app/apps/render-server/bin/render-env.sh node --import /app/apps/render-server/src/instrument.ts /app/apps/render-server/src/main.ts"
+
+[http_service]
+  processes = ["app"]
+  internal_port = 8080
+  force_https = true
+  # Always on: SDKs poll every minute, a cold start would delay every first poll, and the inline
+  # worker's crons need a running machine. One machine: `fly scale count app=1 worker=0 render=0`
+  # (runbook).
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 200
+    hard_limit = 250
+
+  [[http_service.checks]]
+    grace_period = "15s"
+    interval = "15s"
+    timeout = "5s"
+    method = "GET"
+    path = "/healthz"
+
+[[vm]]
+  processes = ["app"]
+  size = "shared-cpu-1x"
+  memory = "512mb"   # about $3.69/mo always on; the API and the worker's jobs together
+
+[[vm]]
+  processes = ["worker"]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+
+# The Render server on port 8788 of the app's hostnames: https://<app>.fly.dev:8788 for now, its
+# own hostname (render.<domain>) once the domain is set up (docs/render-api.md). Fly routes to a process group by port, not by path, and the shared IPv4
+# address serves any port with the TLS handler. Always on, like the API: each machine keeps its
+# Workspaces' bundles in memory only, and a cold start would refetch them. Scaled to 0 for the
+# first pilot (docs/adr/0113); `fly scale count render=1` brings it back (runbook).
+[[services]]
+  processes = ["render"]
+  internal_port = 8080
+  protocol = "tcp"
+  auto_stop_machines = "off"
+  auto_start_machines = true
+
+  [[services.ports]]
+    port = 8788
+    handlers = ["tls", "http"]
+
+  [services.concurrency]
+    type = "requests"
+    soft_limit = 200
+    hard_limit = 250
+
+  [[services.http_checks]]
+    grace_period = "10s"
+    interval = "15s"
+    timeout = "5s"
+    method = "get"
+    path = "/healthz"
+
+[[vm]]
+  processes = ["render"]
+  size = "shared-cpu-1x"
+  memory = "512mb"

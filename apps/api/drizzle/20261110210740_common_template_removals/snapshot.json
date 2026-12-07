@@ -1,0 +1,364 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "b8a910ef-e484-457c-a11c-767858d93116",
+  "prevIds": [
+    "5e71d936-e212-4cc0-991f-a71f7f3c4ad1",
+    "3adecb1a-aeb6-49c4-8e36-e62e6095b6f8"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "common_template_removals"
+      ],
+      "writes": [
+        "s|tbl|public.common_template_removals",
+        "n|tbl|public.common_template_removals",
+        "e|tbl|public.common_template_removals",
+        "n|rel|public.common_template_removals",
+        "n|type|public.common_template_removals",
+        "n|rel|public.common_template_removals_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "common_template_removals"
+      ],
+      "writes": [
+        "s|fk|public.common_template_removals.common_template_removals_rI36I9K3qdST_fkey",
+        "n|fk|public.common_template_removals.common_template_removals_rI36I9K3qdST_fkey",
+        "e|fk|public.common_template_removals.common_template_removals_rI36I9K3qdST_fkey",
+        "n|con|public.common_template_removals.common_template_removals_rI36I9K3qdST_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.common_template_removals",
+        "n|sch|public",
+        "n|tbl|public.common_templates",
+        "n|sch|public",
+        "n|col|public.common_template_removals.common_template_id",
+        "n|col|public.common_templates.id",
+        "e|uniqueness|public.common_templates.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "common_template_removals"
+      ],
+      "writes": [
+        "s|fk|public.common_template_removals.common_template_removals_workspace_id_workspaces_id_fkey",
+        "n|fk|public.common_template_removals.common_template_removals_workspace_id_workspaces_id_fkey",
+        "e|fk|public.common_template_removals.common_template_removals_workspace_id_workspaces_id_fkey",
+        "n|con|public.common_template_removals.common_template_removals_workspace_id_workspaces_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.common_template_removals",
+        "n|sch|public",
+        "n|tbl|public.workspaces",
+        "n|sch|public",
+        "n|col|public.common_template_removals.workspace_id",
+        "n|col|public.workspaces.id",
+        "e|uniqueness|public.workspaces.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "common_template_removals"
+      ],
+      "writes": [
+        "s|fk|public.common_template_removals.common_template_removals_account_id_accounts_id_fkey",
+        "n|fk|public.common_template_removals.common_template_removals_account_id_accounts_id_fkey",
+        "e|fk|public.common_template_removals.common_template_removals_account_id_accounts_id_fkey",
+        "n|con|public.common_template_removals.common_template_removals_account_id_accounts_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.common_template_removals",
+        "n|sch|public",
+        "n|tbl|public.accounts",
+        "n|sch|public",
+        "n|col|public.common_template_removals.account_id",
+        "n|col|public.accounts.id",
+        "e|uniqueness|public.accounts.id"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "common_template_removals"
+      ],
+      "writes": [
+        "s|pol|public.common_template_removals.account_isolation",
+        "n|pol|public.common_template_removals.account_isolation",
+        "e|pol|public.common_template_removals.account_isolation"
+      ],
+      "reads": [
+        "n|tbl|public.common_template_removals",
+        "n|sch|public",
+        "n|role|livery_app",
+        "e|rls|public.common_template_removals"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "common_template_removals",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "common_template_removals",
+        "name": "common_template_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "common_template_removals",
+        "name": "workspace_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "common_template_removals",
+        "name": "account_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "common_template_removals",
+        "name": "key",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "common_template_removals",
+        "name": "member_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "common_template_removals",
+        "name": "status",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "common_template_removals",
+        "name": "error",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "common_template_removals",
+        "name": "attempts",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "common_template_removals",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "common_template_removals",
+        "name": "common_template_removals_rI36I9K3qdST_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "common_template_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "common_templates",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "common_template_removals",
+        "name": "common_template_removals_workspace_id_workspaces_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspace_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "workspaces",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "common_template_removals",
+        "name": "common_template_removals_account_id_accounts_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "account_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "accounts",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "common_template_removals",
+        "name": "common_template_removals_pkey",
+        "columns": [
+          "common_template_id",
+          "workspace_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "common_template_removals",
+        "name": "account_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "livery_app"
+        ],
+        "using": "\"common_template_removals\".\"account_id\" = (select nullif(current_setting('app.account_id', true), '')::uuid)",
+        "withCheck": "\"common_template_removals\".\"account_id\" = (select nullif(current_setting('app.account_id', true), '')::uuid)",
+        "entityType": "policies"
+      }
+    }
+  ]
+}

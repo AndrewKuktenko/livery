@@ -1,0 +1,3603 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "ffcdcb84-9053-4f2d-954f-7a2a4a96d8d8",
+  "prevIds": [
+    "9b2ccc57-e11d-4e3a-9196-0844cced0f59"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_access_tokens"
+      ],
+      "writes": [
+        "s|tbl|public.assistant_access_tokens",
+        "n|tbl|public.assistant_access_tokens",
+        "e|tbl|public.assistant_access_tokens",
+        "n|rel|public.assistant_access_tokens",
+        "n|type|public.assistant_access_tokens",
+        "n|rel|public.assistant_access_tokens_pkey",
+        "n|rel|public.assistant_access_tokens_token_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_assertions"
+      ],
+      "writes": [
+        "s|tbl|public.assistant_assertions",
+        "n|tbl|public.assistant_assertions",
+        "e|tbl|public.assistant_assertions",
+        "n|rel|public.assistant_assertions",
+        "n|type|public.assistant_assertions",
+        "n|rel|public.assistant_assertions_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_grants"
+      ],
+      "writes": [
+        "s|tbl|public.assistant_grants",
+        "n|tbl|public.assistant_grants",
+        "e|tbl|public.assistant_grants",
+        "n|rel|public.assistant_grants",
+        "n|type|public.assistant_grants",
+        "n|rel|public.assistant_grants_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_refresh_tokens"
+      ],
+      "writes": [
+        "s|tbl|public.assistant_refresh_tokens",
+        "n|tbl|public.assistant_refresh_tokens",
+        "e|tbl|public.assistant_refresh_tokens",
+        "n|rel|public.assistant_refresh_tokens",
+        "n|type|public.assistant_refresh_tokens",
+        "n|rel|public.assistant_refresh_tokens_pkey",
+        "n|rel|public.assistant_refresh_tokens_token_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_resources"
+      ],
+      "writes": [
+        "s|tbl|public.assistant_resources",
+        "n|tbl|public.assistant_resources",
+        "e|tbl|public.assistant_resources",
+        "n|rel|public.assistant_resources",
+        "n|type|public.assistant_resources",
+        "n|rel|public.assistant_resources_pkey",
+        "n|rel|public.assistant_resources_client_id_resource_id_unique"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistants"
+      ],
+      "writes": [
+        "s|tbl|public.assistants",
+        "n|tbl|public.assistants",
+        "e|tbl|public.assistants",
+        "n|rel|public.assistants",
+        "n|type|public.assistants",
+        "n|rel|public.assistants_pkey",
+        "n|rel|public.assistants_client_id_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "oauth_resources"
+      ],
+      "writes": [
+        "s|tbl|public.oauth_resources",
+        "n|tbl|public.oauth_resources",
+        "e|tbl|public.oauth_resources",
+        "n|rel|public.oauth_resources",
+        "n|type|public.oauth_resources",
+        "n|rel|public.oauth_resources_pkey",
+        "n|rel|public.oauth_resources_identifier_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "assistant_access_tokens",
+        "assistant_access_tokens_client_id_index"
+      ],
+      "writes": [
+        "s|idx|public.assistant_access_tokens_client_id_index",
+        "n|idx|public.assistant_access_tokens_client_id_index",
+        "e|idx|public.assistant_access_tokens_client_id_index",
+        "n|rel|public.assistant_access_tokens_client_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_access_tokens",
+        "n|sch|public",
+        "n|col|public.assistant_access_tokens.client_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "assistant_access_tokens",
+        "assistant_access_tokens_session_id_index"
+      ],
+      "writes": [
+        "s|idx|public.assistant_access_tokens_session_id_index",
+        "n|idx|public.assistant_access_tokens_session_id_index",
+        "e|idx|public.assistant_access_tokens_session_id_index",
+        "n|rel|public.assistant_access_tokens_session_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_access_tokens",
+        "n|sch|public",
+        "n|col|public.assistant_access_tokens.session_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "assistant_access_tokens",
+        "assistant_access_tokens_user_id_index"
+      ],
+      "writes": [
+        "s|idx|public.assistant_access_tokens_user_id_index",
+        "n|idx|public.assistant_access_tokens_user_id_index",
+        "e|idx|public.assistant_access_tokens_user_id_index",
+        "n|rel|public.assistant_access_tokens_user_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_access_tokens",
+        "n|sch|public",
+        "n|col|public.assistant_access_tokens.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "assistant_access_tokens",
+        "assistant_access_tokens_authorization_code_id_index"
+      ],
+      "writes": [
+        "s|idx|public.assistant_access_tokens_authorization_code_id_index",
+        "n|idx|public.assistant_access_tokens_authorization_code_id_index",
+        "e|idx|public.assistant_access_tokens_authorization_code_id_index",
+        "n|rel|public.assistant_access_tokens_authorization_code_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_access_tokens",
+        "n|sch|public",
+        "n|col|public.assistant_access_tokens.authorization_code_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "assistant_access_tokens",
+        "assistant_access_tokens_refresh_id_index"
+      ],
+      "writes": [
+        "s|idx|public.assistant_access_tokens_refresh_id_index",
+        "n|idx|public.assistant_access_tokens_refresh_id_index",
+        "e|idx|public.assistant_access_tokens_refresh_id_index",
+        "n|rel|public.assistant_access_tokens_refresh_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_access_tokens",
+        "n|sch|public",
+        "n|col|public.assistant_access_tokens.refresh_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "assistant_grants",
+        "assistant_grants_client_id_index"
+      ],
+      "writes": [
+        "s|idx|public.assistant_grants_client_id_index",
+        "n|idx|public.assistant_grants_client_id_index",
+        "e|idx|public.assistant_grants_client_id_index",
+        "n|rel|public.assistant_grants_client_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_grants",
+        "n|sch|public",
+        "n|col|public.assistant_grants.client_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "assistant_grants",
+        "assistant_grants_user_id_index"
+      ],
+      "writes": [
+        "s|idx|public.assistant_grants_user_id_index",
+        "n|idx|public.assistant_grants_user_id_index",
+        "e|idx|public.assistant_grants_user_id_index",
+        "n|rel|public.assistant_grants_user_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_grants",
+        "n|sch|public",
+        "n|col|public.assistant_grants.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "assistant_grants",
+        "assistant_grants_workspace_id_index"
+      ],
+      "writes": [
+        "s|idx|public.assistant_grants_workspace_id_index",
+        "n|idx|public.assistant_grants_workspace_id_index",
+        "e|idx|public.assistant_grants_workspace_id_index",
+        "n|rel|public.assistant_grants_workspace_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_grants",
+        "n|sch|public",
+        "n|col|public.assistant_grants.workspace_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "assistant_refresh_tokens",
+        "assistant_refresh_tokens_client_id_index"
+      ],
+      "writes": [
+        "s|idx|public.assistant_refresh_tokens_client_id_index",
+        "n|idx|public.assistant_refresh_tokens_client_id_index",
+        "e|idx|public.assistant_refresh_tokens_client_id_index",
+        "n|rel|public.assistant_refresh_tokens_client_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_refresh_tokens",
+        "n|sch|public",
+        "n|col|public.assistant_refresh_tokens.client_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "assistant_refresh_tokens",
+        "assistant_refresh_tokens_session_id_index"
+      ],
+      "writes": [
+        "s|idx|public.assistant_refresh_tokens_session_id_index",
+        "n|idx|public.assistant_refresh_tokens_session_id_index",
+        "e|idx|public.assistant_refresh_tokens_session_id_index",
+        "n|rel|public.assistant_refresh_tokens_session_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_refresh_tokens",
+        "n|sch|public",
+        "n|col|public.assistant_refresh_tokens.session_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "assistant_refresh_tokens",
+        "assistant_refresh_tokens_user_id_index"
+      ],
+      "writes": [
+        "s|idx|public.assistant_refresh_tokens_user_id_index",
+        "n|idx|public.assistant_refresh_tokens_user_id_index",
+        "e|idx|public.assistant_refresh_tokens_user_id_index",
+        "n|rel|public.assistant_refresh_tokens_user_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_refresh_tokens",
+        "n|sch|public",
+        "n|col|public.assistant_refresh_tokens.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "assistant_refresh_tokens",
+        "assistant_refresh_tokens_authorization_code_id_index"
+      ],
+      "writes": [
+        "s|idx|public.assistant_refresh_tokens_authorization_code_id_index",
+        "n|idx|public.assistant_refresh_tokens_authorization_code_id_index",
+        "e|idx|public.assistant_refresh_tokens_authorization_code_id_index",
+        "n|rel|public.assistant_refresh_tokens_authorization_code_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_refresh_tokens",
+        "n|sch|public",
+        "n|col|public.assistant_refresh_tokens.authorization_code_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "assistant_resources",
+        "assistant_resources_resource_id_index"
+      ],
+      "writes": [
+        "s|idx|public.assistant_resources_resource_id_index",
+        "n|idx|public.assistant_resources_resource_id_index",
+        "e|idx|public.assistant_resources_resource_id_index",
+        "n|rel|public.assistant_resources_resource_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_resources",
+        "n|sch|public",
+        "n|col|public.assistant_resources.resource_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "assistants",
+        "assistants_user_id_index"
+      ],
+      "writes": [
+        "s|idx|public.assistants_user_id_index",
+        "n|idx|public.assistants_user_id_index",
+        "e|idx|public.assistants_user_id_index",
+        "n|rel|public.assistants_user_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.assistants",
+        "n|sch|public",
+        "n|col|public.assistants.user_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_access_tokens"
+      ],
+      "writes": [
+        "s|fk|public.assistant_access_tokens.assistant_access_tokens_client_id_assistants_client_id_fkey",
+        "n|fk|public.assistant_access_tokens.assistant_access_tokens_client_id_assistants_client_id_fkey",
+        "e|fk|public.assistant_access_tokens.assistant_access_tokens_client_id_assistants_client_id_fkey",
+        "n|con|public.assistant_access_tokens.assistant_access_tokens_client_id_assistants_client_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_access_tokens",
+        "n|sch|public",
+        "n|tbl|public.assistants",
+        "n|sch|public",
+        "n|col|public.assistant_access_tokens.client_id",
+        "n|col|public.assistants.client_id",
+        "e|uniqueness|public.assistants.client_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_access_tokens"
+      ],
+      "writes": [
+        "s|fk|public.assistant_access_tokens.assistant_access_tokens_session_id_sessions_id_fkey",
+        "n|fk|public.assistant_access_tokens.assistant_access_tokens_session_id_sessions_id_fkey",
+        "e|fk|public.assistant_access_tokens.assistant_access_tokens_session_id_sessions_id_fkey",
+        "n|con|public.assistant_access_tokens.assistant_access_tokens_session_id_sessions_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_access_tokens",
+        "n|sch|public",
+        "n|tbl|public.sessions",
+        "n|sch|public",
+        "n|col|public.assistant_access_tokens.session_id",
+        "n|col|public.sessions.id",
+        "e|uniqueness|public.sessions.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_access_tokens"
+      ],
+      "writes": [
+        "s|fk|public.assistant_access_tokens.assistant_access_tokens_user_id_users_id_fkey",
+        "n|fk|public.assistant_access_tokens.assistant_access_tokens_user_id_users_id_fkey",
+        "e|fk|public.assistant_access_tokens.assistant_access_tokens_user_id_users_id_fkey",
+        "n|con|public.assistant_access_tokens.assistant_access_tokens_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_access_tokens",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.assistant_access_tokens.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_access_tokens"
+      ],
+      "writes": [
+        "s|fk|public.assistant_access_tokens.assistant_access_tokens_workspace_id_workspaces_id_fkey",
+        "n|fk|public.assistant_access_tokens.assistant_access_tokens_workspace_id_workspaces_id_fkey",
+        "e|fk|public.assistant_access_tokens.assistant_access_tokens_workspace_id_workspaces_id_fkey",
+        "n|con|public.assistant_access_tokens.assistant_access_tokens_workspace_id_workspaces_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_access_tokens",
+        "n|sch|public",
+        "n|tbl|public.workspaces",
+        "n|sch|public",
+        "n|col|public.assistant_access_tokens.workspace_id",
+        "n|col|public.workspaces.id",
+        "e|uniqueness|public.workspaces.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_access_tokens"
+      ],
+      "writes": [
+        "s|fk|public.assistant_access_tokens.assistant_access_tokens_McjY4DWOVbr2_fkey",
+        "n|fk|public.assistant_access_tokens.assistant_access_tokens_McjY4DWOVbr2_fkey",
+        "e|fk|public.assistant_access_tokens.assistant_access_tokens_McjY4DWOVbr2_fkey",
+        "n|con|public.assistant_access_tokens.assistant_access_tokens_McjY4DWOVbr2_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_access_tokens",
+        "n|sch|public",
+        "n|tbl|public.assistant_refresh_tokens",
+        "n|sch|public",
+        "n|col|public.assistant_access_tokens.refresh_id",
+        "n|col|public.assistant_refresh_tokens.id",
+        "e|uniqueness|public.assistant_refresh_tokens.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_grants"
+      ],
+      "writes": [
+        "s|fk|public.assistant_grants.assistant_grants_client_id_assistants_client_id_fkey",
+        "n|fk|public.assistant_grants.assistant_grants_client_id_assistants_client_id_fkey",
+        "e|fk|public.assistant_grants.assistant_grants_client_id_assistants_client_id_fkey",
+        "n|con|public.assistant_grants.assistant_grants_client_id_assistants_client_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_grants",
+        "n|sch|public",
+        "n|tbl|public.assistants",
+        "n|sch|public",
+        "n|col|public.assistant_grants.client_id",
+        "n|col|public.assistants.client_id",
+        "e|uniqueness|public.assistants.client_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_grants"
+      ],
+      "writes": [
+        "s|fk|public.assistant_grants.assistant_grants_user_id_users_id_fkey",
+        "n|fk|public.assistant_grants.assistant_grants_user_id_users_id_fkey",
+        "e|fk|public.assistant_grants.assistant_grants_user_id_users_id_fkey",
+        "n|con|public.assistant_grants.assistant_grants_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_grants",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.assistant_grants.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_grants"
+      ],
+      "writes": [
+        "s|fk|public.assistant_grants.assistant_grants_workspace_id_workspaces_id_fkey",
+        "n|fk|public.assistant_grants.assistant_grants_workspace_id_workspaces_id_fkey",
+        "e|fk|public.assistant_grants.assistant_grants_workspace_id_workspaces_id_fkey",
+        "n|con|public.assistant_grants.assistant_grants_workspace_id_workspaces_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_grants",
+        "n|sch|public",
+        "n|tbl|public.workspaces",
+        "n|sch|public",
+        "n|col|public.assistant_grants.workspace_id",
+        "n|col|public.workspaces.id",
+        "e|uniqueness|public.workspaces.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_refresh_tokens"
+      ],
+      "writes": [
+        "s|fk|public.assistant_refresh_tokens.assistant_refresh_tokens_client_id_assistants_client_id_fkey",
+        "n|fk|public.assistant_refresh_tokens.assistant_refresh_tokens_client_id_assistants_client_id_fkey",
+        "e|fk|public.assistant_refresh_tokens.assistant_refresh_tokens_client_id_assistants_client_id_fkey",
+        "n|con|public.assistant_refresh_tokens.assistant_refresh_tokens_client_id_assistants_client_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_refresh_tokens",
+        "n|sch|public",
+        "n|tbl|public.assistants",
+        "n|sch|public",
+        "n|col|public.assistant_refresh_tokens.client_id",
+        "n|col|public.assistants.client_id",
+        "e|uniqueness|public.assistants.client_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_refresh_tokens"
+      ],
+      "writes": [
+        "s|fk|public.assistant_refresh_tokens.assistant_refresh_tokens_session_id_sessions_id_fkey",
+        "n|fk|public.assistant_refresh_tokens.assistant_refresh_tokens_session_id_sessions_id_fkey",
+        "e|fk|public.assistant_refresh_tokens.assistant_refresh_tokens_session_id_sessions_id_fkey",
+        "n|con|public.assistant_refresh_tokens.assistant_refresh_tokens_session_id_sessions_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_refresh_tokens",
+        "n|sch|public",
+        "n|tbl|public.sessions",
+        "n|sch|public",
+        "n|col|public.assistant_refresh_tokens.session_id",
+        "n|col|public.sessions.id",
+        "e|uniqueness|public.sessions.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_refresh_tokens"
+      ],
+      "writes": [
+        "s|fk|public.assistant_refresh_tokens.assistant_refresh_tokens_user_id_users_id_fkey",
+        "n|fk|public.assistant_refresh_tokens.assistant_refresh_tokens_user_id_users_id_fkey",
+        "e|fk|public.assistant_refresh_tokens.assistant_refresh_tokens_user_id_users_id_fkey",
+        "n|con|public.assistant_refresh_tokens.assistant_refresh_tokens_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_refresh_tokens",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.assistant_refresh_tokens.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_refresh_tokens"
+      ],
+      "writes": [
+        "s|fk|public.assistant_refresh_tokens.assistant_refresh_tokens_workspace_id_workspaces_id_fkey",
+        "n|fk|public.assistant_refresh_tokens.assistant_refresh_tokens_workspace_id_workspaces_id_fkey",
+        "e|fk|public.assistant_refresh_tokens.assistant_refresh_tokens_workspace_id_workspaces_id_fkey",
+        "n|con|public.assistant_refresh_tokens.assistant_refresh_tokens_workspace_id_workspaces_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_refresh_tokens",
+        "n|sch|public",
+        "n|tbl|public.workspaces",
+        "n|sch|public",
+        "n|col|public.assistant_refresh_tokens.workspace_id",
+        "n|col|public.workspaces.id",
+        "e|uniqueness|public.workspaces.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_resources"
+      ],
+      "writes": [
+        "s|fk|public.assistant_resources.assistant_resources_client_id_assistants_client_id_fkey",
+        "n|fk|public.assistant_resources.assistant_resources_client_id_assistants_client_id_fkey",
+        "e|fk|public.assistant_resources.assistant_resources_client_id_assistants_client_id_fkey",
+        "n|con|public.assistant_resources.assistant_resources_client_id_assistants_client_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_resources",
+        "n|sch|public",
+        "n|tbl|public.assistants",
+        "n|sch|public",
+        "n|col|public.assistant_resources.client_id",
+        "n|col|public.assistants.client_id",
+        "e|uniqueness|public.assistants.client_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_resources"
+      ],
+      "writes": [
+        "s|fk|public.assistant_resources.assistant_resources_resource_id_oauth_resources_identifier_fkey",
+        "n|fk|public.assistant_resources.assistant_resources_resource_id_oauth_resources_identifier_fkey",
+        "e|fk|public.assistant_resources.assistant_resources_resource_id_oauth_resources_identifier_fkey",
+        "n|con|public.assistant_resources.assistant_resources_resource_id_oauth_resources_identifier_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_resources",
+        "n|sch|public",
+        "n|tbl|public.oauth_resources",
+        "n|sch|public",
+        "n|col|public.assistant_resources.resource_id",
+        "n|col|public.oauth_resources.identifier",
+        "e|uniqueness|public.oauth_resources.identifier"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistants"
+      ],
+      "writes": [
+        "s|fk|public.assistants.assistants_user_id_users_id_fkey",
+        "n|fk|public.assistants.assistants_user_id_users_id_fkey",
+        "e|fk|public.assistants.assistants_user_id_users_id_fkey",
+        "n|con|public.assistants.assistants_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.assistants",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.assistants.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_access_tokens"
+      ],
+      "writes": [
+        "s|pol|public.assistant_access_tokens.workspace_isolation",
+        "n|pol|public.assistant_access_tokens.workspace_isolation",
+        "e|pol|public.assistant_access_tokens.workspace_isolation"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_access_tokens",
+        "n|sch|public",
+        "n|role|livery_app",
+        "e|rls|public.assistant_access_tokens"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_access_tokens"
+      ],
+      "writes": [
+        "s|pol|public.assistant_access_tokens.auth_scope",
+        "n|pol|public.assistant_access_tokens.auth_scope",
+        "e|pol|public.assistant_access_tokens.auth_scope"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_access_tokens",
+        "n|sch|public",
+        "n|role|livery_app",
+        "e|rls|public.assistant_access_tokens"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_assertions"
+      ],
+      "writes": [
+        "s|pol|public.assistant_assertions.auth_scope",
+        "n|pol|public.assistant_assertions.auth_scope",
+        "e|pol|public.assistant_assertions.auth_scope"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_assertions",
+        "n|sch|public",
+        "n|role|livery_app",
+        "e|rls|public.assistant_assertions"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_grants"
+      ],
+      "writes": [
+        "s|pol|public.assistant_grants.workspace_isolation",
+        "n|pol|public.assistant_grants.workspace_isolation",
+        "e|pol|public.assistant_grants.workspace_isolation"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_grants",
+        "n|sch|public",
+        "n|role|livery_app",
+        "e|rls|public.assistant_grants"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_grants"
+      ],
+      "writes": [
+        "s|pol|public.assistant_grants.auth_scope",
+        "n|pol|public.assistant_grants.auth_scope",
+        "e|pol|public.assistant_grants.auth_scope"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_grants",
+        "n|sch|public",
+        "n|role|livery_app",
+        "e|rls|public.assistant_grants"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_refresh_tokens"
+      ],
+      "writes": [
+        "s|pol|public.assistant_refresh_tokens.workspace_isolation",
+        "n|pol|public.assistant_refresh_tokens.workspace_isolation",
+        "e|pol|public.assistant_refresh_tokens.workspace_isolation"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_refresh_tokens",
+        "n|sch|public",
+        "n|role|livery_app",
+        "e|rls|public.assistant_refresh_tokens"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_refresh_tokens"
+      ],
+      "writes": [
+        "s|pol|public.assistant_refresh_tokens.auth_scope",
+        "n|pol|public.assistant_refresh_tokens.auth_scope",
+        "e|pol|public.assistant_refresh_tokens.auth_scope"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_refresh_tokens",
+        "n|sch|public",
+        "n|role|livery_app",
+        "e|rls|public.assistant_refresh_tokens"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_resources"
+      ],
+      "writes": [
+        "s|pol|public.assistant_resources.auth_scope",
+        "n|pol|public.assistant_resources.auth_scope",
+        "e|pol|public.assistant_resources.auth_scope"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_resources",
+        "n|sch|public",
+        "n|role|livery_app",
+        "e|rls|public.assistant_resources"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistants"
+      ],
+      "writes": [
+        "s|pol|public.assistants.auth_scope",
+        "n|pol|public.assistants.auth_scope",
+        "e|pol|public.assistants.auth_scope"
+      ],
+      "reads": [
+        "n|tbl|public.assistants",
+        "n|sch|public",
+        "n|role|livery_app",
+        "e|rls|public.assistants"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "oauth_resources"
+      ],
+      "writes": [
+        "s|pol|public.oauth_resources.auth_scope",
+        "n|pol|public.oauth_resources.auth_scope",
+        "e|pol|public.oauth_resources.auth_scope"
+      ],
+      "reads": [
+        "n|tbl|public.oauth_resources",
+        "n|sch|public",
+        "n|role|livery_app",
+        "e|rls|public.oauth_resources"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "assistant_access_tokens",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "assistant_assertions",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "assistant_grants",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "assistant_refresh_tokens",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "assistant_resources",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "assistants",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "oauth_resources",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_access_tokens",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_access_tokens",
+        "name": "token",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_access_tokens",
+        "name": "client_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_access_tokens",
+        "name": "session_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_access_tokens",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_access_tokens",
+        "name": "workspace_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_access_tokens",
+        "name": "authorization_code_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_access_tokens",
+        "name": "resources",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 1,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_access_tokens",
+        "name": "requested_user_info_claims",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 1,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_access_tokens",
+        "name": "refresh_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_access_tokens",
+        "name": "expires_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_access_tokens",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_access_tokens",
+        "name": "revoked",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_access_tokens",
+        "name": "confirmation",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_access_tokens",
+        "name": "scopes",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 1,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_assertions",
+        "name": "id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_assertions",
+        "name": "expires_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_grants",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_grants",
+        "name": "client_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_grants",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_grants",
+        "name": "workspace_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_grants",
+        "name": "resources",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 1,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_grants",
+        "name": "requested_user_info_claims",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 1,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_grants",
+        "name": "scopes",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 1,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_grants",
+        "name": "last_used_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_grants",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_grants",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_refresh_tokens",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_refresh_tokens",
+        "name": "token",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_refresh_tokens",
+        "name": "client_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_refresh_tokens",
+        "name": "session_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_refresh_tokens",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_refresh_tokens",
+        "name": "workspace_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_refresh_tokens",
+        "name": "authorization_code_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_refresh_tokens",
+        "name": "resources",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 1,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_refresh_tokens",
+        "name": "requested_user_info_claims",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 1,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_refresh_tokens",
+        "name": "expires_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_refresh_tokens",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_refresh_tokens",
+        "name": "revoked",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_refresh_tokens",
+        "name": "rotated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_refresh_tokens",
+        "name": "rotation_replay_response",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_refresh_tokens",
+        "name": "rotation_replay_expires_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_refresh_tokens",
+        "name": "auth_time",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_refresh_tokens",
+        "name": "confirmation",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_refresh_tokens",
+        "name": "scopes",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 1,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_resources",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_resources",
+        "name": "client_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_resources",
+        "name": "resource_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_resources",
+        "name": "metadata",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_resources",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "client_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "client_secret",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "client_discovery_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "disabled",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "skip_consent",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "enable_end_session",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "subject_type",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "scopes",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 1,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "client_credentials_scopes",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 1,
+        "default": "'{}'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "uri",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "icon",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "contacts",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 1,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "tos",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "policy",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "software_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "software_version",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "software_statement",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "redirect_uris",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 1,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "post_logout_redirect_uris",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 1,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "backchannel_logout_uri",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "backchannel_logout_session_required",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "token_endpoint_auth_method",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "application_type",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "jwks",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "jwks_uri",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "grant_types",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 1,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "response_types",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 1,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "require_pkce",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "dpop_bound_access_tokens",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "reference_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "metadata",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "oauth_resources",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "oauth_resources",
+        "name": "identifier",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "oauth_resources",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "oauth_resources",
+        "name": "access_token_ttl",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "oauth_resources",
+        "name": "refresh_token_ttl",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "oauth_resources",
+        "name": "signing_algorithm",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "oauth_resources",
+        "name": "signing_key_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "oauth_resources",
+        "name": "allowed_scopes",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 1,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "oauth_resources",
+        "name": "custom_claims",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "oauth_resources",
+        "name": "dpop_bound_access_tokens_required",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "oauth_resources",
+        "name": "disabled",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "oauth_resources",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "oauth_resources",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "oauth_resources",
+        "name": "policy_version",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "oauth_resources",
+        "name": "metadata",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_access_tokens",
+        "name": "assistant_access_tokens_client_id_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "client_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_access_tokens",
+        "name": "assistant_access_tokens_session_id_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "session_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_access_tokens",
+        "name": "assistant_access_tokens_user_id_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_access_tokens",
+        "name": "assistant_access_tokens_authorization_code_id_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "authorization_code_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_access_tokens",
+        "name": "assistant_access_tokens_refresh_id_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "refresh_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_grants",
+        "name": "assistant_grants_client_id_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "client_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_grants",
+        "name": "assistant_grants_user_id_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_grants",
+        "name": "assistant_grants_workspace_id_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "workspace_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_refresh_tokens",
+        "name": "assistant_refresh_tokens_client_id_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "client_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_refresh_tokens",
+        "name": "assistant_refresh_tokens_session_id_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "session_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_refresh_tokens",
+        "name": "assistant_refresh_tokens_user_id_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_refresh_tokens",
+        "name": "assistant_refresh_tokens_authorization_code_id_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "authorization_code_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_resources",
+        "name": "assistant_resources_resource_id_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "resource_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "assistants_user_id_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_access_tokens",
+        "name": "assistant_access_tokens_client_id_assistants_client_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "client_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "assistants",
+        "columnsTo": [
+          "client_id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_access_tokens",
+        "name": "assistant_access_tokens_session_id_sessions_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "session_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "sessions",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_access_tokens",
+        "name": "assistant_access_tokens_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_access_tokens",
+        "name": "assistant_access_tokens_workspace_id_workspaces_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspace_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "workspaces",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_access_tokens",
+        "name": "assistant_access_tokens_McjY4DWOVbr2_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "refresh_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "assistant_refresh_tokens",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_grants",
+        "name": "assistant_grants_client_id_assistants_client_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "client_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "assistants",
+        "columnsTo": [
+          "client_id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_grants",
+        "name": "assistant_grants_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_grants",
+        "name": "assistant_grants_workspace_id_workspaces_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspace_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "workspaces",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_refresh_tokens",
+        "name": "assistant_refresh_tokens_client_id_assistants_client_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "client_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "assistants",
+        "columnsTo": [
+          "client_id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_refresh_tokens",
+        "name": "assistant_refresh_tokens_session_id_sessions_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "session_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "sessions",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_refresh_tokens",
+        "name": "assistant_refresh_tokens_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_refresh_tokens",
+        "name": "assistant_refresh_tokens_workspace_id_workspaces_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspace_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "workspaces",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_resources",
+        "name": "assistant_resources_client_id_assistants_client_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "client_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "assistants",
+        "columnsTo": [
+          "client_id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_resources",
+        "name": "assistant_resources_resource_id_oauth_resources_identifier_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "resource_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "oauth_resources",
+        "columnsTo": [
+          "identifier"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "assistants_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_access_tokens",
+        "name": "assistant_access_tokens_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_assertions",
+        "name": "assistant_assertions_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_grants",
+        "name": "assistant_grants_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_refresh_tokens",
+        "name": "assistant_refresh_tokens_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_resources",
+        "name": "assistant_resources_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "assistants_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "oauth_resources",
+        "name": "oauth_resources_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_resources",
+        "name": "assistant_resources_client_id_resource_id_unique",
+        "nameExplicit": false,
+        "columns": [
+          "client_id",
+          "resource_id"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_access_tokens",
+        "name": "assistant_access_tokens_token_key",
+        "nameExplicit": false,
+        "columns": [
+          "token"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_refresh_tokens",
+        "name": "assistant_refresh_tokens_token_key",
+        "nameExplicit": false,
+        "columns": [
+          "token"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "assistants_client_id_key",
+        "nameExplicit": false,
+        "columns": [
+          "client_id"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "oauth_resources",
+        "name": "oauth_resources_identifier_key",
+        "nameExplicit": false,
+        "columns": [
+          "identifier"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_access_tokens",
+        "name": "workspace_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "livery_app"
+        ],
+        "using": "\"assistant_access_tokens\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "withCheck": "\"assistant_access_tokens\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_access_tokens",
+        "name": "auth_scope",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "livery_app"
+        ],
+        "using": "current_setting('app.auth_scope', true) = 'on'",
+        "withCheck": "current_setting('app.auth_scope', true) = 'on'",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_assertions",
+        "name": "auth_scope",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "livery_app"
+        ],
+        "using": "current_setting('app.auth_scope', true) = 'on'",
+        "withCheck": "current_setting('app.auth_scope', true) = 'on'",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_grants",
+        "name": "workspace_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "livery_app"
+        ],
+        "using": "\"assistant_grants\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "withCheck": "\"assistant_grants\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_grants",
+        "name": "auth_scope",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "livery_app"
+        ],
+        "using": "current_setting('app.auth_scope', true) = 'on'",
+        "withCheck": "current_setting('app.auth_scope', true) = 'on'",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_refresh_tokens",
+        "name": "workspace_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "livery_app"
+        ],
+        "using": "\"assistant_refresh_tokens\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "withCheck": "\"assistant_refresh_tokens\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_refresh_tokens",
+        "name": "auth_scope",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "livery_app"
+        ],
+        "using": "current_setting('app.auth_scope', true) = 'on'",
+        "withCheck": "current_setting('app.auth_scope', true) = 'on'",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistant_resources",
+        "name": "auth_scope",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "livery_app"
+        ],
+        "using": "current_setting('app.auth_scope', true) = 'on'",
+        "withCheck": "current_setting('app.auth_scope', true) = 'on'",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assistants",
+        "name": "auth_scope",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "livery_app"
+        ],
+        "using": "current_setting('app.auth_scope', true) = 'on'",
+        "withCheck": "current_setting('app.auth_scope', true) = 'on'",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "oauth_resources",
+        "name": "auth_scope",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "livery_app"
+        ],
+        "using": "current_setting('app.auth_scope', true) = 'on'",
+        "withCheck": "current_setting('app.auth_scope', true) = 'on'",
+        "entityType": "policies"
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+# A Scoped publish promotes one level's drafts into a Workspace-wide Version
+
+A Tenant editor publishes only their own level (spec #26), but drafts are shared rows: the Theme and Slot override tables hold every level's drafts, and a publish has always compiled all of them. `publishWorkspace(deps, workspaceId, author, scope)` in `apps/api/src/publish.ts` now takes a scope. A Member's publish passes `"all"` and runs exactly as before. A Scoped publish passes one level, `{ type: "tenant" | "group", externalId }`, and compiles a candidate built from the published Version instead of from the drafts (`apps/api/src/publish-scope.ts`):
+
+- `scopedSource(published, drafts, level)` starts from the newest Version's `source` (ADR 0005's flat map of draft paths) and swaps in the level's own paths from the current drafts: every path with its level query (`theme/footer?tenant=724`, `templates/{key}/slots/{slot}/{locale}?tenant=724`, and their `/lock` paths), added, changed or removed. A Group's scope is its own overrides, not its Tenants'. The Layout, Template definitions, the Groups and Tenants that exist and every other level's overrides and Locks stay as published.
+- A level the published Version doesn't have yet (a Tenant created since) is added too, and so is its Group if that is new as well, by name only, so a Tenant's first publish reaches its recipients without taking any of the Group's drafts.
+- `draftFromSource()` turns that map back into compile's `Draft`, the inverse of `readSource`, and the rest is the usual pipeline: `compileBundle` and its checks (ADR 0012) on the whole candidate bundle, so a Group's publish that breaks one of its Tenants' emails is refused with that Tenant's findings and nothing is stored.
+
+The result is an ordinary Version: one number, one bundle with every level, one signed manifest (ADR 0009, 0014). Its `source` is the candidate, so diffs, `no_changes`, rollback (Workspace-wide, ADR 0005) and the drafts' "changes since published" all keep working, and the levels left out still show as unpublished drafts. The Version also records the level (`scope`, absent for every level) and its author: a Member, or `{ type: "tenant_editor", sub, name, email, embedKeyId }` as the Editor token named them. The dashboard shows "Published by {name} (Tenant editor) for {Tenant}".
+
+`POST /v1/embed/publish` is the Tenant editor's route: an editor session with the `publish` permission publishes its token's level, by the level's approval policy (`tenantPublishingPolicy()` in `apps/api/src/tenant-publishing.ts`, ADR 0039): at once, or as a Publish request. The 201 and 422 answers carry only the findings of the emails the level's recipients get (the Workspace's, its Group's, its own, a Group's Tenants'): the checks run on the whole Workspace, and other levels' findings quote their content. The Workspace's alert keeps them all. A Scoped publish before anything is published is 409 `not_published`, since there is nothing for its level to join.
+
+Every publish, rollback and Publish request takes a per-Workspace transaction lock first (`lockPublishing`, a Postgres advisory lock), so a Scoped publish and a full one racing each other take turns: the second reads the Version the first committed and builds on it. Before this, two racing publishes both took the same number and one failed on the unique constraint. Approving or rejecting a Publish request takes the lock before the request's row (`FOR UPDATE`), the order a Tenant editor's publish takes them in when it supersedes pending requests, so the two can't deadlock. An approval publishes the request's snapshot (`snapshotCandidate`, or `scopedCandidate` over the snapshot for a Tenant editor's), after checking that the drafts still match it: autosaves don't take the lock, so reading the drafts again would publish one saved after the check.
+
+(Superseded in part by ADR 0069: with no levels there's no Scoped publish, `scope` or level paths. The advisory lock and the snapshot an approval publishes stay, for Selected publishes (ADR 0047).)
+
+## Considered options
+
+- **Per-level published state** (a `published_value` beside each draft, or a published copy of the override tables): every level would publish on its own, but the bundle would then be assembled from many publishes, and the SDK contract, signing and rollback all assume one Version is one complete bundle.
+- **Version per level** (each Tenant's own Version numbers): rollback and the SDK's "never go back" rule (ADR 0014) would need a number per Tenant, and a Workspace change would have to republish every Tenant's Version.
+- **Compiling from the drafts and filtering the bundle** (take the new bundle's entry for the scoped level, the old bundle's for the rest): the entries of the scoped level's Tenants depend on it (a Group's), so the bundle would mix compiled states that never existed together, and the checks would never see the result.
+
+## Consequences
+
+- Draft paths now carry meaning for publishing as well as diffs: a new kind of per-level draft needs its path to end with the level query, or a Scoped publish won't promote it.
+- `draftFromSource` and `readDraft` must agree. Members' publishes still compile through `readDraft`, so their bundles and the golden files don't change; approvals compile the request's snapshot through `draftFromSource`.
+- A Tenant editor's publish can't be made while nothing is published; the platform's first publish is a Member's.

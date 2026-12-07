@@ -1,0 +1,12 @@
+{% if reference == "B-1042" %}
+Shown: the reference is B-1042
+{% endif %}{% if date == "1 Jan" %}
+Hidden: the date isn't 1 Jan
+{% endif %}
+
+{% if firstName != blank %}
+Hello {{ firstName }}
+
+ 
+
+{% endif %}

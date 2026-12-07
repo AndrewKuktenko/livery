@@ -1,0 +1,136 @@
+/*
+ * The canvas lays the email out as it's sent: what the designer adds to change a block (its drag
+ * handle, a Box's or Columns' name, the "+" between blocks and at the end of a Box's, the
+ * selected block's tools and outline) lies over the email and takes no room in it.
+ */
+
+/*
+ * A Box outside the card (docs/adr/0090), on the canvas: it's on the page, across the card's
+ * whole width (over the card's side padding and border), and the card ends above it and starts
+ * again below it, each time with its own edge (padding, border, corners). The card's look comes
+ * from the canvas's card (designer.tsx) as --card-* and --page-colour. On a phone with space
+ * around the card (--card-side, docs/adr/0109), it reaches over that space too, to the page's edge.
+ */
+.outside-card {
+  margin-right: calc(-1 * (var(--card-right, 0px) + var(--card-side, 0px)));
+  margin-left: calc(-1 * (var(--card-left, 0px) + var(--card-side, 0px)));
+  background-color: var(--page-colour, transparent);
+}
+/* The card's edge drawn above or below a Box outside it is the card's own width: on a phone with
+   space around the card, in from the page's edges by that space, as the card is. */
+.card-end,
+.card-start {
+  margin-right: var(--card-side, 0px);
+  margin-left: var(--card-side, 0px);
+  box-sizing: content-box;
+  border: var(--card-border, 0 solid transparent);
+  background-color: var(--card-colour, #ffffff);
+}
+.card-end {
+  height: var(--card-bottom, 0px);
+  border-top: 0;
+  border-radius: var(--card-end-corners, 0);
+}
+.card-start {
+  height: var(--card-top, 0px);
+  border-bottom: 0;
+  border-radius: var(--card-start-corners, 0);
+}
+
+/*
+ * A block's drag handle lies over the email. One of the email's own blocks has it on the page
+ * beside the card: left of the card's edge (the card's side padding and border, a 4px gap and
+ * the handle's own 20px away), as tall as the block, or at the top of a block that holds others.
+ * A block inside another has it at its own left edge, half-way down.
+ */
+.designer-list > li > [data-grip] {
+  position: absolute;
+  z-index: 5;
+}
+.designer-list > li > [data-grip="edge"] {
+  top: 50%;
+  left: 0;
+  height: 1.75rem;
+  transform: translateY(-50%);
+}
+.designer-list > li > [data-grip="gutter"] {
+  top: 0;
+  bottom: 0;
+  left: calc(-1 * (var(--card-left, 0px) + var(--grip-out, 24px)));
+}
+.designer-list > li.outside-card > [data-grip="gutter"] {
+  left: calc(-1 * var(--grip-out, 24px));
+}
+.designer-list > li > [data-grip="gutter"][data-row] {
+  bottom: auto;
+  height: 1.75rem;
+}
+/* While its block is pointed at, the handle reaches back to it, so the pointer can cross over. */
+.designer-list > li > button[data-grip="gutter"]:not(.opacity-0)::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: calc(var(--card-left, 0px) + var(--grip-out, 24px) - 20px);
+  content: "";
+}
+.designer-list > li.outside-card > button[data-grip="gutter"]:not(.opacity-0)::after {
+  width: calc(var(--grip-out, 24px) - 20px);
+}
+
+/*
+ * The Mobile view's phone (designer.tsx): the email is at a phone's width, edge to edge of its
+ * screen, so the handles of the email's own blocks stand outside the phone (its 10px rim, a 6px
+ * gap and the handle's own 20px away). Columns stack there, as the email's do on a phone, unless
+ * they're kept side by side.
+ */
+.phone-canvas {
+  --grip-out: 36px;
+}
+.phone-canvas [data-stacks] {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+/*
+ * The Blocks across the canvas's top (docs/adr/0097), where the email needs the room they'd
+ * take down its side: one line of them, with Sections and Advanced after the blocks, so the
+ * email starts right under it.
+ */
+.palette:not([data-side]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.75rem;
+}
+.palette:not([data-side]) > *,
+.palette:not([data-side]) > section > * {
+  margin: 0;
+}
+.palette:not([data-side]) > section,
+.palette:not([data-side]) > details {
+  border-top: 0;
+  border-left: 1px solid var(--border);
+  padding: 0 0 0 0.75rem;
+}
+.palette:not([data-side]) > section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.5rem;
+}
+.palette:not([data-side]) > details > summary {
+  line-height: 2rem;
+}
+
+/*
+ * A one-line field (rich-text.tsx: a Subject, a Preview) whose text runs past its end fades out
+ * over its right padding instead of stopping hard at the border. The top layer is the fade, over
+ * the inside; the two below it leave everything outside the inside (the border, its shadow)
+ * whole. Not while typing in it, so the caret at the end of the text stays in sight.
+ */
+.line-field:not(:focus) {
+  mask:
+    linear-gradient(to right, #000 calc(100% - 0.75rem), transparent) padding-box add,
+    linear-gradient(#000 0 0) border-box no-clip exclude,
+    linear-gradient(#000 0 0) padding-box;
+}

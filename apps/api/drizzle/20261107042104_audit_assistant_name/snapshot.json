@@ -1,0 +1,47 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "a5153390-1f42-49f1-a20e-431680738499",
+  "prevIds": [
+    "60a50da7-a36a-4550-9555-69bbaf9689dd"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "audit_events",
+        "assistant_name"
+      ],
+      "writes": [
+        "s|col|public.audit_events.assistant_name",
+        "n|col|public.audit_events.assistant_name",
+        "e|col|public.audit_events.assistant_name"
+      ],
+      "reads": [
+        "n|tbl|public.audit_events",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "audit_events",
+        "name": "assistant_name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

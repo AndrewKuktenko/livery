@@ -1,0 +1,22 @@
+{
+  "name": "@livery/reference-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/main.ts",
+    "smoke": "node src/main.ts --check"
+  },
+  "dependencies": {
+    "@hono/node-server": "catalog:",
+    "@livery/api": "workspace:*",
+    "@liverymail/cli": "workspace:*",
+    "@liverymail/send-smtp": "workspace:*",
+    "liverymail": "workspace:*",
+    "nodemailer": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "mailparser": "catalog:",
+    "smtp-server": "catalog:"
+  }
+}

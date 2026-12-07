@@ -1,0 +1,13 @@
+{
+  "name": "@livery/render",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@livery/contract": "workspace:*",
+    "liquidjs": "catalog:"
+  }
+}

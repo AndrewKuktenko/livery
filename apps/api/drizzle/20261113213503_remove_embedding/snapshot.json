@@ -1,0 +1,476 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "29f735d2-4e43-4f6b-ab23-7cf7184e7ca0",
+  "prevIds": [
+    "b8a910ef-e484-457c-a11c-767858d93116"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "editor_sessions"
+      ],
+      "writes": [
+        "s|pol|public.editor_sessions.workspace_isolation",
+        "n|pol|public.editor_sessions.workspace_isolation",
+        "e|pol|public.editor_sessions.workspace_isolation"
+      ],
+      "reads": [
+        "n|tbl|public.editor_sessions",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "account_embed_keys"
+      ],
+      "writes": [
+        "s|pol|public.account_embed_keys.account_isolation",
+        "n|pol|public.account_embed_keys.account_isolation",
+        "e|pol|public.account_embed_keys.account_isolation"
+      ],
+      "reads": [
+        "n|tbl|public.account_embed_keys",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "account_embed_settings"
+      ],
+      "writes": [
+        "s|pol|public.account_embed_settings.account_isolation",
+        "n|pol|public.account_embed_settings.account_isolation",
+        "e|pol|public.account_embed_settings.account_isolation"
+      ],
+      "reads": [
+        "n|tbl|public.account_embed_settings",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "editor_sessions"
+      ],
+      "writes": [
+        "s|tbl|public.editor_sessions",
+        "n|tbl|public.editor_sessions",
+        "e|tbl|public.editor_sessions",
+        "n|rel|public.editor_sessions",
+        "n|type|public.editor_sessions"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "account_embed_keys"
+      ],
+      "writes": [
+        "s|tbl|public.account_embed_keys",
+        "n|tbl|public.account_embed_keys",
+        "e|tbl|public.account_embed_keys",
+        "n|rel|public.account_embed_keys",
+        "n|type|public.account_embed_keys"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "account_embed_settings"
+      ],
+      "writes": [
+        "s|tbl|public.account_embed_settings",
+        "n|tbl|public.account_embed_settings",
+        "e|tbl|public.account_embed_settings",
+        "n|rel|public.account_embed_settings",
+        "n|type|public.account_embed_settings"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "test_mail_log"
+      ],
+      "writes": [
+        "s|ck|public.test_mail_log.test_mail_log_one_sender",
+        "n|ck|public.test_mail_log.test_mail_log_one_sender",
+        "e|ck|public.test_mail_log.test_mail_log_one_sender",
+        "n|con|public.test_mail_log.test_mail_log_one_sender"
+      ],
+      "reads": [
+        "n|tbl|public.test_mail_log",
+        "n|sch|public",
+        "e|col|public.test_mail_log.member_id",
+        "e|col|public.test_mail_log.editor_id"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "versions",
+        "author_email"
+      ],
+      "writes": [
+        "s|col|public.versions.author_email",
+        "n|col|public.versions.author_email",
+        "e|col|public.versions.author_email"
+      ],
+      "reads": [
+        "n|tbl|public.versions",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "versions",
+        "author_embed_key_id"
+      ],
+      "writes": [
+        "s|col|public.versions.author_embed_key_id",
+        "n|col|public.versions.author_embed_key_id",
+        "e|col|public.versions.author_embed_key_id"
+      ],
+      "reads": [
+        "n|tbl|public.versions",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "audit_events",
+        "actor"
+      ],
+      "writes": [
+        "s|col|public.audit_events.actor",
+        "n|col|public.audit_events.actor",
+        "e|col|public.audit_events.actor"
+      ],
+      "reads": [
+        "n|tbl|public.audit_events",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "test_mail_log",
+        "editor_id"
+      ],
+      "writes": [
+        "s|col|public.test_mail_log.editor_id",
+        "n|col|public.test_mail_log.editor_id",
+        "e|col|public.test_mail_log.editor_id"
+      ],
+      "reads": [
+        "n|tbl|public.test_mail_log",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "publish_requests",
+        "request_source"
+      ],
+      "writes": [
+        "s|col|public.publish_requests.request_source",
+        "n|col|public.publish_requests.request_source",
+        "e|col|public.publish_requests.request_source"
+      ],
+      "reads": [
+        "n|tbl|public.publish_requests",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "publish_requests",
+        "requested_by_editor"
+      ],
+      "writes": [
+        "s|col|public.publish_requests.requested_by_editor",
+        "n|col|public.publish_requests.requested_by_editor",
+        "e|col|public.publish_requests.requested_by_editor"
+      ],
+      "reads": [
+        "n|tbl|public.publish_requests",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "test_mail_log",
+        "member_id"
+      ],
+      "writes": [
+        "s|colprop|public.test_mail_log.member_id.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.test_mail_log",
+        "n|sch|public",
+        "n|col|public.test_mail_log.member_id"
+      ],
+      "sqlHash": "98a043bc7be3c451"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "publish_requests",
+        "member_id"
+      ],
+      "writes": [
+        "s|colprop|public.publish_requests.member_id.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.publish_requests",
+        "n|sch|public",
+        "n|col|public.publish_requests.member_id"
+      ],
+      "sqlHash": "aab9f08e25e2d977"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"editor_sessions\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"account_embed_keys\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"account_embed_settings\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"editor_sessions\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"editor_sessions\",\"workspace_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"editor_sessions\",\"secret_hash\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"editor_sessions\",\"embed_key_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"editor_sessions\",\"jti\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"editor_sessions\",\"editor_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"editor_sessions\",\"editor_name\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"editor_sessions\",\"editor_email\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"editor_sessions\",\"permissions\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"editor_sessions\",\"locales\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"editor_sessions\",\"created_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"editor_sessions\",\"expires_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"versions\",\"author_email\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"versions\",\"author_embed_key_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"audit_events\",\"actor\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"test_mail_log\",\"editor_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"publish_requests\",\"request_source\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"publish_requests\",\"requested_by_editor\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"account_embed_keys\",\"key_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"account_embed_keys\",\"account_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"account_embed_keys\",\"name\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"account_embed_keys\",\"public_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"account_embed_keys\",\"created_by\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"account_embed_keys\",\"created_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"account_embed_keys\",\"revoked_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"account_embed_settings\",\"account_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"account_embed_settings\",\"allowed_origins\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"account_embed_settings\",\"updated_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"editor_sessions_workspace_id_expires_at_index\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"account_embed_keys_account_id_created_at_index\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"editor_sessions\",\"editor_sessions_workspace_id_workspaces_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"account_embed_keys\",\"account_embed_keys_account_id_accounts_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"account_embed_settings\",\"account_embed_settings_account_id_accounts_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"editor_sessions\",\"editor_sessions_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"account_embed_keys\",\"account_embed_keys_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"account_embed_settings\",\"account_embed_settings_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "uniques\u0000[\"public\",\"editor_sessions\",\"editor_sessions_workspace_id_jti_unique\"]"
+    },
+    {
+      "op": "drop",
+      "key": "uniques\u0000[\"public\",\"editor_sessions\",\"editor_sessions_secret_hash_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "checks\u0000[\"public\",\"test_mail_log\",\"test_mail_log_one_sender\"]"
+    },
+    {
+      "op": "drop",
+      "key": "policies\u0000[\"public\",\"editor_sessions\",\"workspace_isolation\"]"
+    },
+    {
+      "op": "drop",
+      "key": "policies\u0000[\"public\",\"account_embed_keys\",\"account_isolation\"]"
+    },
+    {
+      "op": "drop",
+      "key": "policies\u0000[\"public\",\"account_embed_settings\",\"account_isolation\"]"
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"test_mail_log\",\"member_id\"]",
+      "set": {
+        "notNull": true
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"publish_requests\",\"member_id\"]",
+      "set": {
+        "notNull": true
+      }
+    }
+  ]
+}

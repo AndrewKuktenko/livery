@@ -1,0 +1,53 @@
+{
+  "name": "@liverymail/send-ses",
+  "version": "0.1.0",
+  "description": "Deliver Livery emails through Amazon SES's v2 SendEmail API, signed with aws4fetch.",
+  "license": "MIT",
+  "homepage": "https://github.com/AndrewKuktenko/livery",
+  "bugs": {
+    "url": "https://github.com/AndrewKuktenko/livery/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AndrewKuktenko/livery.git",
+    "directory": "packages/send-ses"
+  },
+  "keywords": [
+    "email",
+    "ses",
+    "amazon-ses",
+    "aws",
+    "liverymail",
+    "transactional-email"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./package.json": "./package.json"
+    }
+  },
+  "dependencies": {
+    "aws4fetch": "catalog:"
+  },
+  "peerDependencies": {
+    "liverymail": "workspace:>=0.1.0 <1"
+  },
+  "devDependencies": {
+    "hono": "catalog:",
+    "liverymail": "workspace:*"
+  }
+}

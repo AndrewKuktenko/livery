@@ -1,0 +1,81 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "691ee234-f300-427b-8fa9-62c9d45eab49",
+  "prevIds": [
+    "d8bffc66-c899-468e-a8c8-cd2f3e0b8a99"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "plans",
+        "templates"
+      ],
+      "writes": [
+        "s|col|public.plans.templates",
+        "n|col|public.plans.templates",
+        "e|col|public.plans.templates"
+      ],
+      "reads": [
+        "n|tbl|public.plans",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "plans",
+        "editors"
+      ],
+      "writes": [
+        "s|col|public.plans.editors",
+        "n|col|public.plans.editors",
+        "e|col|public.plans.editors"
+      ],
+      "reads": [
+        "n|tbl|public.plans",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "plans",
+        "name": "templates",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "plans",
+        "name": "editors",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

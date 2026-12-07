@@ -1,0 +1,41 @@
+{
+  "name": "livery",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.1.0",
+  "engines": {
+    "node": ">=24.12"
+  },
+  "scripts": {
+    "prepare": "git rev-parse --git-dir >/dev/null 2>&1 && git config core.hooksPath scripts/git-hooks || true",
+    "check": "pnpm run lint && pnpm run typecheck && pnpm run glossary && pnpm run test",
+    "lint": "oxlint && prettier --check . --log-level warn",
+    "format": "prettier --write . --log-level warn && oxlint --fix",
+    "typecheck": "tsc -p tsconfig.json && tsc -p apps/editor",
+    "glossary": "node scripts/check-glossary.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:pg": "LIVERY_TEST_DB=postgres vitest run --project api",
+    "release:check": "node scripts/release/build-packages.ts",
+    "smoke:consumer": "node scripts/release/consumer-smoke.ts",
+    "db:generate": "pnpm --filter @livery/api db:generate",
+    "db:migrate": "pnpm --filter @livery/api db:migrate",
+    "dev": "pnpm --parallel --filter @livery/api --filter @livery/editor dev",
+    "preview": "node scripts/preview.ts",
+    "test:e2e": "pnpm --filter @livery/editor test:e2e",
+    "test:e2e:linux": "scripts/e2e-linux.sh",
+    "smoke:mailpit": "scripts/smoke-mailpit.sh",
+    "smoke:staging": "node scripts/staging/smoke.ts",
+    "test:render-image": "docker build -f apps/render-server/Dockerfile -t livery-render-server:test . && LIVERY_RENDER_IMAGE=livery-render-server:test vitest run --project render-server image"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "catalog:",
+    "@types/node": "catalog:",
+    "oxlint": "catalog:",
+    "oxlint-tsgolint": "catalog:",
+    "prettier": "catalog:",
+    "publint": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

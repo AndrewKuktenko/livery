@@ -1,0 +1,47 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "7d48b411-cef9-4793-967e-f320bd6cf366",
+  "prevIds": [
+    "f007cd95-c987-4b9e-a67b-696c6fc17715"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "body_designs",
+        "set_aside"
+      ],
+      "writes": [
+        "s|col|public.body_designs.set_aside",
+        "n|col|public.body_designs.set_aside",
+        "e|col|public.body_designs.set_aside"
+      ],
+      "reads": [
+        "n|tbl|public.body_designs",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "body_designs",
+        "name": "set_aside",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

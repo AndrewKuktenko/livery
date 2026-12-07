@@ -1,0 +1,197 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "c89bc822-cc42-4051-a73b-c05da9750709",
+  "prevIds": [
+    "a7c7d17d-21b8-41d9-888a-6870c70b4834"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "account_theme_fields"
+      ],
+      "writes": [
+        "s|tbl|public.account_theme_fields",
+        "n|tbl|public.account_theme_fields",
+        "e|tbl|public.account_theme_fields",
+        "n|rel|public.account_theme_fields",
+        "n|type|public.account_theme_fields",
+        "n|rel|public.account_theme_fields_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "account_theme_fields"
+      ],
+      "writes": [
+        "s|fk|public.account_theme_fields.account_theme_fields_account_id_accounts_id_fkey",
+        "n|fk|public.account_theme_fields.account_theme_fields_account_id_accounts_id_fkey",
+        "e|fk|public.account_theme_fields.account_theme_fields_account_id_accounts_id_fkey",
+        "n|con|public.account_theme_fields.account_theme_fields_account_id_accounts_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.account_theme_fields",
+        "n|sch|public",
+        "n|tbl|public.accounts",
+        "n|sch|public",
+        "n|col|public.account_theme_fields.account_id",
+        "n|col|public.accounts.id",
+        "e|uniqueness|public.accounts.id"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "account_theme_fields"
+      ],
+      "writes": [
+        "s|pol|public.account_theme_fields.account_isolation",
+        "n|pol|public.account_theme_fields.account_isolation",
+        "e|pol|public.account_theme_fields.account_isolation"
+      ],
+      "reads": [
+        "n|tbl|public.account_theme_fields",
+        "n|sch|public",
+        "n|role|livery_app",
+        "e|rls|public.account_theme_fields"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "account_theme_fields",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "account_theme_fields",
+        "name": "account_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "account_theme_fields",
+        "name": "field",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "account_theme_fields",
+        "name": "value",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "account_theme_fields",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "account_theme_fields",
+        "name": "account_theme_fields_account_id_accounts_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "account_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "accounts",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "account_theme_fields",
+        "name": "account_theme_fields_pkey",
+        "columns": [
+          "account_id",
+          "field"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "account_theme_fields",
+        "name": "account_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "livery_app"
+        ],
+        "using": "\"account_theme_fields\".\"account_id\" = (select nullif(current_setting('app.account_id', true), '')::uuid)",
+        "withCheck": "\"account_theme_fields\".\"account_id\" = (select nullif(current_setting('app.account_id', true), '')::uuid)",
+        "entityType": "policies"
+      }
+    }
+  ]
+}

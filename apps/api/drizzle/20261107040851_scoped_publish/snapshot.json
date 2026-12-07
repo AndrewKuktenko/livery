@@ -1,0 +1,149 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "60a50da7-a36a-4550-9555-69bbaf9689dd",
+  "prevIds": [
+    "97638b10-23da-4fad-bc3b-ba7df85f63a4"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "versions",
+        "author_name"
+      ],
+      "writes": [
+        "s|col|public.versions.author_name",
+        "n|col|public.versions.author_name",
+        "e|col|public.versions.author_name"
+      ],
+      "reads": [
+        "n|tbl|public.versions",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "versions",
+        "author_email"
+      ],
+      "writes": [
+        "s|col|public.versions.author_email",
+        "n|col|public.versions.author_email",
+        "e|col|public.versions.author_email"
+      ],
+      "reads": [
+        "n|tbl|public.versions",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "versions",
+        "author_embed_key_id"
+      ],
+      "writes": [
+        "s|col|public.versions.author_embed_key_id",
+        "n|col|public.versions.author_embed_key_id",
+        "e|col|public.versions.author_embed_key_id"
+      ],
+      "reads": [
+        "n|tbl|public.versions",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "versions",
+        "scope"
+      ],
+      "writes": [
+        "s|col|public.versions.scope",
+        "n|col|public.versions.scope",
+        "e|col|public.versions.scope"
+      ],
+      "reads": [
+        "n|tbl|public.versions",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "versions",
+        "name": "author_name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "versions",
+        "name": "author_email",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "versions",
+        "name": "author_embed_key_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "versions",
+        "name": "scope",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

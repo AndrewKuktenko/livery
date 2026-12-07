@@ -1,0 +1,330 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Livery Render API",
+    "version": "1.0.0",
+    "description": "Renders a Workspace's published Livery Template in a locale with the recipient's data, as the Node SDK's `render()` does, for platforms that don't run Node. Livery hosts it, and the same server runs next to your app (self-hosted) so recipient data never leaves your network."
+  },
+  "components": {
+    "securitySchemes": {
+      "sdkKey": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "A send key (lv_live_send_…, or lv_sdk_… from before v3) from the Keys page of the Livery editor: a Workspace's, or an Account's with `workspace` naming the Workspace. It only reads published bundles. A self-hosted Render server accepts only the key it was started with."
+      }
+    },
+    "schemas": {
+      "RenderReadiness": {
+        "type": "object",
+        "properties": {
+          "ready": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": ["integer", "null"],
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": ["ready"]
+      },
+      "RenderResult": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string"
+          },
+          "html": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "from": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "address": {
+                "type": "string"
+              }
+            },
+            "required": ["address"]
+          },
+          "replyTo": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "address": {
+                "type": "string"
+              }
+            },
+            "required": ["address"]
+          },
+          "version": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "locale": {
+            "type": "string",
+            "example": "fr"
+          },
+          "unknownLocale": {
+            "type": "string"
+          }
+        },
+        "required": ["subject", "html", "text", "version", "locale"]
+      },
+      "RenderError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "unauthorized",
+                  "invalid_data",
+                  "workspace_required",
+                  "workspace_mismatch",
+                  "template_not_found",
+                  "payload_too_large",
+                  "render_failed",
+                  "rate_limited",
+                  "no_bundle",
+                  "not_found",
+                  "internal"
+                ]
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": ["code", "message"]
+          }
+        },
+        "required": ["error"]
+      },
+      "RenderRequest": {
+        "type": "object",
+        "properties": {
+          "template": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "example": "booking.confirmed"
+          },
+          "workspace": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "example": "harbor-lodge"
+          },
+          "locale": {
+            "type": "string",
+            "maxLength": 100,
+            "example": "fr-CA"
+          },
+          "data": {
+            "type": "object",
+            "additionalProperties": {},
+            "example": {
+              "firstName": "Ada",
+              "reference": "B-1042"
+            }
+          },
+          "strict": {
+            "type": "boolean"
+          },
+          "timeZone": {
+            "type": "string",
+            "example": "America/New_York"
+          }
+        },
+        "required": ["template", "data"]
+      }
+    },
+    "parameters": {}
+  },
+  "paths": {
+    "/healthz": {
+      "get": {
+        "summary": "Liveness: the server is up",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Up.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "enum": [true]
+                    }
+                  },
+                  "required": ["ok"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/readyz": {
+      "get": {
+        "summary": "Readiness: self-hosted, ready once a bundle is loaded and while Livery accepts the SDK key; hosted, always ready",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Ready to render.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderReadiness"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Not ready: no bundle is loaded yet, or Livery refused the SDK key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderReadiness"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/render": {
+      "post": {
+        "summary": "Render a Workspace's published Template in a locale, with the recipient's data",
+        "security": [
+          {
+            "sdkKey": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenderRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The rendered email, exactly as the Node SDK's `render()` returns it.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`invalid_data`: the body doesn't match `RenderRequest`. `workspace_required`: an Account send key, and no `workspace`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`unauthorized`: no send key, a key that isn't one, or one Livery refused (an Account key naming a Workspace its Account doesn't have included).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`workspace_mismatch`: a Workspace's send key, and a `workspace` that names another.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`template_not_found`: the published Version has no such Template.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "`payload_too_large`: the body is over the server's limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`invalid_data` (strict mode: a variable `data` lacks, or a locale that isn't a locale tag) or `render_failed` (the email failed to render).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`rate_limited`: too many requests for this Workspace, or for new keys or Workspaces at once.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "string",
+                  "description": "Seconds to wait before retrying."
+                },
+                "required": true,
+                "description": "Seconds to wait before retrying."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "`no_bundle`: no published bundle could be loaded yet.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "webhooks": {}
+}

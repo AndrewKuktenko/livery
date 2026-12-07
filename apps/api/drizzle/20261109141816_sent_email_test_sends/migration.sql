@@ -1,0 +1,1 @@
+ALTER TABLE "sent_emails" ADD COLUMN "test_send" boolean DEFAULT false NOT NULL;

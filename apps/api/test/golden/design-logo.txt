@@ -1,0 +1,5 @@
+Welcome, {{ firstName }}
+
+On the Theme's colour
+
+Book again [https://stayline.example]

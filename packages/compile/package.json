@@ -1,0 +1,19 @@
+{
+  "name": "@livery/compile",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@livery/contract": "workspace:*",
+    "@livery/render": "workspace:*",
+    "html-to-text": "10.0.1",
+    "htmlparser2": "12.0.0",
+    "mjml": "catalog:"
+  },
+  "devDependencies": {
+    "@types/html-to-text": "^9.0.4",
+    "@types/mjml": "catalog:"
+  }
+}

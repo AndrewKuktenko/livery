@@ -1,0 +1,1 @@
+https://stayline.example/rooms?ref={{ reference }}&view=1

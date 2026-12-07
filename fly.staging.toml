@@ -1,0 +1,110 @@
+# Livery STAGING on Fly.io: the same image as fly.toml (production), as its own app with its own
+# Postgres (a Neon project that scales to zero), R2 buckets and signing key. It is for testing only
+# and sleeps when nobody uses it, so it costs about $0 (docs/runbook.md, Staging): no app polls it.
+# Set up with scripts/staging/setup.sh, checked with `pnpm smoke:staging`. Keep it in step with
+# fly.toml, except: the app name, the Sentry environment, one app machine that stops when idle, at
+# 512 MB, a worker that is its own process group (no LIVERY_WORKER=inline: a sleeping machine runs
+# no crons), scaled to 0 and started only to test common emails (ADR 0060:
+# `fly scale count worker=1`, then back to 0), and one Render server machine that stops when idle,
+# at 256 MB.
+
+app = "livery-staging"        # scripts/staging/setup.sh rewrites this to the name you pick
+primary_region = "iad"        # next to Neon's aws-us-east-1, R2 and SES
+kill_signal = "SIGINT"        # main.ts and worker.ts drain on SIGINT/SIGTERM
+kill_timeout = "30s"
+
+[build]
+  dockerfile = "apps/api/Dockerfile"   # build context stays the repo root
+
+[deploy]
+  # Runs once per deploy in a temporary machine with the new image and the app's secrets,
+  # before any machine is updated. A non-zero exit stops the deploy. Uses DATABASE_OWNER_URL
+  # (the owner role on the direct, unpooled host): SQL migrations, then pg-boss's schema.
+  release_command = "node src/migrate.ts"
+  release_command_timeout = "5m"
+  strategy = "rolling"
+
+[env]
+  NODE_ENV = "production"
+  PORT = "8080"
+  SENTRY_ENVIRONMENT = "staging"
+  # Read only by the render process group (apps/render-server/src/config.ts). It polls the API at
+  # LIVERY_API_URL with LIVERY_PUBLIC_KEYS, both secrets that scripts/staging/setup.sh sets.
+  LIVERY_RENDER_MODE = "hosted"
+
+[processes]
+  app = "node --import ./src/instrument.ts src/main.ts"
+  # pg-boss: a common email's fan-out to its Workspaces (docs/adr/0060) and the Sent log purge.
+  # No HTTP service, so it never stops on its own: scaled to 0, and while it runs it keeps the
+  # database awake. To test common emails: `fly scale count worker=1`, then `worker=0` after.
+  worker = "node --import ./src/instrument.ts src/worker.ts"
+  # The hosted Render server (docs/render-api.md, docs/adr/0041), from the same image: the image's
+  # working directory is apps/api, so its paths are absolute.
+  # It shares the app's secrets, so render-env.sh starts it with only the variables it reads:
+  # the process rendering untrusted Liquid never holds the database URLs, signing key or cloud
+  # credentials. A separate Fly app would isolate it further (runbook, "Render server").
+  render = "sh /app/apps/render-server/bin/render-env.sh node --import /app/apps/render-server/src/instrument.ts /app/apps/render-server/src/main.ts"
+
+[http_service]
+  processes = ["app"]
+  internal_port = 8080
+  force_https = true
+  # Stops after a few idle minutes and starts again on the next request (about two seconds), so
+  # idle staging costs only its stopped root filesystem. One machine: `fly scale count app=1`.
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 200
+    hard_limit = 250
+
+  [[http_service.checks]]
+    grace_period = "15s"
+    interval = "15s"
+    timeout = "5s"
+    method = "GET"
+    path = "/healthz"
+
+[[vm]]
+  processes = ["app"]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+
+[[vm]]
+  processes = ["worker"]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+
+# The Render server at https://<app>.fly.dev:8788. Fly routes to a process group by port, not by
+# path, and the shared IPv4 address serves any port with the TLS handler, so it costs nothing.
+# Stops when idle like the app; one machine: `fly scale count render=1`.
+[[services]]
+  processes = ["render"]
+  internal_port = 8080
+  protocol = "tcp"
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[services.ports]]
+    port = 8788
+    handlers = ["tls", "http"]
+
+  [services.concurrency]
+    type = "requests"
+    soft_limit = 200
+    hard_limit = 250
+
+  [[services.http_checks]]
+    grace_period = "10s"
+    interval = "15s"
+    timeout = "5s"
+    method = "get"
+    path = "/healthz"
+
+[[vm]]
+  processes = ["render"]
+  size = "shared-cpu-1x"
+  memory = "256mb"

@@ -1,0 +1,103 @@
+# Deliberate uses of words that scripts/check-glossary.ts bans (see GLOSSARY.md).
+# One per line: <file or directory path, relative to the repo root> <word, phrase-with-hyphens, or * for all>
+# Keep a reason on every line.
+
+scripts/check-glossary.ts *                 # the checker has to list the banned words
+apps/api/src/db/client.ts client            # the database driver's client, not a Workspace
+apps/api/test/postgres-lane.ts client       # pg.Client for test database setup
+apps/api/src/auth/better-auth.ts organization  # Better Auth's name for a Workspace; the adapter maps it
+apps/api/src/storage/r2.ts client          # aws4fetch names its signer AwsClient
+apps/api/src/mail/ses.ts client            # aws4fetch names its signer AwsClient
+apps/api/src/mail/ses-identities.ts client  # aws4fetch names its signer AwsClient
+packages/send-ses/src/index.ts client      # aws4fetch names its signer AwsClient
+apps/api/src/sentry.ts client              # OpenTelemetry's client.address span attribute (the caller's IP)
+apps/render-server/src/sentry.ts client    # the same span attribute, in the Render server's copy
+apps/api/src/auth/better-auth.ts client        # Fly's Fly-Client-IP header (the visitor's address)
+apps/api/test/auth.test.ts client              # sends Fly's Fly-Client-IP header
+apps/api/test/mcp.test.ts client             # the MCP SDK's Client (the agent side of the protocol), not a Workspace
+packages/cli/test/mcp-stdio.test.ts client   # the MCP SDK's Client and StdioClientTransport (the agent side of livery mcp)
+apps/editor/src/queries.tsx client      # TanStack Query's QueryClient, the editor's server-state cache
+apps/api/src/db/assistant-schema.ts client     # OAuth's client_id and the oauth-provider plugin's field names (RFC 6749)
+apps/api/test/oauth-flow.ts client             # OAuth's wire names: client_id, client_name, client_secret (RFC 6749, RFC 7591)
+apps/api/test/oauth.test.ts client             # OAuth's wire names: client_id, client_name, client_secret (RFC 6749, RFC 7591)
+apps/editor/e2e/assistants.spec.ts client       # OAuth wire names: client_id, client_name (RFC 6749, RFC 7591)
+apps/api/test/remote-mcp.test.ts client        # the MCP SDK's Client (the assistant side of the protocol)
+apps/api/test/plan-limits.test.ts client       # the MCP SDK's Client (an agent's create_email refused by the plan)
+apps/api/src/remote-mcp.ts client              # the MCP SDK's AuthInfo.clientId (OAuth's client_id, RFC 6749)
+README.md organization                         # Claude's own menu label, "Organization settings > Connectors"
+apps/editor/src/components/ui/popover.tsx client  # the DOM's getBoundingClientRect, not a Workspace
+apps/editor/src/components/ui/info-tip.tsx client  # the DOM's getBoundingClientRect, not a Workspace
+apps/editor/src/designer/rich-text.tsx client  # the DOM's clientX and getBoundingClientRect, where a click on a chip landed
+apps/editor/src/designer/tree.tsx client  # the DOM's clientX and clientY, where the click that opened a text landed
+apps/editor/src/designer/designer.tsx client  # the DOM's clientX and clientY, where the pointer is while dragging
+apps/editor/e2e/chip-field.spec.ts client  # the DOM's getBoundingClientRect, where the test presses on a letter
+apps/editor/e2e/canvas-width.spec.ts client  # the DOM's getClientRects and getBoundingClientRect, where each word of a line is
+apps/editor/e2e/phone-sizes.spec.ts client  # the DOM's getBoundingClientRect, where each social icon's top is
+apps/editor/e2e/text-block.spec.ts client  # the DOM's getBoundingClientRect, where the test clicks on a word
+apps/editor/e2e/ui.ts client  # the DOM's getBoundingClientRect, where a mouse click aims
+apps/editor/e2e/hand-built.spec.ts client  # the DOM's getBoundingClientRect, whether a control is in the mouse's reach
+apps/editor/src/designer/presses.ts client     # the DOM's clientX and clientY
+apps/editor/e2e/stayline-designer.spec.ts client     # the DOM's getBoundingClientRect
+apps/editor/e2e/workspace-details.spec.ts client     # the DOM's getBoundingClientRect and clientWidth
+apps/editor/e2e/designer-kit.ts client     # the DOM's getBoundingClientRect and clientWidth, measuring the canvas against the sent email
+apps/editor/e2e/canvas-alignment.spec.ts client     # the DOM's getBoundingClientRect, measuring the canvas against the sent email
+apps/editor/e2e/text-size.spec.ts client     # the DOM's getBoundingClientRect, where the test double-clicks a word
+apps/editor/e2e/box-height.spec.ts client     # the DOM's getBoundingClientRect, measuring the canvas against the sent email
+apps/editor/e2e/outside-box-edges.spec.ts client     # the DOM's getBoundingClientRect, where the card and its blocks end
+apps/editor/e2e/pictures-in-columns.spec.ts client     # the DOM's getBoundingClientRect, where a picture and its column end
+apps/editor/e2e/text-spacing.spec.ts client     # the DOM's getBoundingClientRect, a heading's height on the canvas and as sent
+apps/editor/e2e/email-background.spec.ts client    # the DOM's clientWidth: nothing is wider than the phone
+apps/editor/e2e/stayline-look.spec.ts brand  # checks the editor no longer shows the old level words (hotels, brands)
+# The editor's UI strings call the Theme the Brand (GLOSSARY Brand, docs/adr/0049); its code says Theme.
+apps/editor/src/components/variable-picker.tsx brand  # UI strings: the picker's Brand group of variables
+apps/editor/src/designer/frame-view.tsx brand  # UI strings: a part of the email that's changed in Brand
+apps/editor/src/designer/frame-settings.tsx brand  # UI strings: the email's background and card are part of the Brand
+apps/editor/src/pages/theme-frame.tsx brand  # UI strings: "Part of your Brand", "Open Brand"
+apps/editor/src/pages/section-page.tsx brand  # UI strings: who can change the Brand's background and card
+apps/editor/src/pages/common-email-page.tsx brand  # UI strings: a common email takes each workspace's own Brand
+apps/editor/src/designer/properties.tsx brand  # UI strings: "Brand colour", "Brand font", "Your Brand logo"
+apps/editor/src/designer/rich-text.tsx brand  # UI strings: the text colour's "From your Brand" colours
+apps/editor/src/designer/theme-ask.tsx brand  # UI strings: asking for the Brand's logo and colour in place
+apps/editor/src/designer/tree.tsx brand  # UI strings: an empty Logo block says "Add it in Brand"
+apps/editor/src/pages/account-activity-page.tsx brand  # UI strings: the Account's activity names the account brand
+apps/editor/src/pages/account-area.tsx brand  # UI strings and the Account › Brand page's URL (/a/$accountId/brand)
+apps/editor/src/pages/account-settings.tsx brand  # UI strings: what deleting the Account deletes
+apps/editor/src/pages/account-theme.tsx brand  # UI strings and the route ID of Account › Brand (/a/$accountId/brand)
+apps/editor/src/pages/check-list.tsx brand  # UI strings: check messages name the Theme the Brand
+packages/mcp/src/index.ts brand  # tool descriptions: the Theme is the Brand in the editor, the word an assistant and a manager share
+apps/editor/src/pages/common-emails.tsx brand  # UI strings: each workspace sends with its own brand
+apps/editor/src/pages/consent-page.tsx brand  # UI strings: there's no sender address in Brand
+apps/editor/src/pages/email-history.tsx brand  # UI strings: going back leaves your Brand as it is
+apps/editor/src/pages/email-publish.tsx brand  # UI strings: the Brand's changes going live with an email
+apps/editor/src/pages/publish-part.ts brand  # UI strings: the Brand as a part that publishes, moved from email-publish.tsx
+apps/editor/src/pages/new-email.tsx brand  # UI strings: Starters show in your Brand's colours
+apps/editor/src/pages/preview-pane.tsx brand  # UI strings: a test uses your Brand
+apps/editor/src/pages/ready-to-send.tsx brand  # UI strings: the Brand's own check item (its sender address)
+apps/editor/src/pages/sent-from.tsx brand  # UI strings: "Add your address in Brand"
+apps/editor/src/pages/sent-page.tsx brand  # UI strings: the sender comes from the Brand
+apps/editor/src/pages/template-body.tsx brand  # UI strings: "Edit in Brand"
+apps/editor/src/pages/template-page.tsx brand  # UI strings: Brand changes publish from Brand
+apps/editor/src/pages/theme-form.tsx brand  # UI strings: the Brand form's sample email
+apps/editor/src/pages/version-diff.tsx brand  # UI strings: a Version's Brand changes
+apps/editor/src/pages/versions-page.tsx brand  # UI strings: the Brand publishes from its own page
+apps/editor/src/pages/workspace-shell.tsx brand  # UI strings: the Brand page's name in the navigation
+apps/editor/src/router.tsx brand  # the Account › Brand page's URL path, /a/$accountId/brand
+apps/editor/e2e brand  # the editor's word for the Theme, as its pages show it
+apps/editor/e2e/stayline-look.spec.ts brands  # the same word, plural
+packages/compile/src/ready.ts org             # example.org, a domain RFC 2606 keeps for examples
+apps/api/src/notification-events.ts brand  # the editor's word for the Theme (GLOSSARY Brand), as notification emails name it
+apps/api/src/audit-summary.ts brand  # the editor's word for the Theme (GLOSSARY Brand), as the audit log's sentences name it (docs/adr/0072)
+apps/api/src/account-audit.ts brand  # the editor's word for the Theme (GLOSSARY Brand), as the Account's audit log names it (docs/adr/0073)
+apps/editor/e2e/plain-words.ts tenants  # lists the old level words the editor must no longer show (docs/adr/0069)
+apps/api/test/audit-log.test.ts brand  # checks the audit log's sentences, which call the Theme the Brand
+apps/api/test/theme-variables.test.ts tenant  # tests that `tenant.*` is no longer a variable Livery gives Slots (docs/adr/0069)
+apps/editor/src/components/ui/dialog.tsx client  # the DOM's getClientRects (whether a control shows), not a Workspace
+apps/editor/e2e/designer.spec.ts client  # the DOM's getBoundingClientRect, where the formatting bar is
+apps/editor/e2e/designer-text.spec.ts client  # the DOM's getBoundingClientRect, where a word on the canvas is
+apps/editor/e2e/designer-shell.spec.ts client  # the DOM's getBoundingClientRect and clientWidth, measuring the canvas in the window
+apps/editor/e2e/button-sizing.spec.ts client     # the DOM's getBoundingClientRect, measuring the canvas's button against the sent email's
+apps/api/src/startup.ts client                   # OAuth's client ID and secret (RFC 6749): LIVERY_GOOGLE_CLIENT_ID and the like, as Google and GitHub name them
+apps/api/test/serve-mode.test.ts client          # OAuth's client ID and secret (RFC 6749): LIVERY_GOOGLE_CLIENT_ID and the like
+apps/api/test/sign-in-providers.test.ts client   # OAuth's wire name client_id (RFC 6749), on Google's and GitHub's authorization URL
+apps/api/test/fake-sign-in-providers.ts client   # OAuth's wire name client_id (RFC 6749), in the token request Google receives
+apps/site *                                      # the public site speaks to visitors, who say brand, client and organization; Brand is also a plan and the editor's word for the Theme, and Organization is schema.org's

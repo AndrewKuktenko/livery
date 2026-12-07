@@ -1,0 +1,22 @@
+$240
+
+$180 & up
+
+Save 25%
+
+Manage booking [https://stayline.example/b/{{ reference }}?a=1&b=2]
+
+{% for night in nights limit: 10 %}
+Night {{ forloop.index }}: {{ night.date }}
+
+{{ night.rate }}
+
+{% endfor %}
+
+https://facebook.com/stayline
+
+https://instagram.com/stayline
+
+https://threads.net/@stayline
+
+hello@stayline.example?subject={{ reference }}

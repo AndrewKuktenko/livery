@@ -1,0 +1,571 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "8f0752bf-74fa-47bd-baf4-2e0f875c9b9c",
+  "prevIds": [
+    "2ab3e349-1796-434e-b061-9b1c6456bf7e"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "account_sections"
+      ],
+      "writes": [
+        "s|tbl|public.account_sections",
+        "n|tbl|public.account_sections",
+        "e|tbl|public.account_sections",
+        "n|rel|public.account_sections",
+        "n|type|public.account_sections",
+        "n|rel|public.account_sections_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "sending_domains"
+      ],
+      "writes": [
+        "s|pol|public.sending_domains.workspace_isolation",
+        "n|pol|public.sending_domains.workspace_isolation",
+        "e|pol|public.sending_domains.workspace_isolation"
+      ],
+      "reads": [
+        "n|tbl|public.sending_domains",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "sending_domains",
+        "id"
+      ],
+      "writes": [
+        "s|col|public.sending_domains.id",
+        "n|col|public.sending_domains.id",
+        "e|col|public.sending_domains.id"
+      ],
+      "reads": [
+        "n|tbl|public.sending_domains",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "sending_domains",
+        "account_id"
+      ],
+      "writes": [
+        "s|col|public.sending_domains.account_id",
+        "n|col|public.sending_domains.account_id",
+        "e|col|public.sending_domains.account_id"
+      ],
+      "reads": [
+        "n|tbl|public.sending_domains",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_pk",
+      "statementTarget": [
+        "table",
+        "public",
+        "sending_domains"
+      ],
+      "writes": [
+        "s|pk|public.sending_domains"
+      ],
+      "reads": [
+        "n|tbl|public.sending_domains",
+        "n|sch|public",
+        "n|col|public.sending_domains.id"
+      ],
+      "sharedWrites": [
+        "e|uniqueness|public.sending_domains.workspace_id"
+      ],
+      "sqlHash": "b1eebb7d2597a21c"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "sending_domains",
+        "workspace_id"
+      ],
+      "writes": [
+        "s|colprop|public.sending_domains.workspace_id.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.sending_domains",
+        "n|sch|public",
+        "n|col|public.sending_domains.workspace_id"
+      ],
+      "sqlHash": "08baf606840dc651"
+    },
+    {
+      "statementType": "add_unique",
+      "statementTarget": [
+        "table",
+        "public",
+        "sending_domains"
+      ],
+      "writes": [
+        "s|uq|public.sending_domains.sending_domains_workspace_id_unique",
+        "n|uq|public.sending_domains.sending_domains_workspace_id_unique",
+        "e|uq|public.sending_domains.sending_domains_workspace_id_unique",
+        "n|con|public.sending_domains.sending_domains_workspace_id_unique",
+        "n|rel|public.sending_domains_workspace_id_unique"
+      ],
+      "reads": [
+        "n|tbl|public.sending_domains",
+        "n|sch|public",
+        "n|col|public.sending_domains.workspace_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "account_sections",
+        "account_sections_account"
+      ],
+      "writes": [
+        "s|idx|public.account_sections_account",
+        "n|idx|public.account_sections_account",
+        "e|idx|public.account_sections_account",
+        "n|rel|public.account_sections_account"
+      ],
+      "reads": [
+        "n|tbl|public.account_sections",
+        "n|sch|public",
+        "n|col|public.account_sections.account_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "sending_domains",
+        "sending_domains_account_own"
+      ],
+      "writes": [
+        "s|idx|public.sending_domains_account_own",
+        "n|idx|public.sending_domains_account_own",
+        "e|idx|public.sending_domains_account_own",
+        "n|rel|public.sending_domains_account_own"
+      ],
+      "reads": [
+        "n|tbl|public.sending_domains",
+        "n|sch|public",
+        "n|col|public.sending_domains.account_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "account_sections"
+      ],
+      "writes": [
+        "s|fk|public.account_sections.account_sections_account_id_accounts_id_fkey",
+        "n|fk|public.account_sections.account_sections_account_id_accounts_id_fkey",
+        "e|fk|public.account_sections.account_sections_account_id_accounts_id_fkey",
+        "n|con|public.account_sections.account_sections_account_id_accounts_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.account_sections",
+        "n|sch|public",
+        "n|tbl|public.accounts",
+        "n|sch|public",
+        "n|col|public.account_sections.account_id",
+        "n|col|public.accounts.id",
+        "e|uniqueness|public.accounts.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "sending_domains"
+      ],
+      "writes": [
+        "s|fk|public.sending_domains.sending_domains_account_id_accounts_id_fkey",
+        "n|fk|public.sending_domains.sending_domains_account_id_accounts_id_fkey",
+        "e|fk|public.sending_domains.sending_domains_account_id_accounts_id_fkey",
+        "n|con|public.sending_domains.sending_domains_account_id_accounts_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.sending_domains",
+        "n|sch|public",
+        "n|tbl|public.accounts",
+        "n|sch|public",
+        "n|col|public.sending_domains.account_id",
+        "n|col|public.accounts.id",
+        "e|uniqueness|public.accounts.id"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "account_sections"
+      ],
+      "writes": [
+        "s|pol|public.account_sections.account_isolation",
+        "n|pol|public.account_sections.account_isolation",
+        "e|pol|public.account_sections.account_isolation"
+      ],
+      "reads": [
+        "n|tbl|public.account_sections",
+        "n|sch|public",
+        "n|role|livery_app",
+        "e|rls|public.account_sections"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "sending_domains"
+      ],
+      "writes": [
+        "s|pol|public.sending_domains.workspace_or_account_isolation",
+        "n|pol|public.sending_domains.workspace_or_account_isolation",
+        "e|pol|public.sending_domains.workspace_or_account_isolation"
+      ],
+      "reads": [
+        "n|tbl|public.sending_domains",
+        "n|sch|public",
+        "n|role|livery_app",
+        "e|rls|public.sending_domains"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "account_sections",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "account_sections",
+        "name": "id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "account_sections",
+        "name": "account_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "account_sections",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "account_sections",
+        "name": "content",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "account_sections",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "account_sections",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "sending_domains",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "sending_domains",
+        "name": "account_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "account_sections",
+        "name": "account_sections_account",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "account_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "sending_domains",
+        "name": "sending_domains_account_own",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "account_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"workspace_id\" is null",
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "account_sections",
+        "name": "account_sections_account_id_accounts_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "account_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "accounts",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "sending_domains",
+        "name": "sending_domains_account_id_accounts_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "account_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "accounts",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "account_sections",
+        "name": "account_sections_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "sending_domains",
+        "name": "sending_domains_workspace_id_unique",
+        "nameExplicit": false,
+        "columns": [
+          "workspace_id"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "account_sections",
+        "name": "account_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "livery_app"
+        ],
+        "using": "\"account_sections\".\"account_id\" = (select nullif(current_setting('app.account_id', true), '')::uuid)",
+        "withCheck": "\"account_sections\".\"account_id\" = (select nullif(current_setting('app.account_id', true), '')::uuid)",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "sending_domains",
+        "name": "workspace_or_account_isolation",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "livery_app"
+        ],
+        "using": "(\"sending_domains\".\"workspace_id\" is null and \"sending_domains\".\"account_id\" = (select nullif(current_setting('app.account_id', true), '')::uuid)) or \"sending_domains\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "withCheck": "(\"sending_domains\".\"workspace_id\" is null and \"sending_domains\".\"account_id\" = (select nullif(current_setting('app.account_id', true), '')::uuid)) or \"sending_domains\".\"workspace_id\" = (select nullif(current_setting('app.workspace_id', true), '')::uuid)",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "policies\u0000[\"public\",\"sending_domains\",\"workspace_isolation\"]"
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"sending_domains\",\"workspace_id\"]",
+      "set": {
+        "notNull": false
+      }
+    },
+    {
+      "op": "alter",
+      "key": "pks\u0000[\"public\",\"sending_domains\",\"sending_domains_pkey\"]",
+      "set": {
+        "columns": [
+          "id"
+        ]
+      }
+    }
+  ]
+}

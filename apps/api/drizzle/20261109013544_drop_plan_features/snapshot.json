@@ -1,0 +1,35 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "f708d3ae-b20f-44c4-b881-2e2cb4bbbc77",
+  "prevIds": [
+    "f46907a9-2de5-4276-a427-6d06dbdd4250"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "workspace_settings",
+        "features"
+      ],
+      "writes": [
+        "s|col|public.workspace_settings.features",
+        "n|col|public.workspace_settings.features",
+        "e|col|public.workspace_settings.features"
+      ],
+      "reads": [
+        "n|tbl|public.workspace_settings",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"workspace_settings\",\"features\"]"
+    }
+  ]
+}

@@ -1,0 +1,3641 @@
+/*
+ * liverymail.com as a morning on the coast. One painted bay with a lighthouse fills the top of
+ * the page and dissolves into warm paper; below it the page is calm and editorial: serif
+ * headlines, plain grotesk text, structure drawn with hairlines. The product (the demo's email
+ * and call, dashboard screenshots, the approval card) is the only thing that casts a shadow.
+ * Nothing lifts, tilts, glows or follows the pointer, and nothing moves when a page opens.
+ * Dark by default: the bay at blue hour, its lamp lit and its beam turning (the one thing the
+ * owner asked to move unbidden). The same bay in the morning when switched (layout.ts).
+ *
+ * The system: corners by role (controls 10px, cards and product windows 12px, small chips 6px),
+ * one hairline (--line), one shadow (--window) and one curve (--ease).
+ */
+
+/*
+ * The site's faces (Source Serif 4, Hanken Grotesk, Commit Mono) are not declared here. They
+ * are a stylesheet of their own, linked from every page's head with the font files inside it
+ * (site.ts): a linked stylesheet holds the first paint until it has arrived, so the first frame
+ * is already in its faces, and nothing is ever shown in one face and set again in another.
+ *
+ * What follows is for the page whose font stylesheet failed to arrive at all: a local face
+ * scaled to each face's widths and given its line metrics, so the page keeps its line breaks
+ * and its heights. Measured in Chromium and WebKit, 2026-11-17, on the site's own headlines and
+ * text, against the files in `apps/site/fonts`.
+ *
+ * Source Serif 4 in its display cut at 420 is as wide as Times New Roman (100.1%) on the
+ * site's headings, and its italic 97.5% of Times New Roman Italic on the one word set in it.
+ * Its ascent is 1.036em and its descent 0.335em. Hanken Grotesk is 100.8% of Arial up to weight
+ * 500 and 93.8% of Arial Bold from 550; its ascent is 1em and its descent 0.303em. No line gap
+ * in either. The overrides are of the adjusted size.
+ */
+@font-face {
+  font-family: "Serif Fallback";
+  font-weight: 100 900;
+  src:
+    local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif"), local("Tinos");
+  size-adjust: 100.1%;
+  ascent-override: 103.5%;
+  descent-override: 33.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Serif Fallback";
+  font-style: italic;
+  font-weight: 100 900;
+  src:
+    local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"),
+    local("Liberation Serif Italic");
+  size-adjust: 97.5%;
+  ascent-override: 106.3%;
+  descent-override: 34.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Sans Fallback";
+  font-weight: 100 549;
+  src: local("Arial"), local("ArialMT"), local("Helvetica");
+  size-adjust: 100.8%;
+  ascent-override: 99.2%;
+  descent-override: 30.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Sans Fallback";
+  font-weight: 550 900;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold");
+  size-adjust: 93.8%;
+  ascent-override: 106.6%;
+  descent-override: 32.3%;
+  line-gap-override: 0%;
+}
+
+/* Dark: the bay at blue hour. The light theme below is the one pages are served with. */
+:root {
+  color-scheme: dark;
+  --ground: #10181b;
+  --surface: #172226;
+  --ink: #eef2ee;
+  --ink-2: #a3b2b1;
+  --line: rgb(255 255 255 / 0.12);
+  /* A control's edge: a hairline strong enough to say "this can be pressed". */
+  --edge: rgb(255 255 255 / 0.24);
+  --accent: #7cc7cf;
+  /* What ink turns to under a pointer in the header: it must read on the painting too. */
+  --ink-hover: #7cc7cf;
+  --primary: #eef2ee;
+  --primary-ink: #10181b;
+  /* The lighthouse's lamp: a small highlight only, never text. */
+  --lamp: #f0b44c;
+  --code-ground: #0b1214;
+  --code-ink: #d6e2e2;
+  --code-ink-2: #9db1b1;
+
+  /* What stands on the painting: its placeholder, the text on it, and a plate under a control. */
+  --sky: #16242c;
+  --on-paint: #e1e8e4;
+  --plate: rgb(23 34 38 / 0.84);
+
+  /* The one shadow, for product windows. On dark a lighter edge does most of the work. */
+  --window: 0 0 0 1px rgb(255 255 255 / 0.12), 0 34px 70px -30px rgb(0 0 0 / 0.7);
+
+  /*
+   * The type scale: seven steps, and every size on the site is one of them. Display is for a
+   * page's one headline; mono for code; fine for small labels.
+   */
+  --t-display: clamp(2.5rem, 4.6vw + 0.6rem, 4.25rem);
+  --t-h2: clamp(1.875rem, 3vw, 2.625rem);
+  --t-h3: 1.1875rem;
+  --t-lead: 1.1875rem;
+  --t-body: 1.0625rem;
+  --t-small: 0.9375rem;
+  --t-fine: 0.8125rem;
+
+  --r-control: 10px;
+  --r-card: 12px;
+  --r-chip: 6px;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --serif: "Source Serif 4", "Serif Fallback", "Times New Roman", serif;
+  --sans: "Hanken Grotesk", "Sans Fallback", ui-sans-serif, system-ui, sans-serif;
+  --mono: "Commit Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --width: 1200px;
+  --gutter: clamp(16px, 4vw, 48px);
+  /* The header's height: its bar and the hairline under it. */
+  --bar: 64px;
+}
+
+:root[data-mode="light"] {
+  color-scheme: light;
+  --ground: #fbf9f4;
+  --surface: #ffffff;
+  --ink: #1c2a2e;
+  --ink-2: #51605f;
+  --line: rgb(28 42 46 / 0.13);
+  --edge: rgb(28 42 46 / 0.24);
+  --accent: #1f6f78;
+  --ink-hover: #0b3f46;
+  --primary: #1c2a2e;
+  --primary-ink: #fbf9f4;
+  --code-ground: #17272b;
+  --sky: #cfe0ee;
+  --on-paint: #22363a;
+  --plate: rgb(251 249 244 / 0.86);
+  --window: 0 0 0 1px var(--line), 0 34px 70px -30px rgb(12 30 36 / 0.5);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/*
+ * Until the site's faces have been read in (layout.ts sets and clears `fonts-wait`, a few
+ * milliseconds after the font stylesheet arrives), the page is laid out but not shown: the
+ * first frame anyone sees is the finished one, in its faces, and nothing in it moves after.
+ */
+.fonts-wait body {
+  visibility: hidden;
+}
+
+/*
+ * The room the header takes while it stays at the top of the window, kept clear when the page
+ * scrolls to something: set on what is scrolled to (anchors, and anything focused outside the
+ * header), not on the page, so focus moving into the header itself never scrolls the page.
+ * site.js keeps --header-h true.
+ */
+:root {
+  --header-h: var(--bar);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--ground);
+  scrollbar-color: color-mix(in srgb, var(--ink) 28%, transparent) var(--ground);
+  /* The scrollbar's room is kept from the first paint, so a page that grows as it streams in
+     doesn't narrow (and shift) the moment it needs one. */
+  scrollbar-gutter: stable;
+}
+
+main [id],
+main :focus-visible,
+.site-footer :focus-visible {
+  scroll-margin-top: calc(var(--header-h) + 32px);
+}
+
+a[href^="mailto:"] {
+  overflow-wrap: anywhere;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: clip;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 var(--t-body) / 1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* A long name in a heading ("@liverymail/send-smtp") breaks rather than leaving the page. */
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+}
+
+code,
+pre {
+  font-family: var(--mono);
+}
+
+:not(pre) > code {
+  padding: 0.12em 0.4em;
+  border-radius: var(--r-chip);
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  /* Where a long one wraps, each line is a whole chip (its own padding and corners). */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  /*
+   * The scale's one exception, on purpose: code in a sentence is sized to that sentence (a
+   * lead, a heading, body text), at 0.86em, so a single step can't serve it.
+   */
+  font-size: 0.86em;
+  /*
+   * A token is one piece: it moves whole to the next line ("en-US" never splits) and breaks
+   * inside only when it is wider than the whole line (a long name, very large text).
+   */
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  vertical-align: baseline;
+}
+
+/* Over 28 characters (content.ts, docs.ts): an ordinary run that breaks where it must. */
+code.long {
+  display: inline;
+}
+
+/*
+ * Code that runs past its card's edge fades out there while there's more to scroll to (site.js
+ * sets data-more), so a cut line reads as "scroll", not as the end. A mask: nothing moves.
+ */
+[data-more] > pre,
+pre[data-more],
+.table-scroll[data-more] {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent);
+}
+
+strong {
+  font-weight: 600;
+}
+
+main {
+  flex: 1;
+}
+
+.inner {
+  width: min(100% - 2 * var(--gutter), var(--width));
+  margin-inline: auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -80px;
+  z-index: 40;
+  padding: 10px 16px;
+  border-radius: var(--r-control);
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+
+/* Shown just under the header, clear of it and of nothing else. */
+.skip:focus {
+  top: calc(var(--header-h) + 8px);
+}
+
+/* Screenshots in the site's theme: each is saved dark and light. */
+.in-light,
+:root[data-mode="light"] .in-dark {
+  display: none;
+}
+
+:root[data-mode="light"] .in-light {
+  display: block;
+}
+
+/*
+ * Headings: Source Serif 4 at weight 420 in its display cut (the optical size made for a
+ * headline), never bold. One weight and one cut for every heading and the wordmark, so one
+ * small file serves them all and one fallback matches its widths.
+ */
+h1,
+.display {
+  font-family: var(--serif);
+  font-size: var(--t-display);
+  font-weight: 420;
+  letter-spacing: -0.022em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+h2 {
+  font-family: var(--serif);
+  font-size: var(--t-h2);
+  font-weight: 420;
+  letter-spacing: -0.018em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: var(--t-h3);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+/*
+ * Actions: rounded rectangles. Each holds its label in its middle, whatever its least height
+ * adds to the label's line, and only its colour changes under a pointer.
+ */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.action {
+  display: inline-block;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.action-primary,
+.action-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 22px;
+  border-radius: var(--r-control);
+  /* Hanken Grotesk's own line (its ascent and descent come to 1.3em): a tighter one sits the
+     label high. Rounded to a whole pixel (--label, below), so the label isn't set half a pixel
+     off its control's middle and then snapped up. */
+  line-height: var(--label);
+  text-align: center;
+}
+
+/*
+ * A label's line in a control: 1.3 of its size, as a whole number of pixels where the browser
+ * can round (elsewhere 1.3 as it comes).
+ */
+:root {
+  --label: 1.3;
+}
+
+@supports (line-height: round(1.3em, 1px)) {
+  :root {
+    --label: round(1.3em, 1px);
+  }
+}
+
+.action-primary {
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+
+.action-primary:hover {
+  background: color-mix(in srgb, var(--primary) 86%, var(--ground));
+}
+
+/* A plate with a hairline: it reads on the paper and on the painting alike. */
+.action-secondary {
+  background: var(--plate);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  color: var(--ink);
+}
+
+.action-secondary:hover {
+  background: color-mix(in srgb, var(--ink) 7%, var(--ground));
+}
+
+.action-small {
+  min-height: 38px;
+  padding: 6px 16px;
+  font-size: var(--t-small);
+}
+
+.action-quiet {
+  padding: 8px 0;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ink) 35%, transparent);
+  text-wrap: pretty;
+}
+
+.action-quiet:hover {
+  text-decoration-color: currentColor;
+}
+
+/*
+ * The painting: one picture of a bay with a lighthouse (parts.ts), a real image in the page so
+ * the browser finds it at once. It lies behind what it belongs to and dissolves into the paper
+ * through a mask. Until it arrives, its place is the colour of its sky. On dark the same file is
+ * dimmed and cooled, so it reads as the bay at blue hour and light text stands on it.
+ */
+.paint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--sky);
+  pointer-events: none;
+}
+
+.paint img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+:root:not([data-mode="light"]) .paint img {
+  filter: brightness(0.5) saturate(0.75);
+}
+
+:root:not([data-mode="light"]) .paint::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(9 30 40 / 0.4);
+}
+
+/*
+ * The lighthouse's light, in the dark theme only: at blue hour the lamp is lit. `.light` is a
+ * box laid exactly over the picture, wherever the picture is cropped (each place sets its
+ * position and width as it sets the picture's, below), so its parts are placed in the
+ * painting's own terms: the lamp stands at 85.65% across and 34.78% down the picture, measured
+ * from the file, and everything is sized in shares of the picture's width (cqw).
+ *
+ * Three parts, each a gradient, each centred on the lamp and screened onto the dimmed painting:
+ * the lamp itself (a small bright core), its glow, and on the home page the beam, a soft cone
+ * with a fainter one opposite, as a lighthouse's lens throws. Nothing here is an image, takes a
+ * pointer or is read out (the painting is `aria-hidden`).
+ */
+.light {
+  position: absolute;
+  z-index: 2;
+  display: none;
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+}
+
+.light > * {
+  position: absolute;
+  left: 85.65%;
+  top: 34.78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  translate: -50% -50%;
+}
+
+.lamp {
+  width: clamp(7px, 0.95cqw, 15px);
+  background: radial-gradient(closest-side, #fffaf0 0 26%, #f6c56a 58%, rgb(240 180 76 / 0));
+}
+
+.glow {
+  width: clamp(64px, 8.5cqw, 140px);
+  background: radial-gradient(
+    closest-side,
+    rgb(240 180 76 / 0.5),
+    rgb(240 180 76 / 0.16) 42%,
+    rgb(240 180 76 / 0)
+  );
+  opacity: 0.8;
+}
+
+/*
+ * The beam: a disc of warm light that thins out with distance, shown only through two narrow
+ * wedges that fade to nothing at their edges (the one towards the bay, and half as strong the
+ * one behind). At rest it isn't there; site.js starts its sweep once the page has painted.
+ */
+.beam {
+  width: clamp(360px, 78cqw, 1500px);
+  background: radial-gradient(
+    closest-side,
+    rgb(255 240 205 / 0.18),
+    rgb(255 234 190 / 0.15) 36%,
+    rgb(255 228 175 / 0.07) 72%,
+    rgb(255 226 170 / 0)
+  );
+  -webkit-mask-image: conic-gradient(
+    from 261deg,
+    transparent 0deg,
+    #000 9deg,
+    transparent 18deg,
+    transparent 180deg,
+    rgb(0 0 0 / 0.5) 189deg,
+    transparent 198deg
+  );
+  mask-image: conic-gradient(
+    from 261deg,
+    transparent 0deg,
+    #000 9deg,
+    transparent 18deg,
+    transparent 180deg,
+    rgb(0 0 0 / 0.5) 189deg,
+    transparent 198deg
+  );
+  opacity: 0;
+}
+
+/* Where the browser can lay the box over the picture (it needs the container's own units). */
+@supports (width: 1cqw) {
+  :root:not([data-mode="light"]) .paint-hero .light {
+    display: block;
+  }
+}
+
+/*
+ * The sweep, about nine seconds round. The beam swings up through a small arc from behind the
+ * headland, at its longest and brightest broadside to the viewer, then shortens and fades as it
+ * turns towards them; as it passes through the viewer the lamp's glow swells, and settles.
+ * Only `transform` and `opacity` move. People who ask for less motion get the lamp lit and
+ * steady: no sweep, no swell. It holds still while the painting is off screen (`data-shine`).
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .light[data-shine] .beam {
+    animation: beam-sweep 9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+
+  .light[data-shine] .glow {
+    animation: lamp-swell 9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+
+  .light[data-shine="off"] :is(.beam, .glow) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes beam-sweep {
+  0% {
+    opacity: 0;
+    transform: rotate(-9deg) scale(0.72);
+  }
+
+  32% {
+    opacity: 1;
+    transform: rotate(-1deg) scale(1);
+  }
+
+  56% {
+    opacity: 0.35;
+    transform: rotate(6deg) scale(0.84);
+  }
+
+  70%,
+  100% {
+    opacity: 0;
+    transform: rotate(10deg) scale(0.62);
+  }
+}
+
+@keyframes lamp-swell {
+  0%,
+  54% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+
+  72% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+
+  92%,
+  100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+}
+
+/* What has a band of the painting behind its top (a page's head, the documentation's first page). */
+.banded {
+  position: relative;
+  isolation: isolate;
+}
+
+/*
+ * The band behind a page's head: the bay's sky, from the top of the window (behind the header)
+ * into the paper. The picture is drawn at least 1280px wide and set against the right, so a
+ * narrow window sees sky, never the hills on the left, which would darken the words.
+ */
+.paint-band {
+  top: 0;
+  height: clamp(300px, 26vw, 360px);
+  -webkit-mask-image: linear-gradient(
+    #000 0 44%,
+    rgb(0 0 0 / 0.82) 58%,
+    rgb(0 0 0 / 0.45) 76%,
+    rgb(0 0 0 / 0.14) 91%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    #000 0 44%,
+    rgb(0 0 0 / 0.82) 58%,
+    rgb(0 0 0 / 0.45) 76%,
+    rgb(0 0 0 / 0.14) 91%,
+    transparent
+  );
+}
+
+/*
+ * By default the band is sky alone: the picture is set far enough to the right that the
+ * lighthouse is out of it. So it is on a window too narrow for the lighthouse to stand clear of
+ * the words, and on the documentation, whose words reach further right.
+ */
+.paint-band img {
+  inset: calc(200px - max(18.6vw, 238px)) -270px auto auto;
+  width: max(100% + 270px, 1280px);
+  height: auto;
+}
+
+/*
+ * A wide window has room for the lighthouse, and shows it whole: the band is taller, the
+ * picture is raised until the lantern stands 84px down it, and the tower and the headland
+ * under it lie in the part of the mask that is fully there, never caught half dissolved. The
+ * hills on the picture's left would then lie behind the words, so the band gives way to the
+ * page sooner on that side: a bank of the ground's colour over its lower left, thinning out
+ * before the lighthouse.
+ */
+@media (min-width: 1100px) {
+  main:not(.docs) .paint-band {
+    height: clamp(420px, 31vw, 600px);
+    -webkit-mask-image: linear-gradient(
+      #000 0 62%,
+      rgb(0 0 0 / 0.8) 74%,
+      rgb(0 0 0 / 0.4) 88%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      #000 0 62%,
+      rgb(0 0 0 / 0.8) 74%,
+      rgb(0 0 0 / 0.4) 88%,
+      transparent
+    );
+  }
+
+  /*
+   * The picture, and the lighthouse's light over it: the lamp and its glow. No beam here, where
+   * it would sweep across the page's title.
+   */
+  main:not(.docs) .paint-band :is(img, .light) {
+    inset: calc(84px - 17.44vw) 0 auto auto;
+    width: 100%;
+  }
+
+  @supports (width: 1cqw) {
+    :root:not([data-mode="light"]) main:not(.docs) .paint-band .light {
+      display: block;
+    }
+  }
+
+  .paint-band .beam {
+    display: none;
+  }
+
+  main:not(.docs) .paint-band::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: radial-gradient(
+      ellipse 74% 78% at 24% 100%,
+      var(--ground) 0 52%,
+      color-mix(in srgb, var(--ground) 70%, transparent) 70%,
+      transparent
+    );
+  }
+}
+
+/* With scripts the header lies over the painting (below), so the painting starts at the window's top. */
+.js .paint-band,
+.js .paint-hero {
+  top: calc(-1 * var(--bar));
+}
+
+/*
+ * Header: a bar across the page, its content on the page's width. With scripts it stays at the
+ * top of the window: clear over the painting while the page is at its top, paper with a
+ * hairline once it has scrolled (site.js sets data-scrolled), switched at once. Without scripts
+ * it is an ordinary bar on paper. Nothing in it moves or fades: colours change, no more.
+ */
+
+.site-header {
+  position: relative;
+  z-index: 30;
+  border-bottom: 1px solid var(--line);
+  background: var(--ground);
+}
+
+.js .site-header {
+  position: sticky;
+  top: 0;
+  border-bottom-color: transparent;
+  background: none;
+}
+
+.js .site-header[data-scrolled],
+.menu-open .site-header {
+  border-bottom-color: var(--line);
+  background: var(--ground);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  align-items: center;
+  width: min(100% - 2 * var(--gutter), var(--width));
+  min-height: calc(var(--bar) - 1px);
+  margin-inline: auto;
+}
+
+/*
+ * The wordmark, in the headings' face, with the mark before it: three bands on a dark tile.
+ * The face is a display cut, fine at a headline's size and thin at a label's, so the wordmark
+ * is set large enough (its capitals three quarters of the tile's height) to hold its own
+ * beside the tile, on the sky and on paper.
+ */
+.brand {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  color: var(--ink);
+  font: 420 1.625rem / 1 var(--serif);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+/* The mark keeps its size whatever room the header has. */
+.brand .mark {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  max-width: none;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+}
+
+/*
+ * Where the header has room, the nav's width is set before its links arrive (a page streaming
+ * in on a slow line), so the links that come first don't move as the rest join them.
+ */
+@media (min-width: 1100px) {
+  /*
+   * The account side's room is kept by the bar's padding (in rem, so it grows with the text)
+   * and the account sits in it, so the nav's place never depends on whether the account's
+   * items have arrived yet.
+   */
+  .bar {
+    position: relative;
+    padding-right: 18rem;
+  }
+
+  /* It spans the bar's own height, so its items centre on the same line as the links'. */
+  .bar > .account {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 18rem;
+  }
+
+  /* The nav's own width is set too, its links laid from the left: the first never move. */
+  .bar > nav {
+    flex: 0 1 29.5rem;
+    flex-wrap: wrap;
+    min-width: 0;
+    justify-content: flex-start;
+  }
+}
+
+/* Every item of the header is a box of one height with its label in its middle. */
+.bar nav a,
+.sign-in {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 4px 12px;
+  border-radius: var(--r-control);
+  color: var(--ink);
+  font-size: var(--t-small);
+  font-weight: 500;
+  line-height: var(--label);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Under a pointer a header item changes colour, no more: no slab behind it, nothing moves. */
+.bar nav a:hover,
+.sign-in:hover {
+  color: var(--ink-hover);
+}
+
+/* The page you are on: its name underlined in ink, clear of the letters. */
+.bar nav a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+}
+
+.account {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/*
+ * On a wide screen the account side's room is set before its items arrive (a page streaming in
+ * on a slow line), so the nav beside it never moves: the theme switch, Sign in and Start free.
+ */
+@media (min-width: 981px) {
+  .account {
+    flex: none;
+    width: 18rem;
+  }
+}
+
+.github-link,
+.theme-toggle,
+.menu-toggle {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: var(--r-control);
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.github-link:hover,
+.theme-toggle:hover,
+.menu-toggle:hover {
+  color: var(--ink-hover);
+}
+
+.theme-toggle .moon,
+:root[data-mode="light"] .theme-toggle .sun {
+  display: none;
+}
+
+/* The theme switch needs its script; without it, it isn't offered. */
+html:not(.js) .theme-toggle {
+  display: none;
+}
+
+/* While the phone's menu is open the page holds still, and its scrollbar's room is kept. */
+.menu-open {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+:root[data-mode="light"] .theme-toggle .moon {
+  display: block;
+}
+
+.menu-toggle,
+.menu-sheet {
+  display: none;
+}
+
+/*
+ * A phone: the logo, "Start free" and a menu button that opens a sheet of paper under the bar
+ * with every link, Sign in and the theme switch (site.js). Without scripts the links stay in a
+ * row that scrolls. Up to 980px: below that the full header's one row (logo, six links, the
+ * account side) doesn't fit.
+ */
+@media (max-width: 980px) {
+  /* One row whatever the font's exact widths: it never wraps, and there's slack to spare. */
+  .js .bar {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .js .brand {
+    gap: 8px;
+    min-width: 0;
+  }
+
+  /*
+   * "Start free" and the menu button: their room is kept before they arrive (a page streaming
+   * in on a slow line), with "Start free" set against the right, so neither moves.
+   */
+  /* In px, so text made larger doesn't push the menu button out of the bar. */
+  .js .account {
+    flex: none;
+    min-width: 152px;
+  }
+
+  /* When text is made very large the wordmark gives way (clipped), the mark and its name stay. */
+  .js .brand span {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .js .bar nav,
+  .js .account .theme-toggle,
+  .js .account .github-link,
+  .js .sign-in {
+    display: none;
+  }
+
+  .menu-sheet nav a .github-mark {
+    margin-right: 10px;
+  }
+
+  .js .menu-toggle {
+    display: grid;
+    box-shadow: inset 0 0 0 1px var(--edge);
+  }
+
+  .js .menu-sheet:not([hidden]) {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: block;
+    /* A landscape phone is short: the sheet scrolls inside itself, below the bar. */
+    max-height: calc(100dvh - var(--bar));
+    padding: 8px var(--gutter) 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-bottom: 1px solid var(--line);
+    background: var(--ground);
+  }
+
+  .menu-sheet nav {
+    display: grid;
+    margin: 0;
+  }
+
+  .menu-sheet nav a {
+    display: flex;
+    min-height: 50px;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    font-size: var(--t-lead);
+    font-weight: 550;
+    text-decoration: none;
+  }
+
+  .menu-sheet nav a[aria-current] {
+    color: var(--accent);
+  }
+
+  .menu-foot {
+    display: flex;
+    gap: 8px;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+  }
+
+  .menu-foot .theme-toggle {
+    width: 46px;
+    height: 46px;
+    box-shadow: inset 0 0 0 1px var(--edge);
+  }
+
+  /*
+   * Without scripts: the logo and "Start free" in one row, every link in a second that
+   * scrolls inside the bar. Sign in is in the footer.
+   */
+  html:not(.js) .bar {
+    padding-block: 10px;
+  }
+
+  html:not(.js) .bar nav {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  html:not(.js) .sign-in {
+    display: none;
+  }
+
+  .account {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 360px) {
+  .site-header .action-small {
+    padding-inline: 12px;
+  }
+}
+
+/* Hero */
+
+/*
+ * The home page's first screen. The painting lies behind the words, which stand in its sky, and
+ * runs on below them, where the demo crosses its lower edge: half on the water, half on paper.
+ * The words' block is what the painting is measured from, so it reaches as far below them at
+ * any width.
+ */
+.hero-sky {
+  position: relative;
+  isolation: isolate;
+  /* The mist behind the note (below) is wider than a narrow window: it is cut at the page's edge. */
+  overflow-x: clip;
+}
+
+.paint-hero {
+  --below: clamp(230px, 16vw, 420px);
+  top: 0;
+  height: calc(100% + var(--below));
+  -webkit-mask-image: linear-gradient(
+    #000 0 52%,
+    rgb(0 0 0 / 0.86) 62%,
+    rgb(0 0 0 / 0.55) 74%,
+    rgb(0 0 0 / 0.22) 87%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    #000 0 52%,
+    rgb(0 0 0 / 0.86) 62%,
+    rgb(0 0 0 / 0.55) 74%,
+    rgb(0 0 0 / 0.22) 87%,
+    transparent
+  );
+}
+
+.js .paint-hero {
+  height: calc(100% + var(--bar) + var(--below));
+}
+
+/*
+ * Where the window is narrower than the painting, the lighthouse (on its right) stays in it:
+ * the picture covers its box and is held at --at-x across and --at-y down. The lighthouse's
+ * light is laid over the picture by the same two numbers: as wide as the picture is drawn (the
+ * box's width, or 16/9 of its height where that is more), and set where the picture is.
+ */
+.paint-hero {
+  --at-x: 0.8;
+  --at-y: 0.22;
+  container-type: size;
+}
+
+.paint-hero img {
+  object-position: calc(var(--at-x) * 100%) calc(var(--at-y) * 100%);
+}
+
+.paint-hero .light {
+  --drawn: max(100cqw, 177.778cqh);
+  left: calc((100cqw - var(--drawn)) * var(--at-x));
+  top: calc((100cqh - var(--drawn) * 0.5625) * var(--at-y));
+  width: var(--drawn);
+}
+
+/*
+ * The words follow the window's height as well as its width, so on a laptop's short screen
+ * (1366×768, 1280×720) the demo still starts in the first view.
+ */
+.hero-words {
+  padding: clamp(24px, 5vh, 44px) 0 36px;
+  text-align: center;
+}
+
+.hero h1 {
+  max-width: 13.5em;
+  margin-inline: auto;
+}
+
+/* The one stressed word: whose brand it is. */
+.hero h1 em {
+  font-style: italic;
+}
+
+/* On the painting, text is the ink itself: the muted grey would fall short against the sky. */
+.hero .lead {
+  position: relative;
+  max-width: 41em;
+  margin: 20px auto 0;
+  color: var(--on-paint);
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.hero .actions {
+  justify-content: center;
+  margin-top: 26px;
+}
+
+.hero-note {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 14px auto 0;
+  color: var(--ink);
+  font-size: var(--t-small);
+  text-wrap: balance;
+}
+
+/*
+ * The lead and the note stand where the hills and the far shore cross the painting, which are
+ * too dark for text of their size. A bank of morning mist lies behind each: the ground's colour
+ * thinning out to nothing, so the words read at 4.5:1 or more wherever the land falls at this
+ * width. It is part of the picture, not a panel: it has no edge. In the light theme only: at
+ * blue hour the painting is dark all over, light words read on it as they stand, and a bank of
+ * dark behind them would show as a smudge.
+ */
+:root[data-mode="light"] .hero .lead::before,
+:root[data-mode="light"] .hero-note::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+}
+
+.hero .lead::before {
+  inset: -20px -130px;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--ground) 64%, transparent) 0 58%,
+    color-mix(in srgb, var(--ground) 34%, transparent) 80%,
+    transparent
+  );
+}
+
+.hero-note::before {
+  inset: -22px -90px;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--ground) 82%, transparent) 0 45%,
+    color-mix(in srgb, var(--ground) 50%, transparent) 70%,
+    transparent
+  );
+}
+
+/* The demo stands in front of the painting, which reaches down behind its upper half. */
+.hero-demo {
+  position: relative;
+  z-index: 1;
+}
+
+/* The stage: one call, and the email it sends, in each of three hotels' colours. */
+
+.stage,
+.livery,
+.flow-email {
+  --w: #0f766e;
+  --w-font: var(--sans);
+  --w-radius: 4px;
+  --w-title: 600;
+}
+
+.stage[data-workspace="bramblecove-lodge"],
+.livery[data-workspace="bramblecove-lodge"] {
+  --w: #b45309;
+  --w-font: Georgia, "Times New Roman", serif;
+  --w-radius: 8px;
+  --w-title: 400;
+}
+
+.stage[data-workspace="saltwhistle-inn"],
+.livery[data-workspace="saltwhistle-inn"] {
+  --w: #0369a1;
+  --w-font: var(--sans);
+  --w-radius: 20px;
+  --w-title: 500;
+}
+
+.stage {
+  max-width: 1040px;
+  margin-inline: auto;
+}
+
+/*
+ * The hotel switch: one bar of paper in three segments, ruled apart by hairlines, with
+ * pause/play beside it. It is a switch, not three more buttons: the chosen segment is filled
+ * with that hotel's own colour (white on each is 5:1 or more), so the control wears the change
+ * it makes to the email. The segments' widths are set, not the names' own: a page arriving on
+ * a slow line paints the first name before the others, and segments that sized themselves
+ * would move as the rest came. In rem, so they follow the text's size. The padding on the left
+ * is pause's room and gap, so the bar, not the bar and pause, stands on the page's middle.
+ */
+.switch {
+  --pause: 40px;
+  /* A grid, pause's column set whether or not pause has arrived: the bar never moves for it. */
+  display: grid;
+  grid-template-columns: auto var(--pause);
+  gap: 6px;
+  justify-content: center;
+  padding-left: calc(var(--pause) + 6px);
+}
+
+.segments {
+  display: grid;
+  grid-template-columns: repeat(3, 10.75rem);
+  overflow: hidden;
+  border-radius: var(--r-control);
+  background: var(--ground);
+  box-shadow: 0 0 0 1px var(--edge);
+}
+
+.switch button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 4px 8px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 550 var(--t-small) / 1.3 var(--sans);
+  line-height: var(--label);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* The rule between two segments, drawn by the one on the right; none beside the chosen one. */
+.segments button + button {
+  box-shadow: -1px 0 0 var(--line);
+}
+
+.segments button:hover {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.segments [data-pick="quillmoor-hotel"] {
+  --mine: #0f766e;
+}
+
+.segments [data-pick="bramblecove-lodge"] {
+  --mine: #b45309;
+}
+
+.segments [data-pick="saltwhistle-inn"] {
+  --mine: #0369a1;
+}
+
+.segments button[aria-pressed="true"] {
+  background: var(--mine);
+  color: #fff;
+}
+
+.segments button[aria-pressed="true"],
+.segments button[aria-pressed="true"] + button {
+  box-shadow: none;
+}
+
+/* The bar clips what leaves it, so a segment's focus ring is drawn inside the segment. */
+.segments button:focus-visible {
+  outline-offset: -4px;
+}
+
+.segments button[aria-pressed="true"]:focus-visible {
+  outline-color: #fff;
+}
+
+.switch .switch-pause {
+  flex: none;
+  width: var(--pause);
+  padding: 0;
+  border-radius: var(--r-control);
+  background: var(--plate);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+.switch .switch-pause:hover {
+  background: var(--ground);
+}
+
+html:not(.js) .switch-pause {
+  display: none;
+}
+
+/* Once the demo has turned, pause has nothing to stop: it goes, and keeps its room. */
+.switch-pause[data-done] {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch .switch-pause {
+    visibility: hidden;
+  }
+}
+
+.switch-pause[aria-pressed="true"] .pause-icon,
+.switch-pause[aria-pressed="false"] .play-icon {
+  display: none;
+}
+
+/*
+ * On a wide stage the call stands on the left and the email on the right, each placed in its
+ * column from the start, so neither moves as they arrive.
+ */
+.stage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 400fr) minmax(0, 612fr);
+  gap: 28px;
+  align-items: start;
+  margin-top: 32px;
+}
+
+@media (min-width: 761px) {
+  .stage-grid > .request {
+    grid-area: 1 / 1;
+  }
+
+  .stage-grid > .email {
+    grid-area: 1 / 2;
+  }
+}
+
+.stage figcaption {
+  font: 500 var(--t-fine) / 1.3 var(--sans);
+}
+
+/* The app's call is code: a dark card in either theme, set a little lower than the email. */
+.request {
+  margin-top: 26px;
+  padding: 16px 20px 20px;
+  border-radius: var(--r-card);
+  background: var(--code-ground);
+  box-shadow: 0 30px 60px -30px rgb(12 30 36 / 0.7);
+  color: var(--code-ink);
+}
+
+:root:not([data-mode="light"]) .request {
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.12),
+    0 30px 60px -30px rgb(0 0 0 / 0.8);
+}
+
+.request figcaption {
+  margin-bottom: 12px;
+  color: var(--code-ink-2);
+}
+
+.request pre {
+  margin: 0;
+  overflow-x: auto;
+  font-size: var(--t-fine);
+  line-height: 1.7;
+  white-space: pre;
+}
+
+/* The Workspace named in the call, in that Workspace's colour: what the switch changes. */
+.request mark {
+  padding: 1px 5px;
+  border-radius: var(--r-chip);
+  background: var(--w);
+  color: #fff;
+}
+
+/* The customer's email keeps its own light colours in either theme. */
+.email {
+  --e-ink: #1c2330;
+  --e-muted: #5b6472;
+  --e-rule: #e6e8ea;
+  overflow: hidden;
+  border-radius: var(--r-card);
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(28 42 46 / 0.13),
+    0 34px 70px -30px rgb(12 30 36 / 0.55);
+  color: var(--e-ink);
+}
+
+:root:not([data-mode="light"]) .email {
+  box-shadow: 0 34px 70px -30px rgb(0 0 0 / 0.8);
+}
+
+.email figcaption {
+  padding: 10px 24px;
+  border-bottom: 1px solid var(--e-rule);
+  background: #f7f6f2;
+  color: var(--e-muted);
+}
+
+.email-meta {
+  display: flex;
+  gap: 14px;
+  padding: 9px 24px;
+  border-bottom: 1px solid var(--e-rule);
+  font-size: var(--t-fine);
+}
+
+/* The label column grows with the text, so at 200% "Subject" never runs into its value. */
+.email-meta span {
+  flex: none;
+  min-width: 4.25em;
+  color: var(--e-muted);
+}
+
+.email-meta b {
+  font-weight: 600;
+}
+
+.email-body {
+  padding: 22px 24px 24px;
+  font-family: var(--w-font);
+  font-size: var(--t-small);
+  line-height: 1.55;
+}
+
+.email-logo {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  color: var(--w);
+  font-size: var(--t-body);
+  font-weight: 600;
+}
+
+.email-logo .logo {
+  display: none;
+  width: 24px;
+  height: 24px;
+}
+
+[data-workspace="quillmoor-hotel"] .logo-quillmoor-hotel,
+[data-workspace="bramblecove-lodge"] .logo-bramblecove-lodge,
+[data-workspace="saltwhistle-inn"] .logo-saltwhistle-inn {
+  display: block;
+}
+
+.email-title {
+  margin: 14px 0 6px;
+  font-size: 1.5rem;
+  font-weight: var(--w-title);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.email-body dl {
+  margin: 16px 0 18px;
+  border-top: 1px solid var(--e-rule);
+}
+
+.email-body dl div {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--e-rule);
+}
+
+.email-body dt {
+  color: var(--e-muted);
+}
+
+.email-button {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: var(--w-radius);
+  background: var(--w);
+  color: #fff;
+  font-weight: 600;
+}
+
+.email-foot {
+  margin-top: 20px;
+  color: var(--e-muted);
+  font-size: var(--t-fine);
+}
+
+.request .less {
+  display: none;
+}
+
+/*
+ * Four facts under the demo, in a quiet row ruled apart by hairlines: each column as wide as
+ * its words need, so the long one doesn't wrap while the short ones sit in empty room.
+ */
+.proof {
+  display: grid;
+  grid-template-columns: minmax(0, 17fr) minmax(0, 9fr) minmax(0, 14fr) minmax(0, 8.5fr);
+  max-width: 1040px;
+  margin: clamp(48px, 6vw, 72px) auto 0;
+  padding: 0;
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  line-height: 1.45;
+  list-style: none;
+}
+
+.proof li {
+  padding: 2px 24px;
+  border-left: 1px solid var(--line);
+  text-wrap: balance;
+}
+
+.proof li:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+/* The hotels are an example, and the page says so. */
+.stage-note,
+.liveries-figure figcaption {
+  color: var(--ink-2);
+  font-size: var(--t-small);
+}
+
+.stage-note {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.liveries-figure figcaption {
+  margin-top: 20px;
+}
+
+@media (max-width: 900px) {
+  .proof {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 20px;
+  }
+
+  .proof li:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+/* Between a phone and a laptop the painting is cropped at its sides: the words keep clear of
+   the lighthouse, which comes in from the right. */
+@media (min-width: 641px) and (max-width: 1100px) {
+  .hero .lead,
+  .hero-note {
+    max-width: min(41em, 100% - 220px);
+    margin-inline: auto;
+  }
+}
+
+/* On a phone the call comes first and the email under it: cause, then effect. */
+@media (max-width: 760px) {
+  .stage-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .request {
+    margin-top: 0;
+  }
+
+  .request .more {
+    display: none;
+  }
+
+  .request .less {
+    display: inline;
+  }
+
+  /* The bar takes the row, pause at its end: nothing to tune as names change. */
+  .switch {
+    --pause: 44px;
+    grid-template-columns: minmax(0, 1fr) var(--pause);
+    padding-left: 0;
+  }
+
+  .segments {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .switch button {
+    min-height: 44px;
+    padding-inline: 4px;
+  }
+
+  .switch-rest {
+    display: none;
+  }
+
+  /* Where the demo never turns by itself, pause is never there, and the bar takes the row. */
+  @media (prefers-reduced-motion: reduce) {
+    .switch {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .switch .switch-pause {
+      display: none;
+    }
+  }
+}
+
+/*
+ * A phone. The painting is a window at the top of the page, the lighthouse whole in it, and the
+ * headline starts where it dissolves: set behind the words at this width, the lighthouse and
+ * its rocks would lie under them. The demo follows on paper.
+ */
+@media (max-width: 640px) {
+  .paint-hero,
+  .js .paint-hero {
+    height: 336px;
+    -webkit-mask-image: linear-gradient(
+      #000 0 48%,
+      rgb(0 0 0 / 0.6) 64%,
+      rgb(0 0 0 / 0.2) 80%,
+      transparent 96%
+    );
+    mask-image: linear-gradient(
+      #000 0 48%,
+      rgb(0 0 0 / 0.6) 64%,
+      rgb(0 0 0 / 0.2) 80%,
+      transparent 96%
+    );
+  }
+
+  .paint-hero {
+    --at-x: 0.97;
+    --at-y: 0.5;
+  }
+
+  .hero-words {
+    padding: 196px 0 28px;
+  }
+
+  .js .hero-words {
+    padding-top: calc(260px - var(--bar));
+  }
+
+  /* The lead and the note are on paper here: no mist behind them. */
+  .hero .lead::before,
+  .hero-note::before {
+    content: none;
+  }
+
+  .hero .lead {
+    margin-top: 16px;
+  }
+
+  .proof {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+
+  .proof li,
+  .proof li:first-child {
+    padding: 12px 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .proof li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+/* The narrowest phones: the three names and pause still fit one row. */
+@media (max-width: 400px) {
+  .switch {
+    --pause: 40px;
+    gap: 4px;
+  }
+
+  .switch button {
+    font-size: var(--t-fine);
+  }
+}
+
+/*
+ * Sections: each opens with a hairline across the page, then a serif heading and one sentence
+ * on the left, then its content on the paper.
+ */
+
+.section {
+  padding-top: clamp(72px, 9vw, 128px);
+}
+
+.section > .inner {
+  padding-top: clamp(32px, 4vw, 48px);
+  border-top: 1px solid var(--line);
+}
+
+.section-head {
+  max-width: 46em;
+  margin-bottom: clamp(32px, 4vw, 52px);
+}
+
+.section h2 {
+  max-width: 20em;
+}
+
+/* A closing line of "read on" links: muted like the section text above it, close under it. */
+.section-more {
+  padding-top: clamp(40px, 5vw, 64px);
+}
+
+.section-more > .inner {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.section-more p {
+  max-width: 68ch;
+  color: var(--ink-2);
+}
+
+.section-lead {
+  max-width: 40em;
+  margin-top: 16px;
+  color: var(--ink-2);
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.section-body > * + * {
+  margin-top: 28px;
+}
+
+.section-body > p,
+.section-body > ul,
+.section-body > ol {
+  max-width: 68ch;
+  color: var(--ink-2);
+}
+
+.section-body > ul,
+.section-body > ol {
+  padding-left: 1.3em;
+}
+
+/* Plain lists only: a list that is a component (numbered, prompts) spaces its own items. */
+.section-body > :is(ul, ol):not([class]) > li + li {
+  margin-top: 8px;
+}
+
+.section-body li strong {
+  color: var(--ink);
+}
+
+/*
+ * A section of text alone sits beside its heading where there is room, so a wide screen isn't
+ * one column of words down its left side. Sections with more than words keep the heading above.
+ */
+@media (min-width: 960px) {
+  /* `beside`: a split section whose body is only paragraphs and lists (parts.ts). */
+  .beside {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: clamp(40px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .beside > .section-head {
+    margin-bottom: 0;
+  }
+
+  .beside .section-body {
+    padding-top: 8px;
+  }
+
+  /* Questions beside their heading take the wider column: their rows are lines to be read. */
+  .beside:has(.questions) {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+
+  .beside:has(.questions) .section-body {
+    padding-top: 0;
+  }
+
+  /*
+   * `across`: the heading on the left and its sentence on the right, on one foot, in the room a
+   * heading over wide content otherwise leaves empty. One of three shapes a section's head
+   * takes (parts.ts), so a page isn't the same skeleton again and again.
+   */
+  .section-head.across {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(40px, 6vw, 96px);
+    align-items: end;
+    max-width: none;
+  }
+
+  .section-head.across .section-lead {
+    margin-top: 0;
+    padding-bottom: 0.2em;
+  }
+}
+
+/* A list of things in no order: rows ruled by hairlines, no bullets. */
+.section-body > .ruled {
+  max-width: none;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.ruled li {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ruled li + li {
+  margin-top: 0;
+}
+
+/*
+ * Cells: things described, in one box ruled into cells by hairlines (the gaps of the grid show
+ * the line's colour behind them). No shadow, nothing lifts. A last row that isn't full has its
+ * last cell stretched to the box's edge, so the box has no empty corner.
+ */
+.cells {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--line);
+  /* The line's colour lies in the gaps only, not under the border, which would double it. */
+  background-clip: padding-box;
+}
+
+.cell {
+  padding: 24px 26px 28px;
+  background: var(--ground);
+}
+
+.cell h3 {
+  text-wrap: balance;
+}
+
+.cell p {
+  max-width: 60ch;
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+
+@media (min-width: 640px) {
+  .cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cells > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1000px) {
+  .cells-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cells-3 > :last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  .cells-3 > :last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
+
+  .cells-3 > :last-child:nth-child(3n + 2) {
+    grid-column: span 2;
+  }
+}
+
+/*
+ * A numbered list, for things that happen in order or are counted: each under a hairline and a
+ * serif numeral, side by side where there is room. Its items are a name and a sentence
+ * (parts.ts, `points`), or one sentence that opens with its name in bold (a plain list).
+ */
+.numbered,
+.section-body > .numbered {
+  display: grid;
+  max-width: none;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 0 clamp(24px, 3vw, 48px);
+  padding: 0;
+  color: var(--ink-2);
+  counter-reset: numbered;
+  list-style: none;
+}
+
+.numbered > li {
+  padding: 18px 0 32px;
+  border-top: 1px solid var(--line);
+  counter-increment: numbered;
+}
+
+.numbered > li + li {
+  margin-top: 0;
+}
+
+.numbered > li::before {
+  content: counter(numbered);
+  display: block;
+  margin-bottom: 18px;
+  color: var(--ink);
+  font: 420 2.25rem / 1 var(--serif);
+  font-variant-numeric: lining-nums;
+}
+
+.numbered h3 {
+  color: var(--ink);
+}
+
+.numbered h3 + p {
+  margin-top: 8px;
+}
+
+/* A compact list of terms: the name beside its sentences, ruled apart. */
+.terms {
+  display: grid;
+}
+
+.terms > div {
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+.terms > div:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.terms dt {
+  font-size: var(--t-h3);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.terms dd {
+  margin-top: 6px;
+  color: var(--ink-2);
+}
+
+@media (min-width: 760px) {
+  .terms > div {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+    gap: 32px;
+  }
+
+  .terms dd {
+    max-width: 68ch;
+    margin-top: 0;
+  }
+}
+
+/*
+ * Product windows: a dashboard screenshot, the approval card, the hotels' emails. Each has the
+ * hairline and the site's one shadow; nothing else on the page casts one.
+ */
+.shot {
+  overflow: hidden;
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--window);
+}
+
+.shot img {
+  width: 100%;
+  height: auto;
+}
+
+/*
+ * A dialog on its own: near its size in the dashboard (its words at their own size, not blown
+ * up), as a window of its own.
+ */
+.shot-dialog {
+  max-width: 836px;
+}
+
+/* The capture has the dialog's own rounded corners in it: drawn a hair larger, they are clipped away. */
+.shot-dialog img {
+  width: calc(100% + 6px);
+  max-width: none;
+  margin: -3px;
+}
+
+/* What follows a window stands clear of its shadow. */
+.section-body > :is(.shot, .liveries-figure) + *,
+.section-body > * + .liveries-figure {
+  margin-top: 44px;
+}
+
+/* The tour: three screens of the editor, each a close crop over what it shows. */
+.tour {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 48px clamp(24px, 3vw, 40px);
+}
+
+/* Every tour picture the same shape, so the cards' titles share one line. */
+.tour-card .shot img {
+  aspect-ratio: 1.6;
+  object-fit: cover;
+  object-position: left top;
+}
+
+.tour-words {
+  padding-top: 24px;
+}
+
+.tour-words p {
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+
+.tour-words > .actions {
+  margin-top: 6px;
+}
+
+/* Code: a dark card in either theme, read sideways rather than wrapped, with a copy button. */
+
+.code {
+  position: relative;
+  border-radius: var(--r-card);
+  background: var(--code-ground);
+  color: var(--code-ink);
+}
+
+.code figcaption {
+  padding: 12px 60px 12px 20px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+  color: var(--code-ink-2);
+  font-size: var(--t-fine);
+  font-weight: 500;
+}
+
+/*
+ * Never wrapped (a wrapped command reads as two, or as a blank line after a `\`): a long line
+ * scrolls, and its end keeps a gutter from the card's edge when scrolled to.
+ */
+.code pre {
+  margin: 0;
+  padding: 18px 20px;
+  padding-inline-end: 40px;
+  overflow-x: auto;
+  border-radius: 0 0 var(--r-card) var(--r-card);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  tab-size: 2;
+  white-space: pre;
+  scrollbar-color: rgb(255 255 255 / 0.3) transparent;
+}
+
+/*
+ * No caption: no band above the code for the copy button alone. The button lies over the
+ * card's top right corner, on a patch of the card's own colour, and the code keeps clear of it
+ * (a long first line scrolls under the patch, not through the icon).
+ */
+.code:not(:has(figcaption)) pre {
+  padding-inline-end: 60px;
+  border-radius: var(--r-card);
+}
+
+.code:not(:has(figcaption)) .code-copy {
+  top: 8px;
+  right: 8px;
+  background: var(--code-ground);
+}
+
+.code-copy {
+  position: absolute;
+  top: 0;
+  right: 4px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: var(--r-control);
+  background: none;
+  color: var(--code-ink-2);
+  cursor: pointer;
+}
+
+.code-copy:hover {
+  color: #fff;
+}
+
+.code-copy .copied-icon,
+.code-copy[data-copied] .copy-icon {
+  display: none;
+}
+
+.code-copy[data-copied] .copied-icon {
+  display: block;
+}
+
+.code-copy:focus-visible {
+  outline-color: #fff;
+  outline-offset: -6px;
+}
+
+.code pre:focus-visible,
+.request pre:focus-visible {
+  outline: 2px solid #9fd6dc;
+  outline-offset: -4px;
+  border-radius: var(--r-chip);
+}
+
+/* On dark a code card is close to the ground: a lighter edge sets it apart. */
+:root:not([data-mode="light"]) .code {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+
+/*
+ * One thing done several ways, a tab for each (connecting an assistant): the chosen tab is
+ * filled like the page's main button, the others are plain words, and one panel shows under
+ * them, as wide as a command reads well. Without scripts there are no tabs: every panel shows
+ * under its name.
+ */
+.tabs {
+  max-width: 760px;
+}
+
+.tab-list {
+  display: none;
+}
+
+.js .tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.tab-list button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 4px 16px;
+  border: 0;
+  border-radius: var(--r-control);
+  background: none;
+  color: var(--ink-2);
+  font: 550 var(--t-small) / 1.3 var(--sans);
+  line-height: var(--label);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tab-list button:hover {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  color: var(--ink);
+}
+
+.tab-list button[aria-selected="true"] {
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+
+.tab-panel > * + * {
+  margin-top: 14px;
+}
+
+/* Under the tabs a panel starts at its card; listed without scripts, panels stand apart. */
+.js .tab-name + * {
+  margin-top: 0;
+}
+
+:root:not(.js) .tab-panel + .tab-panel {
+  margin-top: 32px;
+}
+
+.js .tab-panel:not(.is-on),
+.js .tab-name {
+  display: none;
+}
+
+.tab-name {
+  color: var(--ink);
+}
+
+.tab-note {
+  max-width: 62ch;
+  color: var(--ink-2);
+  font-size: var(--t-small);
+}
+
+.tabs-after {
+  max-width: 62ch;
+  margin-top: 28px;
+}
+
+/*
+ * Two code samples that belong together: one under the other, side by side where both can be
+ * read, and then of one height, the shorter one's card running down to the longer one's foot.
+ */
+.code-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px 24px;
+}
+
+.code-pair > .code {
+  display: flex;
+  flex-direction: column;
+}
+
+.code-pair > .code pre {
+  flex: 1;
+}
+
+@media (min-width: 1000px) {
+  .code-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/*
+ * The AI section: the words and the command to connect on one side; on the other the requests
+ * people type, and the approval that follows them. Two columns where there is room.
+ */
+
+.chat-words > * + * {
+  margin-top: 20px;
+}
+
+.chat-words > p {
+  max-width: 68ch;
+  color: var(--ink-2);
+}
+
+@media (min-width: 960px) {
+  .section-ai .section-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(40px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .section-ai .section-body > * + * {
+    margin-top: 0;
+  }
+
+  .section-ai .chat-words {
+    order: -1;
+  }
+}
+
+/* What people type to an assistant: chips with a hairline, typed out one by one (site.js). */
+.prompts {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prompts li {
+  max-width: 32em;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-chip);
+  background: var(--surface);
+  line-height: 1.45;
+}
+
+.type {
+  display: grid;
+}
+
+.type-ghost,
+.type-out {
+  grid-area: 1 / 1;
+}
+
+.type-ghost {
+  visibility: hidden;
+}
+
+/* A Manager's approval, as the dashboard would show it, played after the requests. */
+.approval {
+  max-width: 26rem;
+  margin-top: 28px;
+  padding: 18px 20px 20px;
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--window);
+  font-size: var(--t-small);
+}
+
+.approval-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+}
+
+.approval-head span:last-child {
+  color: var(--ink-2);
+}
+
+/* Waiting on a person, the dot is the lamp's amber; published, green. */
+.approval-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #2f9e62;
+}
+
+.approval[data-state="asking"] .approval-dot,
+.approval[data-state="pressing"] .approval-dot {
+  background: var(--lamp);
+}
+
+.approval-line {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+  color: var(--ink-2);
+}
+
+.approval-line svg {
+  color: #2f9e62;
+}
+
+.approval-actions {
+  display: grid;
+  margin-top: 16px;
+}
+
+.approval-button,
+.approval-done {
+  display: inline-flex;
+  grid-area: 1 / 1;
+  gap: 6px;
+  align-items: center;
+  justify-self: start;
+  min-height: 36px;
+  padding: 4px 14px;
+  border-radius: var(--r-control);
+  font-weight: 600;
+  line-height: var(--label);
+}
+
+/* Each gives way to the other over a moment, once the approval is in play: not as it is set to wait. */
+.approval:not([data-state="waiting"]) :is(.approval-button, .approval-done) {
+  transition: opacity 0.3s var(--ease);
+}
+
+.approval-button {
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+
+/* Published: green words on a wash of the same green, dark on light and light on dark. */
+.approval-done {
+  background: color-mix(in srgb, #2f9e62 18%, var(--surface));
+  color: #9be0b6;
+}
+
+:root[data-mode="light"] .approval-done {
+  color: #14532d;
+}
+
+.approval[data-state="published"] .approval-button,
+.approval:not([data-state="published"]) .approval-done {
+  opacity: 0;
+}
+
+/* The press: the button darkens for a moment, as one under a finger does. */
+.approval[data-state="pressing"] .approval-button {
+  background: color-mix(in srgb, var(--primary) 72%, var(--ground));
+}
+
+/* Tables: rows ruled by hairlines on the paper, the head's rule a little stronger. */
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-body);
+}
+
+th,
+td {
+  padding: 14px 24px 14px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+th:last-child,
+td:last-child {
+  padding-right: 0;
+}
+
+/* A link in a table is a target of its own, not part of a sentence: at least 24px to tap. */
+:is(th, td) a {
+  padding-block: 4px;
+}
+
+thead th {
+  padding-block: 10px;
+  border-bottom-color: var(--edge);
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  font-weight: 500;
+}
+
+tbody th {
+  font-weight: 600;
+}
+
+td {
+  color: var(--ink-2);
+}
+
+th code {
+  font-weight: 400;
+}
+
+/*
+ * In a table a token never splits: the column keeps its width (the table scrolls if it must,
+ * and a phone stacks it), so "workspace_required" stays one word. A long one (`code.long`: over
+ * 28 characters, an address, JSON) or a middling one (`code.mid`, over 20) still wraps, so no
+ * column is forced wider than the page.
+ */
+:is(th, td) code.mid {
+  display: inline;
+  overflow-wrap: anywhere;
+}
+
+:is(th, td) code:not(.long, .mid) {
+  display: inline;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.numbers {
+  font-variant-numeric: tabular-nums;
+}
+
+.table-scroll:has(.numbers) {
+  max-width: 600px;
+}
+
+.numbers td,
+.numbers thead th:not(:first-child) {
+  text-align: right;
+}
+
+.compare td,
+.compare thead th {
+  min-width: 96px;
+}
+
+/* What is compared keeps a width to be read in: on a phone the plans scroll past it sideways. */
+.compare tbody th {
+  min-width: 11.5em;
+}
+
+@media (max-width: 640px) {
+  .stack thead {
+    display: none;
+  }
+
+  .stack,
+  .stack tbody,
+  .stack tr,
+  .stack th,
+  .stack td {
+    display: block;
+  }
+
+  .stack tbody {
+    border-top: 1px solid var(--line);
+  }
+
+  .stack tr {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .stack th,
+  .stack td {
+    padding: 2px 0;
+    border: 0;
+  }
+
+  .stack td {
+    margin-top: 10px;
+  }
+
+  .stack td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--ink-2);
+    font-size: var(--t-fine);
+  }
+}
+
+/*
+ * Steps in order, each with room for a code sample: down the page, a serif numeral in the left
+ * column, ruled apart by hairlines.
+ */
+
+.steps,
+.section-body > .steps {
+  max-width: none;
+  padding: 0;
+  color: inherit;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  padding: 28px 0 40px 88px;
+  border-top: 1px solid var(--line);
+  counter-increment: step;
+}
+
+.steps li + li {
+  margin-top: 0;
+}
+
+.steps li:last-child {
+  padding-bottom: 0;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 24px;
+  left: 0;
+  font: 420 2.25rem / 1 var(--serif);
+  font-variant-numeric: lining-nums;
+}
+
+.steps li > p {
+  max-width: 64ch;
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+
+.steps .code {
+  margin-top: 20px;
+}
+
+@media (max-width: 560px) {
+  .steps li {
+    padding-left: 48px;
+  }
+
+  .steps li::before {
+    top: 26px;
+    font-size: 1.75rem;
+  }
+}
+
+/*
+ * Plans: four cards with a hairline. Team, the one most products with customers start on, is
+ * marked by an ink border and the row's one filled button, never by a fill of its own.
+ */
+
+.plans {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 600px) {
+  .plans {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1040px) {
+  .plans {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 24px 24px;
+}
+
+/* The stronger border is drawn inside the card's own, so the four cards keep one size. */
+.plan-team {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 0.5px var(--ink);
+}
+
+.plan .action {
+  align-self: stretch;
+  margin-top: auto;
+}
+
+.plan ul:last-of-type {
+  margin-bottom: 28px;
+}
+
+.plan-who {
+  min-height: 3em;
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  line-height: 1.45;
+}
+
+/* "a month" wraps under the price when text is large, rather than leaving the card. */
+.plan-price {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: baseline;
+  margin-top: 20px;
+}
+
+.plan-price strong {
+  font: 420 var(--t-h2) / 1 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.plan-price span,
+.plan-year {
+  color: var(--ink-2);
+  font-size: var(--t-small);
+}
+
+.plan-year {
+  font-variant-numeric: tabular-nums;
+}
+
+.plan ul {
+  margin-top: 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.plan li {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: var(--t-small);
+}
+
+.plan-holds li {
+  font-weight: 550;
+}
+
+.plan-includes {
+  color: var(--ink-2);
+}
+
+.plans-note {
+  max-width: 68ch;
+  color: var(--ink-2);
+  font-size: var(--t-small);
+}
+
+@media (max-width: 599px) {
+  .plan-who {
+    min-height: 0;
+  }
+}
+
+/* The pricing page's two ways to have Livery: never more than two to a row. */
+@media (min-width: 1040px) {
+  .plans-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 880px;
+  }
+}
+
+/* The hosted card carries the ink border, as the one most people start with. */
+.plan-free {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 0.5px var(--ink);
+}
+
+/*
+ * Each alternative (Compare and Alternatives pages): cells ruled apart by hairlines, two to a
+ * row where there's room, each linkable by its id.
+ */
+.rivals {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 48px;
+}
+
+@media (min-width: 800px) {
+  .rivals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.rival {
+  padding: 24px 0 28px;
+  border-top: 1px solid var(--line);
+}
+
+.rival h3 {
+  scroll-margin-top: calc(var(--bar) + 16px);
+}
+
+.rival p {
+  margin-top: 10px;
+  color: var(--ink-2);
+}
+
+.rival p:last-child a {
+  font-size: var(--t-small);
+  font-weight: 500;
+}
+
+/* The Compare table's first column names the option, and holds its width on a phone. */
+.versus tbody th {
+  min-width: 9em;
+}
+
+/* "Star it on GitHub": a quiet line, the mark and a star beside the link. */
+.star-ask p {
+  color: var(--ink-2);
+}
+
+.star-ask a {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.star-ask svg {
+  flex: none;
+}
+
+.star-ask .star {
+  color: #d9a400;
+}
+
+.footer-about .star-ask {
+  margin-top: 16px;
+}
+
+.star-section .inner {
+  padding-block: 8px;
+}
+
+.star-section .star-ask p {
+  font-size: var(--t-lead);
+  text-align: center;
+}
+
+/*
+ * Questions: rows ruled apart on the paper, each a question that opens to its answer, with a
+ * chevron that turns.
+ */
+
+.questions {
+  max-width: 880px;
+  border-bottom: 1px solid var(--line);
+}
+
+.question {
+  border-top: 1px solid var(--line);
+}
+
+.question summary {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  padding: 14px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.question summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The chevron: drawn with two borders, turned up when the row is open. */
+.question summary::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-right: 1.5px solid var(--ink-2);
+  border-bottom: 1.5px solid var(--ink-2);
+  transform: translateY(-3px) rotate(45deg);
+}
+
+.question[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.question summary:hover h3 {
+  color: var(--accent);
+}
+
+.question summary:focus-visible {
+  outline-offset: 2px;
+  border-radius: var(--r-chip);
+}
+
+.answer {
+  padding: 0 40px 22px 0;
+}
+
+.question p {
+  max-width: 68ch;
+  color: var(--ink-2);
+}
+
+.question p + p {
+  margin-top: 10px;
+}
+
+/* Closing: the page's next step, centred on the paper, before the footer. */
+
+.closing {
+  padding-top: clamp(72px, 9vw, 128px);
+  text-align: center;
+}
+
+.closing .inner {
+  padding-top: clamp(64px, 8vw, 112px);
+  border-top: 1px solid var(--line);
+}
+
+.closing h2 {
+  max-width: 16em;
+  margin-inline: auto;
+  font-size: clamp(2rem, 3.6vw, 3.125rem);
+}
+
+.closing p:not(.actions) {
+  max-width: 34em;
+  margin: 18px auto 0;
+  color: var(--ink-2);
+  font-size: var(--t-lead);
+  text-wrap: balance;
+}
+
+.closing .actions {
+  justify-content: center;
+  margin-top: 32px;
+}
+
+/* The top of the other pages */
+
+/*
+ * A page's head: its headline in ink on the painted sky, then what the page is about, which
+ * runs down into the paper as the band dissolves.
+ */
+.page-head {
+  padding: clamp(40px, 6vw, 76px) 0 0;
+}
+
+.page-head h1 {
+  max-width: 15em;
+}
+
+.page-head .lead {
+  max-width: 40em;
+  margin-top: 22px;
+  color: var(--on-paint);
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* Just wide enough for the lighthouse: the words keep to its left. */
+@media (min-width: 1100px) and (max-width: 1320px) {
+  .banded.page-head h1,
+  .banded.page-head .lead {
+    max-width: min(40em, 100% - 270px);
+  }
+
+  .banded.page-head h1 {
+    max-width: min(15em, 100% - 270px);
+  }
+}
+
+.page-head .actions {
+  margin-top: 28px;
+}
+
+/* One email as three businesses, shown under a page's head before it is explained. */
+.page-head .liveries-figure {
+  margin-top: clamp(40px, 6vw, 64px);
+}
+
+/*
+ * An email's path: four cards with a hairline, left to right, all one height. The first two
+ * show the dashboard where the step happens, the last the email as it arrives; the two ways out
+ * share the third column.
+ */
+.flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 16px;
+  align-items: stretch;
+  margin-top: clamp(40px, 6vw, 64px);
+}
+
+.flow-fork {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 12px;
+}
+
+.flow-step {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  font-size: var(--t-small);
+  line-height: 1.4;
+}
+
+/* Its words sit at the card's foot, so the four cards' names share a line. */
+.flow-step > strong {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.flow-step > strong,
+.flow-step > em {
+  padding-inline: 10px;
+}
+
+.flow-fork .flow-step {
+  padding-top: 18px;
+}
+
+.flow-shot,
+.flow-email {
+  margin-bottom: 6px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-chip);
+}
+
+.flow-shot img {
+  width: 100%;
+  height: auto;
+}
+
+/* The email fills its card down to the caption, its lines set at its top like an inbox's. */
+.flow-email {
+  display: grid;
+  flex: 1;
+  gap: 8px;
+  align-content: start;
+  justify-items: start;
+  padding: 16px;
+  background: #fff;
+  color: #1c2330;
+}
+
+.flow-email small {
+  color: #5b6472;
+  font-size: var(--t-fine);
+}
+
+.flow-email b {
+  color: var(--w);
+  font-size: var(--t-small);
+}
+
+.flow-email span {
+  font-size: var(--t-body);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.flow-email i {
+  padding: 6px 12px;
+  border-radius: var(--r-chip);
+  background: var(--w);
+  color: #fff;
+  font-size: var(--t-fine);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.flow-step strong {
+  font-size: var(--t-body);
+  font-weight: 600;
+}
+
+.flow-step em {
+  color: var(--ink-2);
+  font-style: normal;
+}
+
+/*
+ * One email in three Workspaces' Brands, side by side: three white email cards, each in its own
+ * light colours in either theme. They are the product, so they carry its shadow.
+ */
+
+.liveries {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 24px;
+}
+
+.livery {
+  padding: 22px 22px 20px;
+  border-radius: var(--r-card);
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(28 42 46 / 0.13),
+    0 34px 70px -30px rgb(12 30 36 / 0.5);
+  color: #1c2330;
+  font-family: var(--w-font);
+  font-size: var(--t-small);
+  line-height: 1.5;
+}
+
+:root:not([data-mode="light"]) .livery {
+  box-shadow: 0 34px 70px -30px rgb(0 0 0 / 0.8);
+}
+
+.livery .email-title {
+  margin: 14px 0 6px;
+  font-size: var(--t-lead);
+}
+
+.livery p + p {
+  margin-top: 6px;
+}
+
+.livery .email-button {
+  margin-top: 8px;
+  padding: 7px 14px;
+  font-size: var(--t-fine);
+}
+
+.livery .email-foot {
+  margin-top: 14px;
+  color: #5b6472;
+}
+
+/* Documentation: the page as readable text on the paper, its list of pages beside it. */
+
+.docs-grid {
+  padding: clamp(40px, 6vw, 72px) 0 0;
+}
+
+/* A legal page: one article in the reading column, with no list of pages beside it. */
+.legal {
+  padding: clamp(40px, 6vw, 72px) 0 0;
+}
+
+.docs-group {
+  margin: 24px 0 6px;
+  padding-left: 12px;
+  color: var(--ink-2);
+  font-size: var(--t-fine);
+  font-weight: 600;
+}
+
+.docs-group:first-child {
+  margin-top: 0;
+}
+
+.docs-nav ul {
+  padding: 0;
+  list-style: none;
+}
+
+.docs-nav a {
+  display: block;
+  padding: 6px 12px;
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  text-decoration: none;
+}
+
+.docs-nav a:hover {
+  color: var(--ink);
+}
+
+/*
+ * The page you are on: its name in ink and a little heavier, which say so on their own, and
+ * beside it a mark in the lamp's amber, the one place the site spends that colour at rest.
+ */
+.docs-nav a[aria-current] {
+  box-shadow: inset 2px 0 0 var(--lamp);
+  color: var(--ink);
+  font-weight: 550;
+}
+
+/* On the painted sky (the documentation's first page) the list is in the ink that reads there. */
+.banded .docs-nav a:not([aria-current]),
+.banded .docs-group {
+  color: var(--on-paint);
+}
+
+@media (min-width: 900px) {
+  .docs-grid {
+    display: grid;
+    grid-template-columns: 232px minmax(0, 1fr);
+    gap: clamp(40px, 5vw, 88px);
+    align-items: start;
+  }
+
+  /* The list of pages comes after the article in the page, and sits in the left column. */
+  /* Below the header, however tall the header is (--header-h, site.js). */
+  .docs-nav {
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+    grid-row: 1;
+    grid-column: 1;
+    max-height: calc(100vh - var(--header-h) - 48px);
+    padding: 4px;
+    overflow-y: auto;
+  }
+
+  .docs-grid > .prose {
+    grid-row: 1;
+    grid-column: 2;
+  }
+}
+
+.docs-jump {
+  display: none;
+}
+
+.docs-jump a {
+  display: inline-block;
+  padding: 12px 0;
+}
+
+@media (max-width: 899px) {
+  .docs-grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .docs-jump {
+    display: block;
+    margin-bottom: 20px;
+    font-size: var(--t-small);
+  }
+
+  .docs-nav {
+    margin-top: 56px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+
+  .docs-nav a {
+    padding: 10px 12px;
+  }
+}
+
+.prose {
+  max-width: 72ch;
+  min-width: 0;
+}
+
+/* An article's title is a heading of the reading column, not a page's display line. */
+.prose h1 {
+  font-size: var(--t-h2);
+  letter-spacing: -0.018em;
+  line-height: 1.1;
+}
+
+.prose .lead,
+.prose h1 + p {
+  margin-top: 20px;
+  color: var(--ink-2);
+  font-size: var(--t-lead);
+  line-height: 1.5;
+}
+
+.banded .prose .lead {
+  color: var(--on-paint);
+}
+
+.prose h2 {
+  margin-top: 64px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  font-size: 1.625rem;
+  line-height: 1.2;
+}
+
+.prose h3 {
+  margin-top: 40px;
+}
+
+.prose h4 {
+  margin: 28px 0 0;
+  font-size: var(--t-body);
+  font-weight: 600;
+}
+
+.prose p,
+.prose ul,
+.prose ol {
+  color: color-mix(in srgb, var(--ink) 84%, var(--ground));
+}
+
+/* A long address in a sentence breaks rather than pushing the page sideways (not in tables). */
+.prose > p,
+.prose > ul > li,
+.prose > ol > li {
+  overflow-wrap: anywhere;
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose .code,
+.prose .table-scroll,
+.prose blockquote {
+  margin-top: 18px;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.3em;
+}
+
+.prose li + li,
+.prose li > ul,
+.prose li > p + p {
+  margin-top: 8px;
+}
+
+.prose li > .code {
+  margin-bottom: 18px;
+}
+
+.prose table {
+  font-size: var(--t-small);
+}
+
+/* A note set apart: a rule down its left, as in a printed margin. */
+.prose blockquote {
+  margin-inline: 0;
+  padding: 2px 0 2px 20px;
+  border-left: 2px solid var(--edge);
+}
+
+.prose blockquote > :first-child {
+  margin-top: 0;
+}
+
+/*
+ * Footer: columns of links on the paper, then the page ends on the painting's lower edge, its
+ * water and rocks, coming up out of the paper.
+ */
+
+.site-footer {
+  position: relative;
+  padding-top: clamp(72px, 9vw, 128px);
+  font-size: var(--t-small);
+}
+
+/* Columns sized in rem, so text made larger gets fewer, wider columns rather than overflow. */
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 36px 48px;
+  width: min(100% - 2 * var(--gutter), var(--width));
+  margin-inline: auto;
+  padding-top: clamp(40px, 5vw, 56px);
+  border-top: 1px solid var(--line);
+}
+
+/* Two columns wide on a wide screen; the whole row on a narrow one, at any text size. */
+.footer-about {
+  grid-column: span 2;
+  max-width: 26em;
+}
+
+@media (max-width: 760px) {
+  .footer-about {
+    grid-column: 1 / -1;
+  }
+}
+
+.footer-about p {
+  margin-top: 16px;
+  color: var(--ink-2);
+}
+
+.footer-heading {
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.site-footer nav a {
+  display: block;
+  padding: 9px 0;
+  color: var(--ink-2);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.site-footer nav a:hover {
+  color: var(--ink);
+}
+
+.footer-note {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2 * var(--gutter), var(--width));
+  margin: 48px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+}
+
+.footer-note a {
+  display: inline-block;
+  padding-block: 4px;
+  color: inherit;
+}
+
+@media (max-width: 420px) {
+  .footer-about {
+    grid-column: auto;
+  }
+}
+
+/*
+ * The painting's lower part, as wide as the window and never drawn narrower than 1100px, so a
+ * phone sees water and rocks at a size to read, not the whole bay in miniature.
+ */
+.paint-foot {
+  position: relative;
+  z-index: 0;
+  height: clamp(240px, 22vw, 300px);
+  margin-top: 8px;
+  background: none;
+  -webkit-mask-image: linear-gradient(
+    transparent,
+    rgb(0 0 0 / 0.3) 28%,
+    rgb(0 0 0 / 0.75) 55%,
+    #000 80%
+  );
+  mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.3) 28%, rgb(0 0 0 / 0.75) 55%, #000 80%);
+}
+
+.paint-foot img {
+  inset: auto auto 0 50%;
+  width: max(100%, 1100px);
+  height: auto;
+  translate: -50% 0;
+}
+
+/*
+ * Motion. What a page opens on never moves: its head's words are where they stay from the first
+ * frame, and the header is still. Below it, things arrive once as they scroll into view
+ * (site.js marks what starts below the window, which is given its starting place at once):
+ * opacity and a rise of 16px over half a second, one after another by 60ms. No scale, no blur.
+ * A change of page isn't animated.
+ *
+ * The transition is on the arrived state alone. Something marked to arrive takes its starting
+ * place in one step, with nothing to animate: were the transition on the mark itself, marking
+ * would fade the thing out before it faded in.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  /* Not there yet, so not clickable: nothing invisible takes a click. */
+  .js [data-motion]:not(.in) {
+    opacity: 0;
+    transform: translateY(16px);
+    pointer-events: none;
+  }
+
+  .js [data-motion].in {
+    transition:
+      opacity 0.5s var(--ease),
+      transform 0.5s var(--ease);
+    transition-delay: calc(var(--i, 0) * 60ms);
+  }
+
+  /* Keyboard focus inside something still arriving shows it at once (site.js settles it too). */
+  .js [data-motion][data-motion]:has(:focus-visible) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  /* The same for the requests and the approval: they wait in one step, and arrive over time. */
+  .prompts li[data-typing]:not([data-typing="waiting"]) {
+    transition:
+      opacity 0.35s var(--ease),
+      transform 0.5s var(--ease);
+  }
+
+  .prompts li[data-typing="waiting"] {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  .approval:not([data-state="waiting"]) {
+    transition:
+      opacity 0.5s var(--ease),
+      transform 0.5s var(--ease);
+  }
+
+  .approval[data-state="waiting"] {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation: none !important;
+  }
+}
+
+/*
+ * Print: dark ink on white whatever the theme; everything shown and still; no header, painting
+ * or controls; code whole and wrapped; an external link followed by its address; no card or
+ * figure split across pages. site.js opens every question before printing.
+ */
+@media print {
+  :root,
+  :root[data-mode="light"] {
+    color-scheme: light;
+    --ground: #fff;
+    --surface: #fff;
+    --ink: #000;
+    --ink-2: #333;
+    --on-paint: #333;
+    --line: rgb(0 0 0 / 0.2);
+    --edge: rgb(0 0 0 / 0.4);
+    --accent: #14525a;
+    --primary: #000;
+    --primary-ink: #fff;
+    --code-ground: #f4f4f2;
+    --code-ink: #000;
+    --code-ink-2: #333;
+    --window: 0 0 0 1px rgb(0 0 0 / 0.25);
+  }
+
+  html,
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .site-header,
+  .menu-sheet,
+  .paint,
+  .theme-toggle,
+  .menu-toggle,
+  .code-copy,
+  .switch,
+  .skip,
+  .tab-list,
+  .in-dark {
+    display: none !important;
+  }
+
+  .in-light,
+  .tab-panel,
+  .tab-name {
+    display: block !important;
+  }
+
+  [data-motion],
+  .prompts li,
+  .approval {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero-words {
+    padding-top: 0 !important;
+  }
+
+  .email,
+  .livery,
+  .request {
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25) !important;
+  }
+
+  .code,
+  .request {
+    border: 1px solid #ccc;
+  }
+
+  .code pre,
+  .request pre,
+  .table-scroll {
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    overflow: visible !important;
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere;
+  }
+
+  .question::details-content {
+    content-visibility: visible;
+  }
+
+  /* A footer column stays with its heading. */
+  .site-footer nav,
+  .footer-about {
+    break-inside: avoid;
+  }
+
+  /* A request still being typed prints whole: the full text, not what has been typed so far. */
+  .type-ghost {
+    visibility: visible !important;
+  }
+
+  .type-out {
+    display: none !important;
+  }
+
+  .card,
+  .cell,
+  figure,
+  .shot,
+  .approval,
+  .question,
+  .table-scroll,
+  .numbered > li,
+  .flow-step,
+  .livery,
+  .steps li {
+    break-inside: avoid;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  a[href^="http"]:not(.action)::after,
+  a[href^="mailto:"]:not(.action)::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    overflow-wrap: anywhere;
+  }
+}

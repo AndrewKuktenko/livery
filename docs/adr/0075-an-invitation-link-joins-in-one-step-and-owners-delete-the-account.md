@@ -1,0 +1,35 @@
+# An invitation link joins in one step, and Owners delete the Account
+
+Amends ADR 0024. Under ADR 0024 a signed-out invitee landed on Sign in, signed up (or in), then asked for a second email, a magic link, to prove the address before Accept would work. The v3 final review (#79) found that too many steps for a manager, and asked for the invitation link to prove the address and join at once, with no Sign in page and no second email.
+
+**The link carries its own proof.** Inviting makes a 32-byte random secret and stores only its SHA-256 hash on the invitation (`invitations.token_hash`). The email links to `/invitations/<id>#<secret>`. The secret sits after `#`, so it never reaches a server's logs or another site's Referer, and the invitation's ID, which Managers see in `GET /v1/invitations`, is no use without it. Comparing hashes is constant-time.
+
+**Opening changes nothing; joining is a click.** The editor's page is public. It reads the invitation with `POST /v1/invitations/{id}/open` `{token}`, signed in or not, and shows who invited whom to which Workspace, as what ("Ana Ruiz (ana@stayline.com) invited you to Maple Court as a Manager."). The page doesn't join on load. Joining is `POST /v1/invitations/{id}/join` `{token, name?}`, sent when the person clicks "Join Maple Court", so a mail scanner that fetches the link, or even renders it, joins no one. Someone with no Livery sign-in types their name in the same form. Join accepts only requests whose `Origin` is one of Livery's own, so no other site can sign a browser in as its invitee.
+
+**Joining is redeeming a sign-in link, so the impostor guarantee is Better Auth's own.** The join first claims the invitation, a conditional update from `pending` to `accepted`, so a link works once even when two tabs race (a failure after that puts it back). Then, unless this browser is already signed in as the invitee with a proven address, the adapter has Better Auth mint a magic link for the invitee's address and redeems it at once, in-process: the token goes to the adapter instead of an email (`mintedLinks`), and `magicLinkVerify` sets the session cookie, which the route passes on. So exactly what happens when someone opens an emailed sign-in link happens here:
+- Someone new is signed up with their name and `emailVerified`, and gets an empty Account of their own (they came to join, ADR 0048's sign-up rule).
+- An existing person whose address was never proven, possibly an impostor who signed up with a password under someone else's address, has their password and every session deleted before the address is marked proven (`revokeUnprovenAccountAccess`). The page says so first, calmly, when that's the case (`endsPassword`).
+- A proven person keeps their password and other sessions.
+Whoever else was signed in in this browser is signed out: their session row is deleted, and the browser holds the invitee's. The page says so before the click. `auth.test.ts` still pins Better Auth's password clearing, and `invitation-links.test.ts` pins it through the join.
+
+**Expiry and reuse.** Invitations still last 48 hours. A link that's used, cancelled or past its `expiresAt` still opens (the page names the Workspace and who to ask) but never joins or signs anyone in: 409 `invitation_accepted`, `invitation_cancelled` or `invitation_expired`.
+
+**The old way still works.** `GET /v1/invitations/{id}` and `POST /v1/invitations/{id}/accept`, for a signed-in invitee with a proven address, stay: invitations sent before this change have no secret, and the page falls back to them for a link without one.
+
+**Owners delete the Account, and alone see its plan.** The v3 spec gives Owners "plan and deleting the Account". `GET /v1/accounts/{id}/plan` now needs the Owner-only `readPlan` permission, and `DELETE /v1/accounts/{id}` `{name}` the Owner-only `deleteAccount`, from a signed-in person (no key, not even an Account developer key), with the Account's name typed exactly as the confirmation. Deleting removes the Account's row in its own `withAccount()` transaction; every row of the Account and its Workspaces goes with it by foreign key (members, invitations, keys, Embed keys and editor sessions, drafts, Versions, the Sent log, both audit logs). Each Workspace's own sending domain leaves SES first, as removing it in Settings would; if SES refuses, nothing is deleted and the Owner can try again.
+
+## Considered options
+
+- **The link signs in as a long-lived magic link would, with no click (GET).** One step, but a scanner or a link preview that fetches it would join, and sign itself in, before the invitee does.
+- **Send a magic link from the invitation page** (ADR 0024): the second email this replaces.
+- **Ask an existing person for their password instead of joining them by the link.** Safer if an invitation email leaks, since the link signs in for up to 48 hours where a magic link lasts 5 minutes. But a person who signs in with links has no password to give, and the ticket asks for one step for existing people too. The link works once, only for the invitee's address, and is cancelled with the invitation; a forwarded invitation already let its reader join under ADR 0024 for a new address.
+- **Write the session ourselves** (create the user, session and cookie in Livery's code): it would have to repeat Better Auth's cookie signing and its unproven-account cleanup, and drift from them on an upgrade. Redeeming a minted link keeps the adapter the only code that knows Better Auth and keeps the guarantee Better Auth's.
+- **Keep the Account's audit log after deleting it.** It lives on the Account's rows; keeping it would mean an operator-owned table for one event. The API writes one JSON line (`accountDeleted`, with the Account and the person) to its log instead.
+
+## Consequences
+
+- ADR 0024's last consequence goes: the invitation page now names the Workspace, who invited them and as what, to whoever holds the link, signed in or not.
+- The invitation email names the inviter ("Ana Ruiz (ana@stayline.com) invited you to Maple Court as a Manager.") and says the link is for that address only and works for 48 hours.
+- Account › Workspaces counts each Workspace's pending invitations (`AccountWorkspace.invited`), and `GET /v1/accounts/{id}/invitations` lists them for Account › People, which cancels one in its Workspace.
+- After deleting an Account, its people stay signed in with nothing of it left: the editor's start page takes each to whatever else they have. (Since ADR 0120 its stored files are removed too.) Published bundles and uploaded images stay in storage, unreachable (both are keyed by a Workspace that no longer exists).
+- The editor: Common emails lists the Account's Starters below them as "Starting templates", in place of a separate "Common templates" page, so the two read as different things. The Account area has the Workspace's You menu and, below 1024 px, its Menu drawer, with Plan and Settings (Delete this account) for Owners only. Signing in opens the Workspace used last, with no "Welcome back" page.

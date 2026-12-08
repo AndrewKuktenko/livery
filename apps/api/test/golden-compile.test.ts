@@ -607,7 +607,11 @@ describe("golden files: the compiled email for each Layout × Theme", () => {
     try {
       return {
         compiled: bundle.default.templates[id]!.locales["en-US"]!,
-        rendered: await livery.render({ template: id, data: {} }),
+        // With the Starter's sample, as its preview shows it.
+        rendered: await livery.render({
+          template: id,
+          data: BUILT_IN_STARTERS.find((starter) => starter.id === id)!.sample,
+        }),
       };
     } finally {
       livery.close();

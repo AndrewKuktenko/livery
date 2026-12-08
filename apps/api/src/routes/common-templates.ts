@@ -271,7 +271,7 @@ export function registerCommonTemplateRoutes(
     const publisher = await accountRoleOf(db, accountId, signedInUserId(c));
     if (!publisher) return c.json(errorBody("not_found", "No such Account"), 404);
     try {
-      const { revision, deliveries } = await common.publishCommonTemplate(
+      const { revision, deliveries, taken } = await common.publishCommonTemplate(
         deps,
         accountId,
         id,
@@ -280,7 +280,7 @@ export function registerCommonTemplateRoutes(
       await sendDeliveries(jobs, deliveries);
       // A Workspace with its own version keeps it: its Managers hear of the update instead.
       await events.commonUpdated(await common.ownCopiesOf(db, accountId, id));
-      return c.json({ revision, queued: deliveries.length }, 201);
+      return c.json({ revision, queued: deliveries.length, taken }, 201);
     } catch (error) {
       return publishRefused(c, error);
     }

@@ -74,6 +74,7 @@ test("a common email's publish goes live in every Workspace with no worker proce
   expect(await json(admin.post(`${base}/${made.id}/publish`), 201)).toEqual({
     revision: 1,
     queued: 2,
+    taken: [],
   });
 
   await eventually(async () =>

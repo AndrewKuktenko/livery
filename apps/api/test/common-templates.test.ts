@@ -239,7 +239,7 @@ describe("Common Templates", () => {
       "Maple Court": "waiting",
     });
 
-    expect(await publish(admin, base, made.id)).toEqual({ revision: 1, queued: 3 });
+    expect(await publish(admin, base, made.id)).toEqual({ revision: 1, queued: 3, taken: [] });
 
     const mine = await render(api, first, made.key);
     const theirs = await render(api, harbor, made.key);
@@ -297,7 +297,7 @@ describe("Common Templates", () => {
       admin.put(`${base}/${made.id}/texts/${TITLE}`, { value: "We can't wait to see you" }),
       200,
     );
-    expect(await publish(admin, base, made.id)).toEqual({ revision: 2, queued: 3 });
+    expect(await publish(admin, base, made.id)).toEqual({ revision: 2, queued: 3, taken: [] });
     expect((await render(api, first, made.key)).html).toContain("We can't wait to see you");
     const kept = await render(api, harbor, made.key);
     expect(kept.html).toContain("Harbor says hello");
@@ -422,7 +422,7 @@ describe("Common Templates", () => {
     await expectStatus(maple.owner.post("/v1/templates/welcome/common/use"), 404);
   });
 
-  test("the fan-out: a Workspace that can't take it is shown failing, the rest go live", async () => {
+  test("the fan-out: a Workspace with its own email under the key keeps it, the rest go live", async () => {
     const { first, harbor, admin, base, maple } = await account();
     const seaside = await sibling(maple, "Seaside Inn");
     // Seaside Inn already has an email of its own under the same key.
@@ -435,7 +435,14 @@ describe("Common Templates", () => {
       200,
     );
     const made = await bookingConfirmed(admin, base);
-    expect(await publish(admin, base, made.id)).toEqual({ revision: 1, queued: 4 });
+    // Publish says so, and sends it only where it can land.
+    expect(await publish(admin, base, made.id)).toEqual({
+      revision: 1,
+      queued: 3,
+      taken: [
+        { workspaceId: seaside.workspaceId, name: "Seaside Inn", email: "Our booking email" },
+      ],
+    });
 
     const { workspaces } = (await expectStatus(
       admin.get(`${base}/${made.id}/workspaces`),
@@ -444,9 +451,9 @@ describe("Common Templates", () => {
       workspaces: CommonTemplateWorkspace[];
     };
     expect(workspaces.find((w) => w.name === "Seaside Inn")).toMatchObject({
-      state: "failed",
-      error: 'This workspace already has its own email called "Our booking email"',
-      attempts: 1,
+      state: "taken",
+      error:
+        'It has its own email called "Our booking email", which it keeps. Rename or delete that one there to get this one.',
     });
     expect((await render(api, first, made.key)).html).toContain("Your stay is booked");
     expect((await render(api, harbor, made.key)).html).toContain("Your stay is booked");
@@ -457,9 +464,9 @@ describe("Common Templates", () => {
       admin.post(`${base}/${made.id}/workspaces/${seaside.workspaceId}/retry`),
       202,
     )) as CommonTemplateWorkspace;
-    expect(retried.state).toBe("updating");
+    expect(retried.state).toBe("taken");
     await api.jobsDone();
-    expect(await states(admin, base, made.id)).toMatchObject({ "Seaside Inn": "failed" });
+    expect(await states(admin, base, made.id)).toMatchObject({ "Seaside Inn": "taken" });
     const other = await api.createWorkspace("Elsewhere");
     expect(other.accountId).not.toBe(maple.accountId);
     await expectStatus(admin.post(`${base}/${made.id}/workspaces/${other.workspaceId}/retry`), 404);
@@ -571,7 +578,7 @@ describe("Common Templates", () => {
       admin.put(`${base}/${made.id}/targets`, { all: false, workspaces: [first.workspaceId] }),
       200,
     );
-    expect(await publish(admin, base, made.id)).toEqual({ revision: 1, queued: 1 });
+    expect(await publish(admin, base, made.id)).toEqual({ revision: 1, queued: 1, taken: [] });
     await expectStatus(harbor.owner.get(`/v1/templates/${made.key}`), 404);
 
     await expectStatus(

@@ -2,13 +2,13 @@
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/AndrewKuktenko/livery?style=social)](https://github.com/AndrewKuktenko/livery/stargazers)
 
-**Free and open-source, white-label editor for transactional email templates.**
+**Free and open-source editor for white-label transactional emails.**
 
 [Website](https://liverymail.com) · [Start free](https://app.liverymail.com/sign-up) · [Run it yourself](#run-it-locally) · [Developer docs](docs/developers.md) · [Compared with Unlayer, Beefree and others](https://liverymail.com/compare/)
 
 ![The Livery editor: a booking confirmation for Bramblecove Lodge, with the blocks on the left and the selected text's properties on the right](apps/site/public/shots/email-template-editor-1600.webp)
 
-Livery is where a business designs its transactional emails, and where a platform lets each business it serves design theirs, while developers keep their code and, if they want, their email provider.
+Livery is where a business designs its transactional emails, and where a platform lets each business it serves design theirs, while developers keep their code and, if they want, their email provider. The emails carry only that business's name, logo and colours. Its people edit them in Livery's own dashboard, in a Workspace of their own; an editor you embed in your own product is planned.
 
 Use it free at [liverymail.com](https://liverymail.com) (5 Workspaces, 10 emails in each; write to support@liverymail.com if you need more), or run it yourself with no limits. **If Livery is useful to you, please [star it on GitHub](https://github.com/AndrewKuktenko/livery)**: it's how other people find it. You can also [sponsor the project](https://github.com/sponsors/AndrewKuktenko).
 

@@ -475,8 +475,10 @@ function Header({
   // Where it's live, for Delete's question about the copies.
   const states = useQuery({
     ...commonWorkspacesQuery(accountId, email.id),
-    enabled: open === "delete",
+    enabled: open === "delete" || open === "publish",
   });
+  // Workspaces with an email of their own by this name: Publish says so before it goes.
+  const taken = (states.data?.workspaces ?? []).filter((w) => w.state === "taken");
   const copies = copiesOf(states.data?.workspaces ?? []);
   const stillLive = (states.data?.workspaces ?? []).filter((w) => w.state === "remove_failed");
   const count = workspaces.data?.workspaces.length ?? 0;
@@ -488,12 +490,16 @@ function Header({
       await flushAll();
       return call(commonEndpoint().publish.$post({ param }));
     },
-    onSuccess: async ({ queued }) => {
+    onSuccess: async ({ queued, taken: keeping }) => {
       setOpen(undefined);
+      const kept =
+        keeping.length === 0
+          ? ""
+          : ` ${new Intl.ListFormat("en-GB").format(keeping.map((w) => w.name))} ${keeping.length === 1 ? "keeps its" : "keep their"} own email of this name.`;
       setNotice(
-        queued === 0
+        queued === 0 && keeping.length === 0
           ? "Published. No workspace gets it yet: choose who gets it."
-          : `Published. On its way to ${String(queued)} ${queued === 1 ? "workspace" : "workspaces"}.`,
+          : `Published. On its way to ${String(queued)} ${queued === 1 ? "workspace" : "workspaces"}.${kept}`,
       );
       await queries.invalidateQueries({ queryKey: queryKeys.commonTemplates(accountId) });
     },
@@ -624,6 +630,14 @@ function Header({
       >
         <DialogBody>
           <GoesOut email={email} goesTo={goesTo} expanded={expanded} onExpanded={setExpanded} />
+          {taken.length > 0 && (
+            <p role="note" className="mb-4 text-sm text-warning">
+              {new Intl.ListFormat("en-GB").format(taken.map((w) => w.name))}{" "}
+              {taken.length === 1 ? "has its" : "have their"} own email called &ldquo;
+              {email.name}&rdquo; and {taken.length === 1 ? "keeps it" : "keep them"}: this one
+              won&apos;t go there until that email is renamed or deleted.
+            </p>
+          )}
           <ReadyToSend
             workspaceId={checkIn}
             ready={ready}
@@ -1080,6 +1094,7 @@ const STATE_WORDS: Record<CommonTemplateWorkspace["state"], string> = {
   failed: "Couldn't update",
   removing: "Removing it…",
   remove_failed: "Couldn't remove it",
+  taken: "Keeps its own email of this name",
 };
 
 /** A Workspace the email was taken back from, its removal not yet published there. */
@@ -1208,9 +1223,11 @@ function WorkspaceState({
           "text-xs",
           workspace.state === "failed" || workspace.state === "remove_failed"
             ? "text-destructive"
-            : workspace.state === "using"
-              ? "text-success"
-              : "text-muted-foreground",
+            : workspace.state === "taken"
+              ? "text-warning"
+              : workspace.state === "using"
+                ? "text-success"
+                : "text-muted-foreground",
         )}
       >
         {workspace.state === "remove_failed"
@@ -1222,6 +1239,9 @@ function WorkspaceState({
         <p className="basis-full text-xs text-muted-foreground">
           {workspace.error} Livery tries again on its own.
         </p>
+      )}
+      {workspace.state === "taken" && workspace.error && (
+        <p className="basis-full text-xs text-muted-foreground">{workspace.error}</p>
       )}
       {workspace.state === "retrying" && workspace.error && (
         <p className="basis-full text-xs text-muted-foreground">

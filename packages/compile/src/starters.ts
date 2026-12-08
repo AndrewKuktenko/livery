@@ -2,9 +2,10 @@
  * The built-in Starters (spec #50): what "New email" offers before a Workspace saves its own.
  * Each is a whole email as a design (ADR 0049): the Brand's logo, a clear heading, the message,
  * a button in the Brand's primary colour and a footer. Colours a Workspace should own are Brand
- * bindings (`theme.primaryColor`), so every Starter looks like the Workspace that opens it. They
- * read no personal details in their text: each brings the one a new email starts with (a First
- * name, `FIRST_NAME`), and a person adds the rest in the editor. Golden files of each are in
+ * bindings (`theme.primaryColor`), so every Starter looks like the Workspace that opens it. Each
+ * brings the detail a new email starts with (a First name, `FIRST_NAME`), and one that shows a
+ * booking's details reads them as fields, so it never sends its example to everyone; a person
+ * adds the rest in the editor. Golden files of each are in
  * apps/api/test/golden/starter-*.
  */
 import type { Element, StarterContent } from "@livery/contract";
@@ -57,11 +58,16 @@ function note(id: string, align: "left" | "center" = "left"): Element {
 }
 
 /** The Starter's main button, in the Brand's primary colour. */
-function button(id: string, align: "left" | "center" = "left", fullWidth = false): Element {
+function button(
+  id: string,
+  align: "left" | "center" = "left",
+  fullWidth = false,
+  url = LINK,
+): Element {
   return {
     id,
     type: "button",
-    url: LINK,
+    url,
     style: {
       align,
       buttonColor: "theme.primaryColor",
@@ -153,19 +159,31 @@ const FIRST_NAME = {
   sample: { firstName: "Ada" },
 };
 
-/** A Starter with the personal detail every new email starts with (`FIRST_NAME`). */
+/**
+ * A Starter with the personal detail every new email starts with (`FIRST_NAME`), and `fields`
+ * of its own: what changes with every email it sends (a booking's date), so no two recipients
+ * get the same one.
+ */
 function starter(
   id: string,
   name: string,
   description: string,
   content: Omit<StarterContent, "schema" | "sample">,
+  fields: { properties: Record<string, unknown>; sample: Record<string, unknown> } = {
+    properties: {},
+    sample: {},
+  },
 ): BuiltInStarter {
   return {
     id,
     name,
     description,
     ...content,
-    ...FIRST_NAME,
+    schema: {
+      type: "object",
+      properties: { ...FIRST_NAME.schema.properties, ...fields.properties },
+    },
+    sample: { ...FIRST_NAME.sample, ...fields.sample },
   };
 }
 
@@ -467,7 +485,7 @@ const bookingConfirmation = starter(
         row("el_time"),
         row("el_guests"),
         row("el_ref", true),
-        button("el_manage"),
+        button("el_manage", "left", false, "{{ bookingUrl }}"),
         note("el_change"),
         rule(),
         footer(),
@@ -478,17 +496,34 @@ const bookingConfirmation = starter(
       [t("el_herotext")]: "<p>Thanks for booking with us. We can't wait to see you.</p>",
       [t("el_label")]: "YOUR BOOKING",
       [t("el_datel")]: "Date",
-      [t("el_dater")]: "Saturday, 12 May",
+      [t("el_dater")]: '{{ bookingDate | format_date: "long" }}',
       [t("el_timel")]: "Time",
-      [t("el_timer")]: "7:30 pm",
+      [t("el_timer")]: "{{ bookingTime }}",
       [t("el_guestsl")]: "Guests",
-      [t("el_guestsr")]: "2",
+      [t("el_guestsr")]: "{{ guests }}",
       [t("el_refl")]: "Reference",
-      [t("el_refr")]: "B-1042",
+      [t("el_refr")]: "{{ reference }}",
       [l("el_manage")]: "Manage your booking",
       [t("el_change")]:
         "<p>Need to change something? Reply to this email and we'll sort it out.</p>",
       [t("el_footer")]: FOOTER_TEXT,
+    },
+  },
+  // Each booking's own: as text, the same booking would go to every guest.
+  {
+    properties: {
+      bookingDate: { type: "string", format: "date", title: "Booking date" },
+      bookingTime: { type: "string", title: "Booking time" },
+      guests: { type: "number", title: "Guests" },
+      reference: { type: "string", title: "Reference" },
+      bookingUrl: { type: "string", format: "uri", title: "Booking link" },
+    },
+    sample: {
+      bookingDate: "2026-05-12",
+      bookingTime: "7:30 pm",
+      guests: 2,
+      reference: "B-1042",
+      bookingUrl: "https://example.com/bookings/B-1042",
     },
   },
 );

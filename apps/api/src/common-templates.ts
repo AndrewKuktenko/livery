@@ -776,14 +776,15 @@ export async function publishCommonTemplate(
   accountId: string,
   id: string,
   publisher: string,
-): Promise<{ revision: number; deliveries: Delivery[] }> {
-  const { row, draft, checkIn } = await withAccount(deps.db, accountId, async (tx) => {
+): Promise<{ revision: number; deliveries: Delivery[]; taken: TakenKey[] }> {
+  const { row, draft, checkIn, targeted } = await withAccount(deps.db, accountId, async (tx) => {
     const found = await rowToChange(tx, id);
     const all = await accountWorkspaces(tx, accountId);
     return {
       row: found,
       draft: await publishingDraft(tx, found),
       checkIn: targetsAmong(found, all)[0] ?? all[0],
+      targeted: targetsAmong(found, all),
     };
   });
   if (row.published && canonicalJson(row.published) === canonicalJson(draft)) {
@@ -797,6 +798,14 @@ export async function publishCommonTemplate(
   // every language: a text one has and English lacks never reaches a copy, whose own publish
   // would fail on it.
   if (checkIn) await commonPreview(deps, checkIn.id, draft, { withLinks: true });
+  // A Workspace with its own email under the key keeps it: a delivery there would only fail, so
+  // none is queued and the publish says which ones they are.
+  const taken: TakenKey[] = [];
+  for (const workspace of targeted) {
+    const email = await ownEmailWithKey(deps.db, workspace.id, row.key, id);
+    if (email !== undefined) taken.push({ workspaceId: workspace.id, name: workspace.name, email });
+  }
+  const skipped = new Set(taken.map((t) => t.workspaceId));
   return withAccount(deps.db, accountId, async (tx) => {
     const [published] = await tx
       .update(commonTemplates)
@@ -812,10 +821,37 @@ export async function publishCommonTemplate(
     const deliveries = await queueDeliveries(
       tx,
       published!,
-      targets.map((w) => w.id),
+      targets.filter((w) => !skipped.has(w.id)).map((w) => w.id),
     );
-    return { revision: published!.revision, deliveries };
+    return { revision: published!.revision, deliveries, taken };
   });
+}
+
+/** A target Workspace that has an email of its own under the common Template's key. */
+export interface TakenKey {
+  workspaceId: string;
+  name: string;
+  /** Its own email's name. */
+  email: string;
+}
+
+/**
+ * The name of the Workspace's own email under `key`, when it isn't a copy of the common Template
+ * `id`: that Workspace keeps it, and gets no copy (`DeliveryRefused` in deliverCommonRevision).
+ */
+async function ownEmailWithKey(
+  db: Database,
+  workspaceId: string,
+  key: string,
+  id: string,
+): Promise<string | undefined> {
+  const [email] = await withWorkspace(db, workspaceId, (tx) =>
+    tx
+      .select({ name: templates.name, commonTemplateId: templates.commonTemplateId })
+      .from(templates)
+      .where(and(eq(templates.workspaceId, workspaceId), eq(templates.key, key))),
+  );
+  return email && email.commonTemplateId !== id ? (email.name ?? key) : undefined;
 }
 
 /**
@@ -896,7 +932,14 @@ export async function commonTemplateWorkspaces(
       error: null,
       attempts: delivery?.attempts ?? 0,
     };
-    if (delivery?.status === "failed" || delivery?.status === "retrying") {
+    const own = copy ? undefined : await ownEmailWithKey(db, workspace.id, row.key, id);
+    if (own !== undefined) {
+      states.push({
+        ...base,
+        state: "taken",
+        error: `It has its own email called "${own}", which it keeps. Rename or delete that one there to get this one.`,
+      });
+    } else if (delivery?.status === "failed" || delivery?.status === "retrying") {
       states.push({ ...base, state: delivery.status, error: delivery.error });
     } else if (delivery?.status === "queued") {
       states.push({ ...base, state: "updating" });

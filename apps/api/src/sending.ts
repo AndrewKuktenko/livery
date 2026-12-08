@@ -53,7 +53,7 @@ import {
   type BuiltinTicket,
   type OwnerMail,
 } from "./builtin-sending.ts";
-import { MailError, type MailSender } from "./mail/mail.ts";
+import { formatAddress, MailError, type MailSender } from "./mail/mail.ts";
 import type { SendingIdentities } from "./mail/ses-identities.ts";
 import { SendingError } from "./sending-error.ts";
 import {
@@ -761,12 +761,6 @@ function publicSettings(parsed: ProviderConnectionSettings): Record<string, stri
 /** A stored connection's settings as the adapter takes them. */
 function settingsOf(row: ConnectionRow): ProviderConnectionSettings {
   return { ...row.settings, provider: row.provider } as ProviderConnectionSettings;
-}
-
-/** `"Name" <address>`, the name quoted and folded so it can't add a header. */
-function formatAddress(name: string, address: string): string {
-  const quoted = name.replaceAll(/[\r\n]+/g, " ").replaceAll(/["\\]/g, (char) => `\\${char}`);
-  return `"${quoted}" <${address}>`;
 }
 
 /** An error's message, cut short: it goes into the Sent log and the response. */

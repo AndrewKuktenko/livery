@@ -117,7 +117,8 @@ export const CommonTemplateWithDraft = CommonTemplate.extend({
  * published to it yet), `updating` (the newest revision is on its way), `using` (its copy uses
  * the Account's email), `own` (its own version, `revision` the one it's based on), `retrying`
  * (an attempt failed, `error` says why, and Livery tries again on its own) or `failed` (it gave
- * up, or retrying can't help: Try again sends it again).
+ * up, or retrying can't help: Try again sends it again), or `taken` (it has an email of its own
+ * under the same key, which it keeps: no copy goes there, and `error` names that email).
  *
  * A Workspace the email was taken back from (docs/adr/0085) is listed too until the removal is
  * published there: `removing` (on its way, or being tried again; `error` says why the last try
@@ -133,6 +134,7 @@ export const COMMON_WORKSPACE_STATES = [
   "failed",
   "removing",
   "remove_failed",
+  "taken",
 ] as const;
 
 export const CommonTemplateWorkspace = z
@@ -456,8 +458,12 @@ export const publishCommonTemplate = createRoute({
   request: { params: commonParam },
   responses: {
     201: json(
-      "The new revision, and how many Workspaces it's on its way to.",
-      z.object({ revision: z.number().int().positive(), queued: z.number().int().nonnegative() }),
+      "The new revision, how many Workspaces it's on its way to, and the target Workspaces it isn't: each has an email of its own under the same key, which it keeps (`email`, that email's name).",
+      z.object({
+        revision: z.number().int().positive(),
+        queued: z.number().int().nonnegative(),
+        taken: z.array(z.object({ workspaceId: z.uuid(), name: z.string(), email: z.string() })),
+      }),
     ),
     404: notFound,
     409: json("`no_changes`: the draft is the newest revision already.", ErrorBody),

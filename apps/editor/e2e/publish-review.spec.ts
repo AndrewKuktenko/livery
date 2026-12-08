@@ -155,7 +155,10 @@ for (const width of [1280, 390]) {
       await expect(dialog).not.toContainText("Booking confirmed");
 
       await expect(dialog.getByRole("button", { name: "Publish My first email" })).toBeDisabled();
-      await expect(dialog.getByRole("note")).toHaveText("Fix 1 problem to publish");
+      // The greyed Publish's note (the other says where replies go).
+      await expect(dialog.getByRole("note").filter({ hasText: /to publish$/ })).toHaveText(
+        "Fix 1 problem to publish",
+      );
       await shoot(page, `publish-must-fix-${String(width)}`);
     });
   });

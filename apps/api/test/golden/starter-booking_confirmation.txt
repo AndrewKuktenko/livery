@@ -6,21 +6,21 @@ YOUR BOOKING
 
 Date
 
-Saturday, 12 May
+{{ bookingDate | format_date: "long" }}
 
 Time
 
-7:30 pm
+{{ bookingTime }}
 
 Guests
 
-2
+{{ guests }}
 
 Reference
 
-B-1042
+{{ reference }}
 
-Manage your booking [https://example.com]
+Manage your booking [{{ bookingUrl }}]
 
 Need to change something? Reply to this email and we'll sort it out.
 

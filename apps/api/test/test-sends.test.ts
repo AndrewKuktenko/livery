@@ -261,7 +261,7 @@ describe("test sends", () => {
   });
   afterAll(() => api.close());
 
-  test("sends the current draft to a confirmed address, from Livery's test sender, with the subject marked as a test", async () => {
+  test("sends the current draft to a confirmed address, under the Workspace's name at Livery's test address, with the subject marked as a test", async () => {
     const workspace = await workspaceWithTemplate(api);
     const email = testEmail("inbox");
     await addVerifiedAddress(api, workspace, email);
@@ -278,8 +278,10 @@ describe("test sends", () => {
       locale: "en-US",
     });
     const sent = api.testSends.findLast((mail) => mail.to === email);
+    // From the name Send test shows (here the Workspace's: its Brand names no sender), at
+    // Livery's test address.
     expect(sent).toMatchObject({
-      from: TEST_SEND_FROM,
+      from: `"Acme" <${TEST_SEND_FROM.replace(/^.*<|>$/g, "")}>`,
       to: email,
       subject: "[Test] Booking B-1042 is confirmed",
     });

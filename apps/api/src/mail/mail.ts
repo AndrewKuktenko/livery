@@ -62,6 +62,17 @@ export function createMemoryOutbox(
   };
 }
 
+/** `"Name" <address>`, the name quoted and folded so it can't add a header. */
+export function formatAddress(name: string, address: string): string {
+  const quoted = name.replaceAll(/[\r\n]+/g, " ").replaceAll(/["\\]/g, (char) => `\\${char}`);
+  return `"${quoted}" <${address}>`;
+}
+
+/** The address of `Name <address>`, or the whole of a bare address. */
+export function addressOf(mailbox: string): string {
+  return /<([^>]+)>\s*$/.exec(mailbox)?.[1] ?? mailbox.trim();
+}
+
 /** Auth's `Mailer` on top of a sender, from one fixed address. */
 export function mailerFrom(sender: MailSender, from: string): Mailer {
   return {

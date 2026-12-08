@@ -15,6 +15,7 @@ import {
   useEmailNames,
   withoutPrefix,
 } from "./check-list.tsx";
+import { SenderFix, useRealSender } from "./sent-from.tsx";
 import type { TemplateFocus } from "./template-page.tsx";
 
 /**
@@ -211,6 +212,9 @@ export function ReadyToSend({
 }) {
   const names = useEmailNames(workspaceId);
   const nameOf = alone === undefined ? names : () => alone;
+  // Not a check: how the Workspace sends decides it, and the Brand fixes it for every email.
+  const sender = useRealSender(workspaceId);
+  const repliesUnread = alone === undefined && sender?.repliesUnread === true;
   const { checking, failed, mustFix, suggestions } = ready;
   const checked = ready.checked ?? !checking;
   const nothing = !failed && checked && mustFix.length === 0 && suggestions.length === 0;
@@ -257,6 +261,11 @@ export function ReadyToSend({
           linked={alone === undefined}
           onGo={onGo}
         />
+      )}
+      {repliesUnread && sender && (
+        <p role="note" className="border-t px-3 py-2.5 text-sm text-warning">
+          <SenderFix workspaceId={workspaceId} sender={sender} />
+        </p>
       )}
     </section>
   );

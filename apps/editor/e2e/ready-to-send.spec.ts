@@ -130,7 +130,12 @@ test.describe("at 1280 px", () => {
     const list = await readyToSend(page);
     const mustFix = list.getByRole("group", { name: "Fix before publishing" });
     await expect(mustFix).toContainText("An image has no description. Write what it shows");
-    await expect(page.getByRole("dialog").getByRole("note")).toHaveText("Fix 1 problem to publish");
+    await expect(
+      page
+        .getByRole("dialog")
+        .getByRole("note")
+        .filter({ hasText: /to publish$/ }),
+    ).toHaveText("Fix 1 problem to publish");
     await expect(list).not.toContainText("el_photo");
     const confirm = confirmButton(page);
     await expect(confirm).toBeDisabled();

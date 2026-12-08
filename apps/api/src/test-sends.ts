@@ -15,7 +15,7 @@ import { and, asc, eq, gt, sql } from "drizzle-orm";
 import type { Mailer } from "./auth/better-auth.ts";
 import { withWorkspace, type Database, type WorkspaceTx } from "./db/client.ts";
 import { sentEmails, testAddresses, testMailLog, workspaces } from "./db/schema.ts";
-import { MailError, type MailSender } from "./mail/mail.ts";
+import { addressOf, formatAddress, MailError, type MailSender } from "./mail/mail.ts";
 import { PreviewError, renderDraft } from "./preview.ts";
 import type { ImageHost } from "./storage/image-store.ts";
 
@@ -487,19 +487,29 @@ export function createTestSends(
     const { workspaceId } = sender;
     const subject = `[Test] ${email.subject}`;
 
-    const logId = await withWorkspace(db, workspaceId, (tx) =>
-      reserve(
+    const { logId, workspaceName } = await withWorkspace(db, workspaceId, async (tx) => ({
+      logId: await reserve(
         tx,
         sender,
         { kind: "test_send", recipient: to, templateKey: template },
         limits.sendsPerMemberPerHour,
         limits.sendsPerWorkspacePerHour,
       ),
-    );
+      workspaceName: (
+        await tx
+          .select({ name: workspaces.name })
+          .from(workspaces)
+          .where(eq(workspaces.id, workspaceId))
+      )[0]?.name,
+    }));
+    // The name the Send test dialog shows (the Brand's sender name, else the Workspace's), from
+    // Livery's test address: a test can't send from the Workspace's own domain.
+    const name = email.senderName || workspaceName;
+    const from = name ? formatAddress(name, addressOf(settings.from)) : settings.from;
     let messageId: string;
     try {
       ({ messageId } = await settings.sender.send({
-        from: settings.from,
+        from,
         to,
         subject,
         html: email.html,

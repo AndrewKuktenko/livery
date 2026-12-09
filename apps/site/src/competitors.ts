@@ -62,7 +62,7 @@ export const COMPETITORS: Competitor[] = [
     better:
       "You need the editor embedded in your own product today, and building the rest is work your team wants to own.",
     whyLivery:
-      "Livery gives each business a Workspace of its own, with its own Brand, people and keys, plus approval, Versions and sending, at no cost. You call one API to send.",
+      "Livery gives each business a Workspace of its own, with its own Brand, people and keys, plus approval, Versions and sending, at no cost. You call one API to send. Businesses edit in Livery's hosted dashboard; an editor you embed in your own product is planned, with no date yet.",
   },
   {
     id: "stripo",

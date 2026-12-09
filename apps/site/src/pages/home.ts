@@ -147,7 +147,7 @@ const hero = wrap(
       "inner hero-words",
       headline,
       p(
-        "Livery gives every business on your platform its own logo, colours and sender, and its own editor for confirmations, receipts and reminders. Your app sends them with one API call.",
+        "Every business on your platform gets its own logo, colours and sender, and edits its own confirmations, receipts and reminders in Livery's hosted dashboard. Your app sends them with one API call.",
         "lead",
       ),
       actions(
@@ -475,7 +475,7 @@ export const home: Page = {
   path: "/",
   title: "Livery: open-source white-label emails for multi-tenant apps",
   description:
-    "Every business on your platform gets its own brand and its own editor for transactional emails, by hand or with AI. Free and open source.",
+    "Each business you serve brands and edits its own transactional emails in Livery's hosted dashboard. Your app sends them with one call. Free and open source.",
   body,
   kind: "home",
   sources: [
